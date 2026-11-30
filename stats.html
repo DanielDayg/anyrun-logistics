@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Site Stats | AnyRun Logistics</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .st-wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px;}
+  .st-head{padding:28px 0 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;}
+  .st-head h1{font-size:clamp(1.8rem,5vw,2.6rem);margin:0;}
+  .st-sub{color:var(--ink-dim);margin:6px 0 0;font-size:.95rem;}
+  .st-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .st-btn{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--bg-panel);color:var(--ink);padding:10px 16px;min-height:44px;border-radius:4px;letter-spacing:.04em;text-transform:uppercase;font-size:.8rem;}
+  .st-btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+  .st-gate{max-width:440px;margin:48px auto;background:var(--bg-panel);border:1px dashed var(--border);padding:28px 22px;}
+  .st-gate label{display:block;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:8px;}
+  .st-gate input{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--border);background:var(--bg);color:var(--ink);min-height:44px;}
+  .st-gate .st-btn{margin-top:14px;width:100%;}
+  .st-err{color:var(--stamp);margin:12px 0 0;min-height:1.2em;font-size:.95rem;}
+  .st-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:20px 0;}
+  .st-tile{background:var(--bg-panel);border:1px solid var(--border);padding:16px 16px 14px;min-width:0;}
+  .st-tile .k{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);}
+  .st-tile .v{font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.1;margin:6px 0 2px;font-weight:700;}
+  .st-tile .s{font-size:.82rem;color:var(--ink-dim);}
+  .st-card{background:var(--bg-panel);border:1px solid var(--border);padding:18px 16px;margin:18px 0;min-width:0;}
+  .st-card h2{font-size:1.15rem;margin:0 0 4px;}
+  .st-card p.note{color:var(--ink-dim);font-size:.88rem;margin:0 0 14px;}
+  .st-cols{display:grid;gap:18px;grid-template-columns:1fr;}
+  @media (min-width:900px){.st-cols{grid-template-columns:1fr 1fr;}}
+  .st-chart{width:100%;height:auto;display:block;}
+  .st-chart .bar-v{fill:var(--border);}
+  .st-chart .bar-u{fill:var(--accent);}
+  .st-chart text{fill:var(--ink-dim);font-size:11px;font-family:inherit;}
+  .st-chart line{stroke:var(--border);stroke-width:1;}
+  .st-legend{display:flex;gap:16px;font-size:.82rem;color:var(--ink-dim);margin-top:8px;flex-wrap:wrap;}
+  .st-legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:middle;}
+  .st-tbl{width:100%;border-collapse:collapse;font-size:.92rem;}
+  .st-tbl th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);padding:6px 8px 8px 0;border-bottom:1px solid var(--border);}
+  .st-tbl td{padding:8px 8px 8px 0;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:anywhere;}
+  .st-tbl th.n,.st-tbl td.n{text-align:right;white-space:nowrap;padding-right:0;padding-left:8px;}
+  .st-bar{height:6px;background:var(--bg-panel-2);margin-top:5px;}
+  .st-bar b{display:block;height:100%;background:var(--accent);}
+  .st-empty{color:var(--ink-dim);font-size:.92rem;padding:6px 0;}
+  .st-foot{color:var(--ink-dim);font-size:.82rem;margin-top:22px;}
+  [hidden]{display:none !important;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-mark">any<em>run</em></span><span class="logo-tag">Logistics</span></a>
+  </div>
+</header>
+
+<main class="st-wrap">
+
+  <div class="st-gate" id="gate">
+    <h1 style="font-size:1.6rem;margin:0 0 6px;">Site stats</h1>
+    <p class="st-sub" style="margin-bottom:18px;">Private. Enter your passcode.</p>
+    <form id="gateForm" autocomplete="off">
+      <label for="pass">Passcode</label>
+      <input id="pass" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+      <button class="st-btn primary" type="submit">View stats</button>
+      <p class="st-err" id="gateErr" role="alert"></p>
+    </form>
+  </div>
+
+  <div id="dash" hidden>
+    <div class="st-head">
+      <div>
+        <h1>Site stats</h1>
+        <p class="st-sub" id="updated">Loading...</p>
+      </div>
+      <div class="st-actions">
+        <button class="st-btn" id="refresh" type="button">Refresh</button>
+        <button class="st-btn" id="lock" type="button">Lock</button>
+      </div>
+    </div>
+
+    <div class="st-grid" id="tiles"></div>
+
+    <div class="st-card">
+      <h2>Last 30 days</h2>
+      <p class="note">Visitors are unique browser sessions. Views are pages opened. Times are Arizona time.</p>
+      <div id="chart"></div>
+      <div class="st-legend"><span><i style="background:var(--border)"></i>Page views</span><span><i style="background:var(--accent)"></i>Visitors</span></div>
+    </div>
+
+    <div class="st-cols">
+      <div class="st-card"><h2>Where visitors land</h2><p class="note">Page views by type of page, last 30 days.</p><div id="groups"></div></div>
+      <div class="st-card"><h2>Where they come from</h2><p class="note">Visitors by referring site, last 30 days.</p><div id="refs"></div></div>
+    </div>
+
+    <div class="st-cols">
+      <div class="st-card"><h2>Top pages</h2><p class="note">Last 30 days.</p><div id="pages"></div></div>
+      <div>
+        <div class="st-card"><h2>Devices</h2><p class="note">Page views by screen width, last 30 days.</p><div id="devices"></div></div>
+        <div class="st-card"><h2>Quote requests</h2><p class="note">Counts only. Open the Supabase Table Editor to read the actual requests.</p><div id="quotes"></div></div>
+      </div>
+    </div>
+
+    <p class="st-foot">Your own visits are excluded if you opened the site once with <code>?owner=1</code> in that browser. Bots and headless browsers are not counted. This page is not linked anywhere and is hidden from search engines.</p>
+  </div>
+
+</main>
+
+<script>
+(function () {
+  var SUPABASE_URL = "https://husfnbzhgudmrrmhjqqc.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable_JsyLHn2vc3AMCGFjAq_xKw_B4-IcVDv";
+  var KEY = "ar_stats_pass";
+  var $ = function (id) { return document.getElementById(id); };
+  var nf = new Intl.NumberFormat("en-US");
+  function n(x) { return nf.format(Number(x) || 0); }
+
+  function lsGet() { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } }
+  function lsSet(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function tile(k, v, s) {
+    var t = el("div", "st-tile");
+    t.appendChild(el("div", "k", k)); t.appendChild(el("div", "v", v)); t.appendChild(el("div", "s", s));
+    return t;
+  }
+
+  function table(rows, headA, headB, empty) {
+    var box = $(rows.target); box.textContent = "";
+    if (!rows.items.length) { box.appendChild(el("div", "st-empty", empty || "Nothing yet.")); return; }
+    var max = Math.max.apply(null, rows.items.map(function (r) { return r[1]; })) || 1;
+    var t = el("table", "st-tbl"), thead = el("thead"), hr = el("tr");
+    var a = el("th", null, headA), b = el("th", "n", headB); hr.appendChild(a); hr.appendChild(b); thead.appendChild(hr); t.appendChild(thead);
+    var tb = el("tbody");
+    rows.items.forEach(function (r) {
+      var tr = el("tr"), td1 = el("td"), td2 = el("td", "n", n(r[1]));
+      td1.appendChild(el("div", null, r[0]));
+      var bar = el("div", "st-bar"), fill = el("b"); fill.style.width = Math.max(2, Math.round(r[1] / max * 100)) + "%"; bar.appendChild(fill); td1.appendChild(bar);
+      tr.appendChild(td1); tr.appendChild(td2); tb.appendChild(tr);
+    });
+    t.appendChild(tb); box.appendChild(t);
+  }
+
+  function group(page) {
+    if (page === "index.html") return "Homepage";
+    var map = [
+      ["serve-papers-in-", "Serve papers, by city"], ["car-delivery-from-", "Car delivery, by city"], ["pet-transport-from-", "Pet transport, by city"],
+      ["courier-in-", "Courier, by city"], ["errand-service-in-", "Errands, by city"], ["inspect-before-you-buy-in-", "In-person checks, by city"],
+      ["process-serving-", "Process serving by state"]
+    ];
+    for (var i = 0; i < map.length; i++) if (page.indexOf(map[i][0]) === 0 && page !== "process-serving.html") return map[i][1];
+    if (/-delivery-routes\.html$/.test(page)) return "City hubs";
+    if (/-to-.+-delivery\.html$/.test(page)) return "City-to-city routes";
+    if (/^(routes|service-areas|delivery-types|car-shipping-routes)\.html$/.test(page)) return "Directory pages";
+    if (/^(vehicle-transport|vehicle-freight|courier-delivery|animal-transport|business-errands|car-inspection-before-you-buy|process-serving)\.html$/.test(page)) return "Main service pages";
+    if (/^(terms|privacy|about|contact)\.html$/.test(page)) return "Legal and info";
+    return "Specific services and guides";
+  }
+
+  function chart(daily, field2) {
+    var days = 30, byDate = {}, i;
+    daily.forEach(function (d) { byDate[d.d] = d; });
+    var now = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Phoenix" }));
+    var series = [];
+    for (i = days - 1; i >= 0; i--) {
+      var dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      var key = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+      var row = byDate[key] || { views: 0, visitors: 0 };
+      series.push({ key: key, label: (dt.getMonth() + 1) + "/" + dt.getDate(), views: Number(row.views), visitors: Number(row.visitors) });
+    }
+    var max = Math.max(4, Math.max.apply(null, series.map(function (s) { return s.views; })));
+    var W = 720, H = 220, L = 34, R = 8, T = 10, B = 26, iw = W - L - R, ih = H - T - B, bw = iw / days;
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("class", "st-chart"); svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Daily page views and visitors for the last 30 days");
+    function add(tag, attrs, text) { var e = document.createElementNS(ns, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.appendChild(e); return e; }
+    [0, 0.5, 1].forEach(function (f) {
+      var y = T + ih - ih * f;
+      add("line", { x1: L, x2: W - R, y1: y, y2: y });
+      add("text", { x: L - 6, y: y + 4, "text-anchor": "end" }, String(Math.round(max * f)));
+    });
+    series.forEach(function (s, idx) {
+      var x = L + idx * bw, hv = ih * s.views / max, hu = ih * s.visitors / max;
+      var g = add("g", {});
+      var tt = document.createElementNS(ns, "title"); tt.textContent = s.label + ": " + s.views + " views, " + s.visitors + " visitors"; g.appendChild(tt);
+      var r1 = document.createElementNS(ns, "rect"); r1.setAttribute("class", "bar-v"); r1.setAttribute("x", x + 1.5); r1.setAttribute("width", Math.max(1, bw - 3)); r1.setAttribute("y", T + ih - hv); r1.setAttribute("height", hv); g.appendChild(r1);
+      var r2 = document.createElementNS(ns, "rect"); r2.setAttribute("class", "bar-u"); r2.setAttribute("x", x + 1.5); r2.setAttribute("width", Math.max(1, bw - 3)); r2.setAttribute("y", T + ih - hu); r2.setAttribute("height", hu); g.appendChild(r2);
+      if (idx % 5 === 0 || idx === days - 1) add("text", { x: x + bw / 2, y: H - 8, "text-anchor": "middle" }, s.label);
+    });
+    $("chart").textContent = ""; $("chart").appendChild(svg);
+  }
+
+  function render(d) {
+    var tiles = $("tiles"); tiles.textContent = "";
+    tiles.appendChild(tile("Visitors today", n(d.visitors.today), n(d.views.today) + " page views"));
+    tiles.appendChild(tile("Visitors, 7 days", n(d.visitors.d7), n(d.views.d7) + " page views"));
+    tiles.appendChild(tile("Visitors, 30 days", n(d.visitors.d30), n(d.views.d30) + " page views"));
+    tiles.appendChild(tile("All time", n(d.visitors.all), n(d.views.all) + " page views"));
+    tiles.appendChild(tile("Quotes, 30 days", n(d.quotes.d30), n(d.quotes.d7) + " in 7 days, " + n(d.quotes.all) + " ever"));
+    var conv = d.visitors.d30 > 0 ? (d.quotes.d30 / d.visitors.d30 * 100) : 0;
+    tiles.appendChild(tile("Quote rate, 30 days", conv.toFixed(1) + "%", "quotes per visitor"));
+
+    chart(d.daily || []);
+
+    var gs = {};
+    (d.pages || []).forEach(function (p) { var g = group(p.page); gs[g] = (gs[g] || 0) + Number(p.views); });
+    table({ target: "groups", items: Object.keys(gs).map(function (k) { return [k, gs[k]]; }).sort(function (a, b) { return b[1] - a[1]; }) }, "Type of page", "Views", "No visits recorded yet.");
+    table({ target: "refs", items: (d.referrers || []).map(function (r) { return [r.referrer, Number(r.visitors)]; }) }, "Source", "Visitors", "No visits recorded yet.");
+    table({ target: "pages", items: (d.pages || []).slice(0, 25).map(function (p) { return [p.page, Number(p.views)]; }) }, "Page", "Views", "No visits recorded yet.");
+
+    var dv = d.devices || {}, tot = (dv.mobile || 0) + (dv.tablet || 0) + (dv.desktop || 0);
+    function pct(x) { return tot ? " (" + Math.round(x / tot * 100) + "%)" : ""; }
+    table({ target: "devices", items: [["Phone" + pct(dv.mobile), dv.mobile || 0], ["Tablet" + pct(dv.tablet), dv.tablet || 0], ["Laptop or desktop" + pct(dv.desktop), dv.desktop || 0]] }, "Device", "Views");
+
+    var q = $("quotes"); q.textContent = "";
+    var wrap = el("div");
+    var cats = (d.quote_cats || []).map(function (c) { return [c.category, Number(c.n)]; });
+    var holder1 = el("div"); holder1.id = "q1"; wrap.appendChild(holder1); q.appendChild(wrap);
+    table({ target: "q1", items: cats }, "What they asked about", "Requests", "No quote requests in the last 30 days.");
+
+    var dt = new Date(d.generated);
+    $("updated").textContent = "Updated " + dt.toLocaleString("en-US", { timeZone: "America/Phoenix", dateStyle: "medium", timeStyle: "short" }) + " Arizona time" + (d.first_view ? ". Counting since " + new Date(d.first_view).toLocaleDateString("en-US", { timeZone: "America/Phoenix", dateStyle: "medium" }) + "." : ".");
+  }
+
+  function load(pass, fromGate) {
+    $("updated").textContent = "Loading...";
+    return fetch(SUPABASE_URL + "/rest/v1/rpc/stats_summary", {
+      method: "POST",
+      headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ pass: pass })
+    }).then(function (res) {
+      if (res.status === 400) throw new Error("denied");
+      if (!res.ok) throw new Error("down");
+      return res.json();
+    }).then(function (d) {
+      lsSet(pass); $("gate").hidden = true; $("dash").hidden = false; render(d);
+    }).catch(function (e) {
+      if (e.message === "denied") {
+        lsSet(""); $("dash").hidden = true; $("gate").hidden = false;
+        $("gateErr").textContent = fromGate ? "That passcode is not right." : "";
+      } else if (fromGate || $("dash").hidden) {
+        $("gate").hidden = false; $("gateErr").textContent = "Could not reach the database. Try again in a minute.";
+      } else {
+        $("updated").textContent = "Could not refresh. Try again in a minute.";
+      }
+    });
+  }
+
+  $("gateForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var v = $("pass").value.trim(); if (!v) return;
+    $("gateErr").textContent = "";
+    load(v, true);
+  });
+  $("refresh").addEventListener("click", function () { load(lsGet(), false); });
+  $("lock").addEventListener("click", function () { lsSet(""); $("pass").value = ""; $("dash").hidden = true; $("gate").hidden = false; });
+  var saved = lsGet(); if (saved) load(saved, false);
+})();
+</script>
+</body>
+</html>

@@ -356,6 +356,33 @@ footer a:hover{color:var(--accent);}
 .breadcrumb a:hover{color:var(--accent);}
 .breadcrumb li:not(:last-child)::after{content:"/";margin-left:8px;color:var(--border);}
 
+.area-row strong{margin-right:6px;}
+.area-row a{margin-right:12px;}
+
+/* ---------- touch targets (phones and tablets) ---------- */
+@media (max-width:900px), (pointer:coarse){
+  footer ul{gap:0;}
+  footer li a{display:flex;align-items:center;min-height:44px;}
+  .legal-line{gap:0 16px;}
+  .legal-line a{display:inline-block;padding:13px 4px;}
+  .legal-line > span:last-child{margin-left:-4px;}
+  .breadcrumb{padding:2px 0;}
+  .breadcrumb ol{gap:0 8px;}
+  .breadcrumb a{display:inline-block;padding:12px 2px;}
+  .breadcrumb li:last-child{padding:12px 0;}
+  a.inline-link{padding-block:12px;}
+  .other-services a{display:inline-flex;align-items:center;min-height:44px;}
+  .menu-btn{min-height:44px;min-width:44px;}
+  form.quote-form button[type="submit"]{min-height:46px;}
+  .breadcrumb a,.breadcrumb li:last-child{min-height:44px;display:inline-flex;align-items:center;}
+  header .logo{min-height:44px;justify-content:center;}
+  .dist-table td a{display:inline-block;padding:13px 0;}
+  .area-row{line-height:1;}
+  .area-row a{display:inline-block;padding:13px 6px;line-height:1.2;}
+  .area-row strong{display:inline-block;padding:13px 0;}
+  main p a[href^="mailto:"],main p a[href^="tel:"]{display:inline-block;padding:12px 0;}
+}
+
 /* ---------- service hero (category pages) ---------- */
 .service-hero{padding:56px 0 72px;}
 .service-hero h1{font-size:clamp(2.1rem,4.4vw,3.2rem);max-width:18ch;}

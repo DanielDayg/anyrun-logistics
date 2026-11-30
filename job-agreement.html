@@ -30,6 +30,13 @@
     background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent);border-radius:2px;
     padding:.7em 1.2em;cursor:pointer;
   }
+  .fill,.sign-block{min-width:0;}
+  .agreement p.clause{overflow-wrap:anywhere;}
+  @media (max-width:600px){
+    .agreement{padding:32px 18px 64px;}
+    .fillgrid,.sign-row{grid-template-columns:minmax(0,1fr);gap:18px;}
+    .print-bar{padding:0 18px;}
+  }
   @media print{
     header, .breadcrumb, footer, .print-bar{display:none !important;}
     body{background:#fff;color:#000;}
