@@ -78,13 +78,29 @@ if (quoteForm) {
       source_page: window.location.pathname.split('/').pop() || 'index.html'
     };
 
+    var ES = document.documentElement.lang === 'es';
+    var MSG = ES ? {
+      choose: 'Por favor elija qué quiere enviar antes de continuar.',
+      busy: 'Enviando...',
+      done: 'Solicitud recibida. Le responderemos por correo en un día hábil.',
+      sent: 'Enviada',
+      fail: 'Algo salió mal al enviar. Por favor escriba a anyrunlogistics@gmail.com o llame al (602) 623-5550.'
+    } : {
+      choose: 'Please choose what\'s moving before submitting.',
+      busy: 'Submitting...',
+      done: 'Manifest received. We’ll follow up by email within one business day.',
+      sent: 'Submitted',
+      fail: 'Something went wrong submitting this. Please email anyrunlogistics@gmail.com directly for now.'
+    };
+    if (!submitBtn.getAttribute('data-label')) submitBtn.setAttribute('data-label', submitBtn.textContent);
+
     if (!payload.category) {
-      if (statusEl) { statusEl.textContent = 'Please choose what\'s moving before submitting.'; statusEl.className = 'form-status err'; }
+      if (statusEl) { statusEl.textContent = MSG.choose; statusEl.className = 'form-status err'; }
       return;
     }
 
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Submitting...';
+    submitBtn.textContent = MSG.busy;
     if (statusEl) { statusEl.textContent = ''; statusEl.className = 'form-status'; }
 
     fetch(SUPABASE_URL + '/rest/v1/quote_requests', {
@@ -101,18 +117,18 @@ if (quoteForm) {
         if (!res.ok) throw new Error('Request failed: ' + res.status);
         quoteForm.reset();
         if (statusEl) {
-          statusEl.textContent = 'Manifest received. We’ll follow up by email within one business day.';
+          statusEl.textContent = MSG.done;
           statusEl.className = 'form-status ok';
         }
-        submitBtn.textContent = 'Submitted';
+        submitBtn.textContent = MSG.sent;
       })
       .catch(function () {
         if (statusEl) {
-          statusEl.textContent = 'Something went wrong submitting this. Please email anyrunlogistics@gmail.com directly for now.';
+          statusEl.textContent = MSG.fail;
           statusEl.className = 'form-status err';
         }
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit Manifest';
+        submitBtn.textContent = submitBtn.getAttribute('data-label') || 'Submit Manifest';
       });
   });
 }

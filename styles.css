@@ -548,3 +548,9 @@ footer a:hover{color:var(--accent);}
   .pq-group-grid{grid-template-columns:minmax(0,1fr);}
   .pq-badges{flex-direction:column;}
 }
+
+/* promo bar */
+.promo-bar{background:var(--accent);color:var(--accent-ink);text-align:center;padding:8px 14px;font-size:.9rem;line-height:1.45;}
+.promo-bar a{color:inherit;font-weight:700;text-decoration:underline;display:inline-block;padding:12px 6px;margin:-12px 0;}
+.trip-empty{color:var(--ink-dim);max-width:60ch;margin:0;}
+.sv-home .other-services{margin-top:8px;}
