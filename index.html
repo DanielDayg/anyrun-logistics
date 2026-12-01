@@ -25,16 +25,149 @@
 {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://anyrunlogistics.com/#org",
   "name": "AnyRun Logistics",
   "url": "https://anyrunlogistics.com/",
+  "logo": "https://anyrunlogistics.com/apple-touch-icon.png",
+  "image": "https://anyrunlogistics.com/og-image.png",
+  "description": "US-based delivery, transport, courier and odd-jobs service. Every job quoted by a real person. Hand-carry delivery by air to El Salvador, Mexico and Canada.",
   "email": "anyrunlogistics@gmail.com",
   "telephone": "+1-602-623-5550",
-  "areaServed": ["US", "CA"],
   "address": {
     "@type": "PostalAddress",
     "addressRegion": "AZ",
     "addressCountry": "US"
+  },
+  "areaServed": [
+    {
+      "@type": "Country",
+      "name": "United States"
+    },
+    {
+      "@type": "Country",
+      "name": "Canada"
+    },
+    {
+      "@type": "Country",
+      "name": "Mexico"
+    },
+    {
+      "@type": "Country",
+      "name": "El Salvador"
+    }
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+1-602-623-5550",
+    "email": "anyrunlogistics@gmail.com",
+    "contactType": "customer service",
+    "availableLanguage": [
+      "English",
+      "Spanish"
+    ]
+  },
+  "knowsAbout": [
+    "odd jobs",
+    "errands",
+    "furniture assembly",
+    "moving help",
+    "junk haul-away",
+    "courier service",
+    "same-day delivery",
+    "hand-carry courier",
+    "sending packages to El Salvador",
+    "vehicle transport",
+    "car delivery",
+    "pet transport",
+    "process serving",
+    "in-person item inspection"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Odd jobs and errands",
+          "url": "https://anyrunlogistics.com/odd-jobs.html"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Send a package to El Salvador",
+          "url": "https://anyrunlogistics.com/send-a-package-to-el-salvador.html"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Vehicle transport",
+          "url": "https://anyrunlogistics.com/vehicle-transport.html"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Courier and message delivery",
+          "url": "https://anyrunlogistics.com/courier-delivery.html"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Animal transport",
+          "url": "https://anyrunlogistics.com/animal-transport.html"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Process serving",
+          "url": "https://anyrunlogistics.com/process-serving.html"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Business errands",
+          "url": "https://anyrunlogistics.com/business-errands.html"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Courier and errands in Canada",
+          "url": "https://anyrunlogistics.com/courier-and-errands-in-canada.html"
+        }
+      }
+    ]
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://anyrunlogistics.com/#website",
+  "name": "AnyRun Logistics",
+  "url": "https://anyrunlogistics.com/",
+  "publisher": {
+    "@id": "https://anyrunlogistics.com/#org"
+  },
+  "inLanguage": [
+    "en",
+    "es"
+  ]
 }
 </script>
 </head>
@@ -84,62 +217,80 @@
             <span class="pq-group-label">Fly It For You</span>
             <span class="pq-group-desc">We fly to El Salvador, Mexico, Canada and across the US.</span>
           </button>
-          <button type="button" class="pq-group" data-group="vehicles">
+          <button type="button" class="pq-group" data-group="oddjobs">
             <span class="tag mono">02</span>
+            <span class="pq-group-label">Odd Jobs</span>
+            <span class="pq-group-desc">Assembly, moving help, haul-away, waiting at home, returns.</span>
+          </button>
+          <button type="button" class="pq-group" data-group="vehicles">
+            <span class="tag mono">03</span>
             <span class="pq-group-label">Vehicles &amp; Freight</span>
             <span class="pq-group-desc">Driven or shipped, car to heavy equipment.</span>
           </button>
           <button type="button" class="pq-group" data-group="people">
-            <span class="tag mono">03</span>
+            <span class="tag mono">04</span>
             <span class="pq-group-label">People &amp; Rides</span>
             <span class="pq-group-desc">City-to-city rides and passenger transport.</span>
           </button>
           <button type="button" class="pq-group" data-group="animals">
-            <span class="tag mono">04</span>
+            <span class="tag mono">05</span>
             <span class="pq-group-label">Animals</span>
             <span class="pq-group-desc">Pets and livestock, moved with care.</span>
           </button>
           <button type="button" class="pq-group" data-group="valuables">
-            <span class="tag mono">05</span>
+            <span class="tag mono">06</span>
             <span class="pq-group-label">Valuables &amp; Special Items</span>
             <span class="pq-group-desc">Jewelry, art, documents, anything irreplaceable.</span>
           </button>
           <button type="button" class="pq-group" data-group="messages">
-            <span class="tag mono">06</span>
+            <span class="tag mono">07</span>
             <span class="pq-group-label">Messages &amp; Documents</span>
             <span class="pq-group-desc">Said or handed over, in person.</span>
           </button>
           <button type="button" class="pq-group" data-group="verification">
-            <span class="tag mono">07</span>
+            <span class="tag mono">08</span>
             <span class="pq-group-label">Verification &amp; In-Person Checks</span>
             <span class="pq-group-desc">A second set of eyes before you commit.</span>
           </button>
           <button type="button" class="pq-group" data-group="representation">
-            <span class="tag mono">08</span>
+            <span class="tag mono">09</span>
             <span class="pq-group-label">Representation</span>
             <span class="pq-group-desc">Show up where you can't be.</span>
           </button>
           <button type="button" class="pq-group" data-group="events">
-            <span class="tag mono">09</span>
+            <span class="tag mono">10</span>
             <span class="pq-group-label">Events &amp; Occasions</span>
             <span class="pq-group-desc">Weddings, holidays, surprises, send-offs.</span>
           </button>
           <button type="button" class="pq-group" data-group="urgent">
-            <span class="tag mono">10</span>
+            <span class="tag mono">11</span>
             <span class="pq-group-label">Urgent &amp; Everyday</span>
             <span class="pq-group-desc">Time-sensitive, forgot-it, left-behind.</span>
           </button>
           <button type="button" class="pq-group" data-group="business">
-            <span class="tag mono">11</span>
+            <span class="tag mono">12</span>
             <span class="pq-group-label">Business &amp; Errands</span>
             <span class="pq-group-desc">Office pickups, courier runs, odd jobs.</span>
           </button>
           <button type="button" class="pq-group" data-group="other">
-            <span class="tag mono">12</span>
+            <span class="tag mono">13</span>
             <span class="pq-group-label">Something Else</span>
             <span class="pq-group-desc">Not on the list? Tell us anyway.</span>
           </button>
             </div>
+          <div class="pq-subpanel" data-group-panel="oddjobs" hidden>
+            <div class="pq-pill-grid">
+              <button type="button" class="pq-pill" data-value="Odd Jobs: Furniture Assembly">Furniture Assembly</button>
+              <button type="button" class="pq-pill" data-value="Odd Jobs: Moving Help">Moving Help (Loading/Unloading)</button>
+              <button type="button" class="pq-pill" data-value="Odd Jobs: Small Haul-Away">Small Haul-Away</button>
+              <button type="button" class="pq-pill" data-value="Odd Jobs: Wait For A Delivery Or Repair">Wait For A Delivery Or Repair</button>
+              <button type="button" class="pq-pill" data-value="Odd Jobs: Returns And Drop-Offs">Returns And Drop-Offs</button>
+              <button type="button" class="pq-pill" data-value="Odd Jobs: Car To The Shop">Car To The Shop</button>
+              <button type="button" class="pq-pill" data-value="Odd Jobs: House Check While Away">House Check While Away</button>
+              <button type="button" class="pq-pill" data-value="Odd Jobs: Move One Heavy Item">Move One Heavy Item</button>
+              <button type="button" class="pq-pill" data-value="Odd Jobs: Some Other Odd Job">Some Other Odd Job</button>
+            </div>
+          </div>
           <div class="pq-subpanel" data-group-panel="flyforyou" hidden>
             <div class="pq-pill-grid">
               <button type="button" class="pq-pill" data-value="Fly It For You: Package To El Salvador">Package To El Salvador</button>
@@ -521,6 +672,16 @@
     </div>
   </section>
 
+  <!-- odd-home -->
+  <section class="routes-home">
+    <div class="wrap">
+      <p class="eyebrow">Odd Jobs</p>
+      <h2 style="font-size:1.9rem;margin-bottom:12px;max-width:26ch;">Odd jobs, done by a real person.</h2>
+      <p style="margin-bottom:20px;max-width:60ch;">Furniture assembly, moving help, small haul-away, waiting at home for a delivery, returns, a car to the shop. If it is legal and it is not licensed trade work, ask us.</p>
+      <div class="other-services"><a href="furniture-assembly-help.html">Furniture assembly</a><a href="moving-help-loading-and-unloading.html">Moving help</a><a href="small-junk-haul-away.html">Small haul-away</a><a href="wait-at-home-for-a-delivery-or-repair.html">Wait for a delivery or repair</a><a href="store-returns-and-shipping-drop-offs.html">Returns and shipping drop-offs</a><a href="donation-drop-off-runs.html">Donation drop-offs</a><a href="grocery-and-supply-runs.html">Grocery and supply runs</a><a href="take-your-car-to-the-shop.html">Car to the shop</a><a href="key-pickup-and-drop-off.html">Key pickup and drop-off</a><a href="personal-shopping-and-delivery.html">Personal shopping</a><a href="odd-jobs.html">All odd jobs</a><a href="services.html">Every service, A to Z</a></div>
+    </div>
+  </section>
+
   <!-- sv-home -->
   <section class="routes-home sv-home">
     <div class="wrap">
@@ -587,6 +748,9 @@
           <li><a href="routes.html">City-to-City Routes</a></li>
           <li><a href="service-areas.html">Service Areas</a></li>
           <li><a href="send-a-package-to-el-salvador.html">Send to El Salvador</a></li>
+          <li><a href="odd-jobs.html">Odd Jobs</a></li>
+          <li><a href="services.html">All Services</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="car-shipping-routes.html">State Shipping Routes</a></li>
         </ul>
       </div>
