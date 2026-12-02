@@ -55,7 +55,7 @@ Every odd job above also has a page per city, for example [furniture assembly in
 Beyond the major metros, AnyRun has pages for over 1,000 more US towns, each with errands, A to B runs and payment drop-offs: [towns we cover](https://anyrunlogistics.com/towns-we-cover.html).
 
 ## Coverage
-United States: major metros in 45 states plus Washington, D.C., with state pages for all 50 states. Canada: Toronto, Montreal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg, Quebec City and more, by trip. Latin America: Mexico, Central and South America by trip.
+United States: major metros in 45 states plus Washington, D.C., with state pages for all 50 states. Canada: every Canadian city with over 100,000 people (2021 census), from Toronto, Montreal and Vancouver to Mississauga, Surrey, Laval and St. John's, by trip and local runners. Latin America: Mexico, Central and South America by trip.
 
 ## How pricing works
 Every job is quoted by a person before anything is booked. Price depends on time, distance, size and timing. No online checkout.
