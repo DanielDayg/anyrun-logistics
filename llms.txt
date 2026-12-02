@@ -1,10 +1,10 @@
 # AnyRun Logistics
 
-> AnyRun Logistics is a US-based delivery, transport, courier and odd-jobs service. A real person quotes every job, usually within one business day. It covers major cities across the United States, travels to Canada, Mexico and El Salvador by trip, and hand-carries packages, clothes, gifts and original documents by air, especially to San Salvador, El Salvador. Contact: anyrunlogistics@gmail.com, (602) 623-5550. Quotes: https://anyrunlogistics.com/#quote
+> AnyRun Logistics is a US-based delivery, transport, courier and odd-jobs service. A real person quotes every job, usually within one business day. It covers major cities across the United States, travels to Canada and Latin America by trip, and hand-carries packages, clothes, gifts and original documents by air. Contact: anyrunlogistics@gmail.com, (602) 623-5550. Quotes: https://anyrunlogistics.com/#quote
 
 ## What AnyRun Logistics does
 - Odd jobs and errands: furniture assembly, moving help (labor only), small junk haul-away, waiting at home for deliveries or repairs, returns and shipping drop-offs, car-to-the-shop runs, house checks, event setup, key handoffs, personal shopping. No licensed trade work (electrical, plumbing, HVAC, roofing).
-- Hand-carry by air: packages, clothes, gifts and documents carried by a traveler to El Salvador (San Salvador area door delivery), Mexico, Canada and within the US. Everything is inspected before travel; no cash, medicine, sealed packages or restricted goods.
+- Hand-carry by air: packages, clothes, gifts and documents carried by a traveler to Latin America, Canada and within the US. Everything is inspected before travel; no cash, medicine, sealed packages or restricted goods.
 - Vehicle transport: cars driven or shipped between cities and states.
 - Courier and hand delivery: same-day city-to-city, documents, contracts, court filings.
 - Process serving: civil papers delivered in person where the state allows a non-party adult to serve; not a licensed process server.
@@ -16,7 +16,7 @@
 - [Every service, A to Z](https://anyrunlogistics.com/services.html)
 - [About AnyRun Logistics](https://anyrunlogistics.com/about.html)
 - [Odd jobs](https://anyrunlogistics.com/odd-jobs.html)
-- [Send a package to El Salvador](https://anyrunlogistics.com/send-a-package-to-el-salvador.html) / [Enviar paquetes a El Salvador](https://anyrunlogistics.com/enviar-paquetes-a-el-salvador.html)
+- [Send a package to Latin America](https://anyrunlogistics.com/send-a-package-to-latin-america.html) / [Enviar paquetes a Latinoamérica](https://anyrunlogistics.com/enviar-paquetes-a-latinoamerica.html)
 - [Next trips](https://anyrunlogistics.com/next-trips.html)
 - [What we carry and what we do not](https://anyrunlogistics.com/what-we-carry-and-what-we-dont.html)
 - [Canada](https://anyrunlogistics.com/courier-and-errands-in-canada.html)
@@ -51,7 +51,7 @@
 Every odd job above also has a page per city, for example [furniture assembly in Phoenix](https://anyrunlogistics.com/furniture-assembly-in-phoenix.html) or [moving help in Houston](https://anyrunlogistics.com/moving-help-in-houston.html). City hub: [odd jobs by city and state](https://anyrunlogistics.com/odd-jobs.html). Spanish: [trabajos varios y mandados](https://anyrunlogistics.com/trabajos-varios-y-mandados.html).
 
 ## Coverage
-United States: major metros in 45 states plus Washington, D.C., with state pages for all 50 states. Canada: Toronto, Montreal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg, Quebec City and more, by trip. El Salvador: San Salvador metro area. Mexico: by trip.
+United States: major metros in 45 states plus Washington, D.C., with state pages for all 50 states. Canada: Toronto, Montreal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg, Quebec City and more, by trip. Latin America: Mexico, Central and South America by trip.
 
 ## How pricing works
 Every job is quoted by a person before anything is booked. Price depends on time, distance, size and timing. No online checkout.
