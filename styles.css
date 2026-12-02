@@ -551,3 +551,21 @@ body{font-family:var(--font-ui);}
 .logo .logo-mark{text-transform:uppercase;letter-spacing:.01em;}
 .logo .logo-tag{text-transform:uppercase;letter-spacing:.14em;}
 .btn{font-weight:600;letter-spacing:0;}
+
+/* runner application form */
+.runner-form{display:block;}
+.rf-group{border:0;border-top:1px solid var(--border);margin:0;padding:22px 0 6px;min-width:0;}
+.rf-group:first-child{border-top:0;padding-top:0;}
+.rf-group legend{font-family:var(--font-head);font-weight:700;font-size:1.15rem;color:var(--ink);padding:0;margin-bottom:14px;}
+.rf-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 24px;}
+.check-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px 18px;}
+.check{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:3px;background:var(--bg);cursor:pointer;font-size:.98rem;line-height:1.35;}
+.check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--accent);}
+.check:has(input:checked){border-color:var(--accent);}
+.check.wide{margin-bottom:10px;}
+.rf-sub{margin-top:16px;}
+.rf-q{display:block;font-weight:600;margin-bottom:10px;}
+.rf-missing .check, .rf-missing input, .rf-missing select{border-color:var(--stamp) !important;}
+.field label{font-size:.88rem;font-weight:600;letter-spacing:0;}
+.runner-form .submit-row{margin-top:18px;}
+@media (max-width:640px){.rf-grid{grid-template-columns:minmax(0,1fr);}.check-grid{grid-template-columns:minmax(0,1fr);}}

@@ -47,6 +47,20 @@
   .st-bar b{display:block;height:100%;background:var(--accent);}
   .st-empty{color:var(--ink-dim);font-size:.92rem;padding:6px 0;}
   .st-foot{color:var(--ink-dim);font-size:.82rem;margin-top:22px;}
+  .rn-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px;}
+  .rn-tabs button{font:inherit;font-size:.85rem;cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--ink);padding:8px 14px;min-height:40px;border-radius:3px;}
+  .rn-tabs button.on{border-color:var(--accent);color:var(--accent);font-weight:600;}
+  .rn{border:1px solid var(--border);background:var(--bg);padding:14px;margin-bottom:12px;border-radius:3px;}
+  .rn h3{font-size:1.1rem;margin:0 0 4px;}
+  .rn .meta{color:var(--ink-dim);font-size:.88rem;margin:0 0 8px;}
+  .rn .row{font-size:.92rem;margin:4px 0;overflow-wrap:anywhere;}
+  .rn .row b{font-weight:600;}
+  .rn .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .rn .acts a,.rn .acts button{font:inherit;font-size:.85rem;min-height:40px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:3px;border:1px solid var(--border);background:var(--bg-panel);color:var(--ink);text-decoration:none;cursor:pointer;}
+  .rn .acts .ok{background:#2f7d4a;border-color:#2f7d4a;color:#fff;}
+  .rn .acts .no{background:var(--stamp);border-color:var(--stamp);color:#fff;}
+  .pill{display:inline-block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:3px;border:1px solid currentColor;margin-left:6px;vertical-align:middle;}
+  .pill.pending{color:var(--accent);} .pill.approved{color:#2f7d4a;} .pill.denied{color:var(--stamp);}
   [hidden]{display:none !important;}
 </style>
 </head>
@@ -81,6 +95,15 @@
         <button class="st-btn" id="refresh" type="button">Refresh</button>
         <button class="st-btn" id="lock" type="button">Lock</button>
       </div>
+    </div>
+
+    <div class="st-card" id="runnersCard">
+      <h2>Runner applications <span id="rnCount" class="st-sub" style="font-size:.9rem;"></span></h2>
+      <p class="note">New applications from the Become a Runner page. Approve or deny each one. Approving does not message them, so call or text them yourself.</p>
+      <div class="rn-tabs" id="rnTabs">
+        <button type="button" data-f="pending" class="on">Pending</button><button type="button" data-f="approved">Approved</button><button type="button" data-f="denied">Denied</button><button type="button" data-f="all">All</button>
+      </div>
+      <div id="runners"></div>
     </div>
 
     <div class="st-grid" id="tiles"></div>
@@ -228,6 +251,53 @@
     $("updated").textContent = "Updated " + dt.toLocaleString("en-US", { timeZone: "America/Phoenix", dateStyle: "medium", timeStyle: "short" }) + " Arizona time" + (d.first_view ? ". Counting since " + new Date(d.first_view).toLocaleDateString("en-US", { timeZone: "America/Phoenix", dateStyle: "medium" }) + "." : ".");
   }
 
+
+  // ---------------- runner applications
+  var RN = [], rnFilter = "pending";
+  function rnRender() {
+    var box = $("runners"); box.textContent = "";
+    var pend = RN.filter(function (a) { return a.status === "pending"; }).length;
+    $("rnCount").textContent = "(" + pend + " pending, " + RN.length + " total)";
+    var list = RN.filter(function (a) { return rnFilter === "all" || a.status === rnFilter; });
+    if (!list.length) { box.appendChild(el("div", "st-empty", rnFilter === "pending" ? "No pending applications right now." : "None here yet.")); return; }
+    list.forEach(function (a) {
+      var c = el("div", "rn");
+      var h = el("h3", null, a.full_name + ", " + a.age); var pill = el("span", "pill " + a.status, a.status); h.appendChild(pill); c.appendChild(h);
+      c.appendChild(el("p", "meta", a.city + ", " + a.state + ", " + a.country + (a.zip ? " " + a.zip : "") + "  |  applied " + new Date(a.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })));
+      function row(k, v) { if (!v) return; var r = el("div", "row"); r.appendChild(el("b", null, k + ": ")); r.appendChild(document.createTextNode(v)); c.appendChild(r); }
+      row("Wants", a.work_area === "local" ? "Local jobs only" : "Local and out-of-town trips");
+      row("Can do", (a.services || []).join(", "));
+      row("Gets around by", (a.transport || []).join(", ") + "  |  driver's license: " + a.drivers_license);
+      row("Free", (a.availability || []).join(", "));
+      row("Languages", a.languages); row("About", a.about); row("Heard about us", a.heard_from); row("Your notes", a.notes);
+      var acts = el("div", "acts");
+      var tel = el("a", null, "Call " + a.phone); tel.href = "tel:" + a.phone.replace(/[^\d+]/g, ""); acts.appendChild(tel);
+      var sms = el("a", null, "Text"); sms.href = "sms:" + a.phone.replace(/[^\d+]/g, ""); acts.appendChild(sms);
+      var mail = el("a", null, "Email"); mail.href = "mailto:" + a.email; acts.appendChild(mail);
+      [["approved", "Approve", "ok"], ["denied", "Deny", "no"], ["pending", "Back to pending", ""]].forEach(function (b) {
+        if (a.status === b[0]) return;
+        var bt = el("button", b[2], b[1]); bt.type = "button";
+        bt.addEventListener("click", function () { rnSet(a, b[0], bt); }); acts.appendChild(bt);
+      });
+      c.appendChild(acts); box.appendChild(c);
+    });
+  }
+  function rnCall(fn, body) {
+    return fetch(SUPABASE_URL + "/rest/v1/rpc/" + fn, { method: "POST", headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function rnLoad(pass) { return rnCall("runner_list", { pass: pass }).then(function (d) { RN = d || []; rnRender(); }).catch(function () { $("runners").textContent = "Could not load applications. Try Refresh."; }); }
+  function rnSet(a, status, bt) {
+    var note = status === "denied" ? (window.prompt("Optional note to yourself about why (leave blank to skip):", "") || null) : null;
+    bt.disabled = true;
+    rnCall("runner_set_status", { pass: lsGet(), app_id: a.id, new_status: status, note: note }).then(function (u) {
+      for (var i = 0; i < RN.length; i++) if (RN[i].id === a.id) RN[i] = u; rnRender();
+    }).catch(function () { bt.disabled = false; alert("Could not update. Try again."); });
+  }
+  [].forEach.call(document.querySelectorAll("#rnTabs button"), function (b) {
+    b.addEventListener("click", function () { rnFilter = b.getAttribute("data-f"); [].forEach.call(document.querySelectorAll("#rnTabs button"), function (x) { x.classList.toggle("on", x === b); }); rnRender(); });
+  });
+
   function load(pass, fromGate) {
     $("updated").textContent = "Loading...";
     return fetch(SUPABASE_URL + "/rest/v1/rpc/stats_summary", {
@@ -239,7 +309,7 @@
       if (!res.ok) throw new Error("down");
       return res.json();
     }).then(function (d) {
-      lsSet(pass); $("gate").hidden = true; $("dash").hidden = false; render(d);
+      lsSet(pass); $("gate").hidden = true; $("dash").hidden = false; render(d); rnLoad(pass);
     }).catch(function (e) {
       if (e.message === "denied") {
         lsSet(""); $("dash").hidden = true; $("gate").hidden = false;
