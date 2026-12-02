@@ -189,7 +189,8 @@
         <form class="runner-form" id="runnerForm" novalidate>
 
           <fieldset class="rf-group">
-            <legend>About you</legend>
+            <legend><span class="rf-n">1</span>About you</legend>
+            <p class="rf-help">So we know who you are and how to reach you.</p>
             <div class="rf-grid">
               <div class="field"><label for="rf_name">Full name *</label><input id="rf_name" name="full_name" autocomplete="name" required maxlength="120"></div>
               <div class="field"><label for="rf_age">Age *</label><input id="rf_age" name="age" type="number" inputmode="numeric" min="18" max="99" required></div>
@@ -199,7 +200,8 @@
           </fieldset>
 
           <fieldset class="rf-group">
-            <legend>Where you are</legend>
+            <legend><span class="rf-n">2</span>Where you are</legend>
+            <p class="rf-help">We offer errands to runners near where they are.</p>
             <div class="rf-grid">
               <div class="field"><label for="rf_city">City *</label><input id="rf_city" name="city" autocomplete="address-level2" required maxlength="100"></div>
               <div class="field"><label for="rf_state">State or province *</label><input id="rf_state" name="state" autocomplete="address-level1" required maxlength="100"></div>
@@ -209,17 +211,20 @@
           </fieldset>
 
           <fieldset class="rf-group">
-            <legend>What kind of work *</legend>
+            <legend><span class="rf-n">3</span>What kind of work *</legend>
+            <p class="rf-help">Just around your city, or open to trips too?</p>
             <div class="check-grid"><label class="check"><input type="radio" name="work_area" value="local" required><span>Local jobs only, around my city</span></label><label class="check"><input type="radio" name="work_area" value="local_and_travel" required><span>Local jobs, and I am open to out-of-town trips</span></label></div>
           </fieldset>
 
           <fieldset class="rf-group">
-            <legend>What can you do? Check everything that fits *</legend>
+            <legend><span class="rf-n">4</span>What can you do? *</legend>
+            <p class="rf-help">Check everything that fits. We only offer you the kinds of jobs you pick here.</p>
             <div class="check-grid"><label class="check"><input type="checkbox" name="services" value="A to B runs"><span>A to B runs</span></label><label class="check"><input type="checkbox" name="services" value="Payment and document drop-offs"><span>Payment and document drop-offs</span></label><label class="check"><input type="checkbox" name="services" value="Business errands"><span>Business errands</span></label><label class="check"><input type="checkbox" name="services" value="Courier and hand delivery"><span>Courier and hand delivery</span></label><label class="check"><input type="checkbox" name="services" value="Show up for someone (wait in line, sign, attend)"><span>Show up for someone (wait in line, sign, attend)</span></label><label class="check"><input type="checkbox" name="services" value="In-person checks and photos"><span>In-person checks and photos</span></label><label class="check"><input type="checkbox" name="services" value="Grocery and supply runs"><span>Grocery and supply runs</span></label><label class="check"><input type="checkbox" name="services" value="House checks"><span>House checks</span></label><label class="check"><input type="checkbox" name="services" value="Furniture assembly"><span>Furniture assembly</span></label><label class="check"><input type="checkbox" name="services" value="Moving help (lifting)"><span>Moving help (lifting)</span></label><label class="check"><input type="checkbox" name="services" value="Small haul-away"><span>Small haul-away</span></label><label class="check"><input type="checkbox" name="services" value="Box truck deliveries"><span>Box truck deliveries</span></label><label class="check"><input type="checkbox" name="services" value="Driving a customer&#x27;s car"><span>Driving a customer&#x27;s car</span></label><label class="check"><input type="checkbox" name="services" value="Pet transport"><span>Pet transport</span></label><label class="check"><input type="checkbox" name="services" value="Hand-carry by air (you travel)"><span>Hand-carry by air (you travel)</span></label></div>
           </fieldset>
 
           <fieldset class="rf-group">
-            <legend>How do you get around? *</legend>
+            <legend><span class="rf-n">5</span>How do you get around? *</legend>
+            <p class="rf-help">Check all that apply. No car is fine for some errands.</p>
             <div class="check-grid"><label class="check"><input type="checkbox" name="transport" value="Car"><span>Car</span></label><label class="check"><input type="checkbox" name="transport" value="Pickup truck"><span>Pickup truck</span></label><label class="check"><input type="checkbox" name="transport" value="Cargo van"><span>Cargo van</span></label><label class="check"><input type="checkbox" name="transport" value="Box truck"><span>Box truck</span></label><label class="check"><input type="checkbox" name="transport" value="Motorcycle"><span>Motorcycle</span></label><label class="check"><input type="checkbox" name="transport" value="Bicycle"><span>Bicycle</span></label><label class="check"><input type="checkbox" name="transport" value="Public transit"><span>Public transit</span></label><label class="check"><input type="checkbox" name="transport" value="On foot only"><span>On foot only</span></label></div>
             <div class="rf-sub"><span class="rf-q">Do you have a valid driver's license? *</span>
               <div class="check-grid"><label class="check"><input type="radio" name="drivers_license" value="yes" required><span>Yes</span></label><label class="check"><input type="radio" name="drivers_license" value="no" required><span>No</span></label></div>
@@ -227,12 +232,14 @@
           </fieldset>
 
           <fieldset class="rf-group">
-            <legend>When are you usually free? *</legend>
+            <legend><span class="rf-n">6</span>When are you usually free? *</legend>
+            <p class="rf-help">Rough is fine. You always choose whether to take an errand.</p>
             <div class="check-grid"><label class="check"><input type="checkbox" name="availability" value="Weekday mornings"><span>Weekday mornings</span></label><label class="check"><input type="checkbox" name="availability" value="Weekday afternoons"><span>Weekday afternoons</span></label><label class="check"><input type="checkbox" name="availability" value="Evenings"><span>Evenings</span></label><label class="check"><input type="checkbox" name="availability" value="Weekends"><span>Weekends</span></label><label class="check"><input type="checkbox" name="availability" value="Same day / short notice"><span>Same day / short notice</span></label></div>
           </fieldset>
 
           <fieldset class="rf-group">
-            <legend>A little more</legend>
+            <legend><span class="rf-n">7</span>A little more <span class="rf-opt">(optional)</span></legend>
+            <p class="rf-help">Anything that helps us get to know you.</p>
             <div class="rf-grid">
               <div class="field"><label for="rf_lang">Languages you speak</label><input id="rf_lang" name="languages" placeholder="For example: English, Spanish" maxlength="200"></div>
               <div class="field"><label for="rf_heard">How did you hear about us?</label><input id="rf_heard" name="heard_from" maxlength="200"></div>
@@ -241,7 +248,7 @@
           </fieldset>
 
           <fieldset class="rf-group">
-            <legend>Please confirm *</legend>
+            <legend><span class="rf-n">8</span>Please confirm *</legend>
             <label class="check wide"><input type="checkbox" name="consent_18" required><span>I am 18 or older.</span></label>
             <label class="check wide"><input type="checkbox" name="consent_terms" required><span>I understand this is flexible, on-call work. AnyRun will reach out when an errand comes up near me, and I can say yes or no each time. It is not a full-time job.</span></label>
             <label class="check wide"><input type="checkbox" name="consent_contact" required><span>AnyRun Logistics may call or text me about errands and my application.</span></label>

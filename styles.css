@@ -553,19 +553,48 @@ body{font-family:var(--font-ui);}
 .btn{font-weight:600;letter-spacing:0;}
 
 /* runner application form */
+.manifest:has(.runner-form){padding:44px 48px;}
 .runner-form{display:block;}
-.rf-group{border:0;border-top:1px solid var(--border);margin:0;padding:22px 0 6px;min-width:0;}
-.rf-group:first-child{border-top:0;padding-top:0;}
-.rf-group legend{font-family:var(--font-head);font-weight:700;font-size:1.15rem;color:var(--ink);padding:0;margin-bottom:14px;}
-.rf-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 24px;}
-.check-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px 18px;}
-.check{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:3px;background:var(--bg);cursor:pointer;font-size:.98rem;line-height:1.35;}
-.check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--accent);}
-.check:has(input:checked){border-color:var(--accent);}
-.check.wide{margin-bottom:10px;}
-.rf-sub{margin-top:16px;}
-.rf-q{display:block;font-weight:600;margin-bottom:10px;}
+.rf-group{border:0;margin:0;padding:36px 0;min-width:0;border-top:1px dashed var(--border);}
+.rf-group:first-child{border-top:0;padding-top:4px;}
+.rf-group legend{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:700;font-size:1.35rem;line-height:1.25;color:var(--ink);padding:0;margin:0;}
+.rf-n{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-family:var(--font-ui);font-size:.95rem;font-weight:700;}
+.rf-opt{font-family:var(--font-ui);font-weight:400;font-size:.95rem;color:var(--ink-dim);}
+.rf-help{color:var(--ink-dim);font-size:.98rem;margin:8px 0 22px 44px;max-width:56ch;}
+.rf-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 28px;}
+.runner-form .field{gap:10px;}
+.runner-form .field input,.runner-form .field select,.runner-form .field textarea{padding:.95em 1em;font-size:1.05rem;border-radius:6px;}
+.runner-form .field textarea{min-height:140px;}
+.check-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px 14px;}
+.check{display:flex;align-items:center;gap:14px;min-height:56px;padding:14px 18px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);cursor:pointer;font-size:1.02rem;line-height:1.35;transition:border-color .15s,background .15s;}
+.check:hover{border-color:var(--accent);}
+.check input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--accent);}
+.check:has(input:checked){border-color:var(--accent);background:var(--bg-panel);box-shadow:inset 0 0 0 1px var(--accent);}
+.check.wide{margin-bottom:12px;align-items:flex-start;}
+.check.wide input{margin-top:2px;}
+.rf-sub{margin-top:28px;}
+.rf-q{display:block;font-weight:600;font-size:1.05rem;margin-bottom:12px;}
 .rf-missing .check, .rf-missing input, .rf-missing select{border-color:var(--stamp) !important;}
-.field label{font-size:.88rem;font-weight:600;letter-spacing:0;}
-.runner-form .submit-row{margin-top:18px;}
-@media (max-width:640px){.rf-grid{grid-template-columns:minmax(0,1fr);}.check-grid{grid-template-columns:minmax(0,1fr);}}
+.field label{font-size:.92rem;font-weight:600;letter-spacing:0;}
+.runner-form .submit-row{margin-top:8px;padding-top:28px;border-top:1px dashed var(--border);}
+.runner-form .submit-row .btn{min-height:52px;padding:0 1.8em;font-size:1rem;}
+@media (max-width:640px){
+  .manifest:has(.runner-form){padding:26px 18px;}
+  .rf-group{padding:30px 0;}
+  .rf-grid{grid-template-columns:minmax(0,1fr);gap:20px;}
+  .check-grid{grid-template-columns:minmax(0,1fr);gap:10px;}
+  .rf-help{margin-left:0;}
+}
+
+/* header: never wrap menu words; tablets use the MENU button like phones */
+nav.links a{white-space:nowrap;}
+@media (max-width:900px){
+  nav.links{position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:2px solid var(--border);flex-direction:column;align-items:flex-start;gap:0;display:none;}
+  nav.links.open{display:flex;}
+  nav.links a{padding:16px 24px;width:100%;border-top:1px solid var(--border);}
+  .menu-btn{display:block;}
+}
+/* keep step headings out of the fieldset border so the divider sits above them */
+.rf-group legend{float:left;width:100%;}
+.rf-group > :not(legend){clear:both;}
+.rf-help{padding-top:8px;margin-top:0;}
