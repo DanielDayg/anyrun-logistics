@@ -51,6 +51,9 @@
 ## Odd jobs by job and city
 Every odd job above also has a page per city, for example [furniture assembly in Phoenix](https://anyrunlogistics.com/furniture-assembly-in-phoenix.html) or [moving help in Houston](https://anyrunlogistics.com/moving-help-in-houston.html). City hub: [odd jobs by city and state](https://anyrunlogistics.com/odd-jobs.html). Spanish: [trabajos varios y mandados](https://anyrunlogistics.com/trabajos-varios-y-mandados.html).
 
+## Towns
+Beyond the major metros, AnyRun has pages for over 1,000 more US towns, each with errands, A to B runs and payment drop-offs: [towns we cover](https://anyrunlogistics.com/towns-we-cover.html).
+
 ## Coverage
 United States: major metros in 45 states plus Washington, D.C., with state pages for all 50 states. Canada: Toronto, Montreal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg, Quebec City and more, by trip. Latin America: Mexico, Central and South America by trip.
 
