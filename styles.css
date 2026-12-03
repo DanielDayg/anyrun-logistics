@@ -13,7 +13,7 @@
   --bg-panel-2:#E7DABF;
   --ink:#1C1B18;
   --ink-dim:#5B5648;
-  --accent:#D9541F;
+  --accent:#A9431A;
   --accent-ink:#FFFFFF;
   --line:#2F5560;
   --stamp:#A23324;
@@ -55,7 +55,7 @@
   --bg-panel-2:#E7DABF;
   --ink:#1C1B18;
   --ink-dim:#5B5648;
-  --accent:#D9541F;
+  --accent:#A9431A;
   --accent-ink:#FFFFFF;
   --line:#2F5560;
   --stamp:#A23324;
@@ -142,6 +142,7 @@ nav.links a{
   color:var(--ink);text-decoration:none;
 }
 nav.links a:hover{color:var(--accent);}
+nav.links a.btn,nav.links a.btn:hover{color:var(--accent-ink);}
 .btn{
   display:inline-flex;align-items:center;gap:.5em;
   font-family:var(--font-ui);
@@ -286,7 +287,7 @@ form.quote-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);g
 /* ---------- footer ---------- */
 footer{background:var(--bg-panel-2);border-top:2px solid var(--border);padding:56px 0 32px;}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px;}
-footer h4{
+footer h3,footer h4{
   font-family:var(--font-ui);font-size:.78rem;letter-spacing:.08em;
   color:var(--ink-dim);margin:0 0 14px;
 }
