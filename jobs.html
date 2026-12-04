@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Orders | AnyRun Logistics</title>
+<meta name="description" content="Private job order admin.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://anyrunlogistics.com/jobs.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Job Orders | AnyRun Logistics">
+<meta property="og:description" content="Private job order admin.">
+<meta property="og:url" content="https://anyrunlogistics.com/jobs.html">
+<meta property="og:image" content="https://anyrunlogistics.com/og-image.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+.agreement{max-width:780px;}
+.agreement .ag-title{font-size:1.6rem;margin-bottom:4px;}
+.agreement .ag-ver{font-family:var(--mono,monospace);font-size:.85rem;opacity:.8;margin-bottom:1.6em;}
+.agreement h3{font-size:1.2rem;margin:1.8em 0 .5em;}
+.agreement ul{padding-left:1.2em;margin:.4em 0 1em;}
+.agreement li{margin:.35em 0;}
+.tbl{overflow-x:auto;margin:1em 0 1.2em;}
+table.pay{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem;}
+table.pay th,table.pay td{border:1px solid rgba(0,0,0,.18);padding:10px 12px;text-align:left;vertical-align:top;}
+table.pay thead th{background:rgba(0,0,0,.05);}
+table.pay tbody th span{display:block;font-weight:400;font-size:.85rem;opacity:.8;margin-top:3px;}
+@media print{header,footer,.breadcrumb,.no-print,.menu-btn{display:none!important;} body{background:#fff;} a{color:#000;text-decoration:none;}}
+
+table.jo{border-collapse:collapse;width:100%;margin:8px 0 18px;font-size:.98rem;}
+table.jo th,table.jo td{border:1px solid rgba(0,0,0,.18);padding:10px 12px;text-align:left;vertical-align:top;}
+table.jo th{width:32%;background:rgba(0,0,0,.04);font-weight:600;}
+table.jo ul{margin:0;padding-left:1.1em;} table.jo li{margin:.3em 0;}
+.pre{white-space:pre-wrap;margin-top:4px;}
+.sigbox{border:2px solid var(--ink,#1b1b1b);padding:18px;margin:18px 0;background:rgba(255,255,255,.5);}
+.sigbox label{display:block;margin:10px 0;}
+.sigbox input[type=text]{width:100%;max-width:420px;font-size:1.1rem;padding:10px;}
+.signed{border:2px solid #2e6b3a;padding:16px;margin:18px 0;color:#1f4d29;background:rgba(46,107,58,.07);}
+.signed .sig{font-family:"Brush Script MT","Segoe Script",cursive;font-size:1.8rem;}
+.err{color:#9b1c1c;font-weight:600;}
+.muted{opacity:.75;font-size:.9rem;}
+@media (max-width:600px){table.jo th{width:38%;}}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;} @media (max-width:640px){.g2{grid-template-columns:1fr;}}
+#jf label{display:block;margin:8px 0;font-weight:600;font-size:.92rem;}
+#jf input:not([type=checkbox]),#jf select,#jf textarea{display:block;width:100%;margin-top:4px;padding:9px;font:inherit;font-weight:400;}
+.ck{font-weight:400!important;} .ckg{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;}
+.jl{border:1px solid rgba(0,0,0,.18);padding:12px 14px;margin:10px 0;background:rgba(255,255,255,.45);}
+.jl .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.pill{display:inline-block;padding:2px 8px;border:1px solid currentColor;font-size:.78rem;margin-right:6px;}
+.jl button{margin:6px 6px 0 0;padding:6px 10px;font-size:.85rem;cursor:pointer;}
+.linkbox{width:100%;font-family:monospace;font-size:.8rem;padding:8px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a href="index.html#top" class="logo"><span class="logo-mark">any<em>run</em></span><span class="logo-tag">Logistics</span></a>
+    <nav class="links" id="navLinks">
+      <a href="index.html#move">What We Do</a>
+      <a href="index.html#how">How It Works</a>
+      <a href="become-a-runner.html">Become a Runner</a>
+      <a href="index.html#quote" class="btn" style="margin-top:8px;">Get a Quote</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">MENU</button>
+  </div>
+</header>
+
+<div class="breadcrumb">
+  <div class="wrap">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li>Job Orders</li>
+    </ol>
+  </div>
+</div>
+
+<main>
+  <section class="service-hero" style="padding-bottom:12px;"><div class="wrap" style="max-width:900px;">
+    <p class="eyebrow">Private</p><h1>Job Orders</h1>
+    <p class="lede">Create a Job Order, send the customer the signing link, and track deposits and completion.</p>
+  </div></section>
+  <section style="padding-top:0;"><div class="wrap" style="max-width:900px;">
+    <form id="gate" class="sigbox"><label for="pass">Passcode (same as Site Stats)</label>
+      <input id="pass" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+      <p style="margin-top:12px;"><button class="btn" type="submit">Open</button> <span id="gateErr" class="err"></span></p></form>
+    <div id="app" hidden>
+      <p><button class="btn" id="newBtn" type="button">New Job Order</button> <button class="btn btn-ghost" id="refresh" type="button">Refresh</button> <button class="btn btn-ghost" id="lock" type="button">Lock</button></p>
+      <form id="jf" class="sigbox" hidden>
+        <h2 style="font-size:1.3rem;">New Job Order</h2>
+        <div class="g2">
+          <label>Customer full name<input name="customer_name" required minlength="2"></label>
+          <label>Customer email<input name="customer_email" type="email"></label>
+          <label>Customer phone<input name="customer_phone"></label>
+          <label>Job type<select name="job_type"><option value="errand">Errand, A to B run, drop-off or waiting</option><option value="standin">Stand-in: show up for the customer</option><option value="purchase">Purchase for them (buy-for-me, Marketplace, payment drop-off)</option><option value="shopping_abroad">US shopping shipped abroad</option><option value="overseas_errand">Errand for a customer outside the US</option><option value="oddjob">Odd job, assembly or haul-away</option><option value="moving">Moving help or box truck</option><option value="travel">Hand-carry by air or travel job</option><option value="vehicle">Drive a vehicle</option><option value="pet">Pet transport</option><option value="legal">Legal document delivery or process serving</option></select></label>
+        </div>
+        <label>Job title (short)<input name="title" required placeholder="Deliver signed documents from Phoenix to Tucson"></label>
+        <label>Exactly what we will do<textarea name="scope" required rows="4" placeholder="Pick up one sealed envelope from ... and hand it to ... at ... Get their name and a photo at handoff."></textarea></label>
+        <div class="g2">
+          <label>Start or pickup<input name="pickup" placeholder="Address or city"></label>
+          <label>Finish or deliver to<input name="dropoff" placeholder="Address or city"></label>
+          <label>When<input name="schedule" required placeholder="Friday Dec 12, pickup 9 to 11 am, deliver by 3 pm"></label>
+          <label class="ck" style="margin-top:28px;"><input type="checkbox" name="firm_deadline"> Firm deadline</label>
+        </div>
+        <label>Proof the job is done<input name="proof" required value="Photo at pickup and at handoff, with the receiver's name"></label>
+        <div class="g2">
+          <label>Total price ($)<input name="total" type="number" step="0.01" min="0" required></label>
+          <label>Payment plan<select name="plan_key"><option value="full">100% before we start. Nothing is due at the end.</option><option value="full_purchase">The full item or payment amount plus our fee before we buy or pay. Not</option><option value="half">50% to book. The other 50% when the work is done, before the item is u</option><option value="travel">Travel costs plus 50% of our fee before we book travel. The rest befor</option><option value="vehicle">50% to book. The other 50% at delivery, before the keys are handed ove</option><option value="pet">50% to book. The other 50% at pickup, before travel starts.</option><option value="invoice">Approved business account: invoice due within 7 days after the job is </option></select></label>
+          <label>Pay before we start ($)<input name="due_before" type="number" step="0.01" min="0" required></label>
+          <label>Pay when done ($)<input name="due_after" type="number" step="0.01" min="0" required></label>
+        </div>
+        <p class="muted" id="planHint"></p>
+        <label>Payment schedule (shown to customer)<input name="plan" required></label>
+        <label>How to pay<input name="pay_methods" required value="Zelle or Cash App (in the US), Wise (outside the US)"></label>
+        <div class="g2">
+          <label>Purchase limit ($, purchases only)<input name="purchase_limit" type="number" step="0.01" min="0"></label>
+          <label>Declared value ($, optional)<input name="declared_value" type="number" step="0.01" min="0"></label>
+          <label>Extra time rate (optional)<input name="extra_rate" placeholder="$30 per hour after the first 15 minutes"></label>
+          <label>Signed for AnyRun by<input name="rep_name" required value="Daniel Day"></label>
+        </div>
+        <fieldset style="border:0;padding:0;margin:10px 0;"><legend>Terms for this job (set by job type, you can change)</legend><div class="ckg"><label class="ck"><input type="checkbox" name="cl" value="standin"> Stand-in</label><label class="ck"><input type="checkbox" name="cl" value="purchase"> Purchase authorization</label><label class="ck"><input type="checkbox" name="cl" value="abroad"> Customer outside the United States</label><label class="ck"><input type="checkbox" name="cl" value="carrier"> International shipping</label><label class="ck"><input type="checkbox" name="cl" value="oddjob"> Odd jobs</label><label class="ck"><input type="checkbox" name="cl" value="moving"> Moving and box truck</label><label class="ck"><input type="checkbox" name="cl" value="travel"> Travel and hand-carry</label><label class="ck"><input type="checkbox" name="cl" value="vehicle"> Vehicle</label><label class="ck"><input type="checkbox" name="cl" value="pet"> Pet</label><label class="ck"><input type="checkbox" name="cl" value="legal"> Legal documents</label></div></fieldset>
+        <label>Special terms (optional)<textarea name="special_terms" rows="2"></textarea></label>
+        <label>Private notes (customer never sees)<textarea name="notes" rows="2"></textarea></label>
+        <p><button class="btn" type="submit" id="cbtn">Create and get signing link</button> <span id="ferr" class="err"></span></p>
+      </form>
+      <div id="made"></div>
+      <h2 style="font-size:1.3rem;margin-top:24px;">All Job Orders</h2>
+      <div id="list" class="muted">Loading...</div>
+    </div>
+  </div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>AnyRun Logistics</h3>
+        <p>Errands, A to B runs, payment drop-offs and odd jobs across the US, plus courier runs, hand-carry by air, and car and pet transport. Quoted by a person, run by people you can trust.</p>
+      </div>
+      <div>
+        <h3>Get In Touch</h3>
+        <ul>
+          <li><a href="mailto:anyrunlogistics@gmail.com">anyrunlogistics@gmail.com</a></li>
+          <li><a href="tel:+16026235550">(602) 623-5550</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>On This Site</h3>
+        <ul>
+          <li><a href="index.html#move">What We Do</a></li>
+          <li><a href="index.html#how">How It Works</a></li>
+          <li><a href="index.html#quote">Get a Quote</a></li>
+          <li><a href="delivery-types.html">All Delivery Types</a></li>
+          <li><a href="routes.html">City-to-City Routes</a></li>
+          <li><a href="service-areas.html">Service Areas</a></li>
+          <li><a href="send-a-package-to-latin-america.html">Send to Latin America</a></li>
+          <li><a href="odd-jobs.html">Odd Jobs</a></li>
+          <li><a href="services.html">All Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="become-a-runner.html">Become a Runner</a></li>
+          <li><a href="answers.html">Questions &amp; Answers</a></li>
+          <li><a href="car-shipping-routes.html">State Shipping Routes</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal-line">
+      <span>&copy; <span id="year"></span> AnyRun Logistics. Legal transport and courier services only, in compliance with applicable state and federal regulations.</span>
+      <span><a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+var SB = "https://husfnbzhgudmrrmhjqqc.supabase.co", KEY = "sb_publishable_JsyLHn2vc3AMCGFjAq_xKw_B4-IcVDv";
+function rpc(fn, body) {
+  return fetch(SB + "/rest/v1/rpc/" + fn, { method: "POST", headers: { "apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    .then(function (r) { if (!r.ok) return r.text().then(function (t) { throw new Error(t || r.status); }); return r.json(); });
+}
+function e(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function money(n) { return "$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function when(t) { return t ? new Date(t).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) : ""; }
+var CLAUSES = {"standin": ["Stand-in", "We act only for the tasks listed in this Job Order. We do not sign legal, financial or medical documents for you, make decisions for you, or appear in court. You will give us any authorization letter or form the other party requires."], "purchase": ["Purchase authorization", "You authorize us to buy the item(s) or deliver the payment described in this Job Order, up to the purchase limit shown, including tax. Items bought for you belong to you. Their cost is refundable only to the extent the seller refunds it. If the real price is higher than the limit, we will ask you before buying."], "abroad": ["Customer outside the United States", "Full payment is due before we start. You or your receiver pay any import duties, taxes and fees in the destination country. We do not ship to, buy for or work for any country, company or person under US sanctions, and we do not provide a US address, phone number, account, identity or IP address to anyone."], "carrier": ["International shipping", "Once we hand a package to a shipping carrier, that carrier's rules, delivery times and liability limits apply. We give you the tracking number and help with any carrier claim. Carrier insurance is added only if you ask and pay for it."], "oddjob": ["Odd jobs", "We do not do licensed trade work (electrical, plumbing, gas, HVAC or roofing). You confirm you have permission to have the work done at the property and that you will tell us about any hazards."], "moving": ["Moving and box truck", "You tell us about stairs, elevators, long carries and very heavy items before the job. Extra time beyond the Job Order is billed at the extra time rate shown. You pack and secure fragile items unless this Job Order says we do."], "travel": ["Travel and hand-carry", "Travel costs are non-refundable once booked. You describe the contents truthfully. We inspect everything we carry and may refuse anything. Customs decisions, duties and delays at either border are outside our control, and duties are paid by you or the receiver."], "vehicle": ["Vehicle", "You confirm you have the right to have the vehicle driven, that it is registered, carries the insurance your state requires and is safe to drive. We note and photograph its condition at pickup. Fuel, tolls and parking are paid as stated in this Job Order."], "pet": ["Pet", "You confirm the animal is healthy enough to travel and provide any required health papers, food and carrier. We are not responsible for illness or behavior not caused by our care. If the animal becomes unwell, we may take it to a vet at your cost and will tell you right away."], "legal": ["Legal documents", "We are not a licensed process server, attorney or notary. You confirm the court and state allow service by a non-party adult, and you are responsible for deadlines and for filing any proof of service. We give you a written account of the delivery."]};
+var AG_VERSION = "2026-12-04";
+function jobOrderHTML(j) {
+  var rows = [];
+  function row(k, v, raw) { if (v === null || v === undefined || v === "") return; rows.push('<tr><th scope="row">' + e(k) + '</th><td>' + (raw ? v : e(v)) + '</td></tr>'); }
+  row("Job number", j.job_no);
+  row("Issued", when(j.created_at));
+  row("Customer", [j.customer_name, j.customer_email, j.customer_phone].filter(Boolean).join(", "));
+  row("The job", '<strong>' + e(j.title) + '</strong><div class="pre">' + e(j.scope) + '</div>', true);
+  row("Start or pickup", j.pickup);
+  row("Finish or deliver to", j.dropoff);
+  row("When", j.schedule + (j.firm_deadline ? " (firm deadline)" : ""));
+  row("Proof the job is done", j.proof);
+  row("Total price", money(j.total));
+  row("Pay before we start", money(j.due_before));
+  row("Pay when the job is done", money(j.due_after));
+  row("Payment schedule", j.plan);
+  row("How to pay", j.pay_methods);
+  if (j.purchase_limit != null) row("Purchase limit", money(j.purchase_limit) + " including tax");
+  if (j.declared_value != null) row("Declared value", money(j.declared_value));
+  row("Extra time rate", j.extra_rate);
+  var terms = (j.clauses || []).filter(function (k) { return CLAUSES[k]; }).map(function (k) { return '<li><strong>' + e(CLAUSES[k][0]) + ':</strong> ' + e(CLAUSES[k][1]) + '</li>'; });
+  if (j.special_terms) terms.push('<li><strong>Special terms:</strong> ' + e(j.special_terms) + '</li>');
+  if (terms.length) row("Terms for this job", "<ul>" + terms.join("") + "</ul>", true);
+  row("Agreement", 'This Job Order is part of the <a href="terms.html">AnyRun Logistics Customer Service Agreement</a>, version ' + e(j.agreement_version) + '.', true);
+  row("Signed for AnyRun", e(j.rep_name) + ", for AnyRun Logistics, by issuing this Job Order on " + e(when(j.created_at)), true);
+  return '<table class="jo">' + rows.join("") + '</table>';
+}
+var TYPES = {"errand": [], "standin": ["standin"], "purchase": ["purchase"], "shopping_abroad": ["purchase", "abroad", "carrier"], "overseas_errand": ["abroad", "standin"], "oddjob": ["oddjob"], "moving": ["moving"], "travel": ["travel"], "vehicle": ["vehicle"], "pet": ["pet"], "legal": ["legal"]}; var PLANS = {"full": [1, "100% before we start. Nothing is due at the end."], "full_purchase": [1, "The full item or payment amount plus our fee before we buy or pay. Nothing is due at the end."], "half": [0.5, "50% to book. The other 50% when the work is done, before the item is unloaded or handed over."], "travel": [0.5, "Travel costs plus 50% of our fee before we book travel. The rest before handoff at the destination."], "vehicle": [0.5, "50% to book. The other 50% at delivery, before the keys are handed over."], "pet": [0.5, "50% to book. The other 50% at pickup, before travel starts."], "invoice": [0, "Approved business account: invoice due within 7 days after the job is done."]}; var VERSION = "2026-12-04";
+(function () {
+  var LS = "ar_stats_pass", $ = function (id) { return document.getElementById(id); }, F = $("jf"), JOBS = [];
+  function pass() { try { return localStorage.getItem(LS) || ""; } catch (x) { return ""; } }
+  function setPass(v) { try { localStorage.setItem(LS, v); } catch (x) {} }
+  function link(t) { return "https://anyrunlogistics.com/sign.html#t=" + t; }
+  function open(p, fromGate) {
+    return rpc("job_list", { pass: p }).then(function (d) { setPass(p); JOBS = d || []; $("gate").hidden = true; $("app").hidden = false; list(); })
+      .catch(function () { if (fromGate) $("gateErr").textContent = "That passcode is not right."; });
+  }
+  $("gate").addEventListener("submit", function (ev) { ev.preventDefault(); open($("pass").value.trim(), true); });
+  if (pass()) open(pass(), false);
+  $("lock").onclick = function () { setPass(""); location.reload(); };
+  $("refresh").onclick = function () { open(pass(), false); };
+  $("newBtn").onclick = function () { F.hidden = !F.hidden; if (!F.hidden) { applyType(); F.customer_name.focus(); } };
+  function suggestPlan() {
+    var t = F.job_type.value, tot = Number(F.total.value || 0);
+    if (["purchase", "shopping_abroad"].indexOf(t) >= 0) return "full_purchase";
+    if (["overseas_errand", "legal"].indexOf(t) >= 0) return "full";
+    if (t === "travel" || t === "vehicle" || t === "pet") return t;
+    return tot < 150 ? "full" : "half";
+  }
+  function applyPlan() {
+    var p = PLANS[F.plan_key.value], tot = Number(F.total.value || 0);
+    F.plan.value = p[1];
+    var before = Math.round(tot * p[0] * 100) / 100; F.due_before.value = tot ? before.toFixed(2) : ""; F.due_after.value = tot ? (tot - before).toFixed(2) : "";
+    $("planHint").textContent = F.plan_key.value === "travel" ? "Travel job: add the travel costs to 'Pay before we start' and lower 'Pay when done' so they add up to the total." : "";
+  }
+  function applyType() {
+    var cl = TYPES[F.job_type.value] || [];
+    Array.prototype.forEach.call(F.querySelectorAll("input[name=cl]"), function (c) { c.checked = cl.indexOf(c.value) >= 0; });
+    F.plan_key.value = suggestPlan(); applyPlan();
+  }
+  F.job_type.addEventListener("change", applyType);
+  F.total.addEventListener("input", function () { F.plan_key.value = suggestPlan(); applyPlan(); });
+  F.plan_key.addEventListener("change", applyPlan);
+  F.due_before.addEventListener("input", function () { var t = Number(F.total.value || 0), b = Number(F.due_before.value || 0); F.due_after.value = Math.max(0, t - b).toFixed(2); });
+  F.addEventListener("submit", function (ev) {
+    ev.preventDefault(); $("ferr").textContent = "";
+    var tot = Number(F.total.value), b = Number(F.due_before.value), a = Number(F.due_after.value);
+    if (Math.abs(b + a - tot) > 0.01 && F.plan_key.value !== "travel") { $("ferr").textContent = "Before + when done must add up to the total."; return; }
+    var j = {}; ["customer_name","customer_email","customer_phone","job_type","title","scope","pickup","dropoff","schedule","proof","total","due_before","due_after","plan","pay_methods","purchase_limit","declared_value","extra_rate","special_terms","rep_name","notes"].forEach(function (k) { j[k] = F[k].value.trim(); });
+    j.firm_deadline = F.firm_deadline.checked; j.agreement_version = VERSION;
+    j.clauses = Array.prototype.filter.call(F.querySelectorAll("input[name=cl]"), function (c) { return c.checked; }).map(function (c) { return c.value; });
+    $("cbtn").disabled = true;
+    rpc("job_create", { pass: pass(), j: j }).then(function (r) {
+      $("cbtn").disabled = false; F.reset(); F.hidden = true;
+      var first = j.customer_name.split(" ")[0], L = link(r.token);
+      var msg = "Hi " + first + ", here is your AnyRun Logistics Job Order " + r.job_no + " for: " + j.title + ". Please read and sign it here: " + L +
+        (Number(j.due_before) > 0 ? " Once it is signed, please send the " + money(j.due_before) + " payment by " + j.pay_methods + " and we will get started." : "") + " Thank you! Daniel, AnyRun Logistics";
+      $("made").innerHTML = '<div class="signed"><p><strong>' + e(r.job_no) + ' created.</strong> Send this to the customer:</p><textarea class="linkbox" rows="5" id="msg">' + e(msg) + '</textarea><p><button class="btn" type="button" id="cp">Copy message</button> <a href="' + e(L) + '" target="_blank" rel="noopener">Open signing page</a></p></div>';
+      $("cp").onclick = function () { navigator.clipboard.writeText($("msg").value); $("cp").textContent = "Copied"; };
+      open(pass(), false);
+    }).catch(function (x) { $("cbtn").disabled = false; $("ferr").textContent = "Could not create it. Check the required fields. " + String(x.message || "").slice(0, 120); });
+  });
+  function list() {
+    if (!JOBS.length) { $("list").textContent = "No Job Orders yet."; return; }
+    $("list").innerHTML = JOBS.map(function (j, i) {
+      var st = j.status === "void" ? "VOID" : j.status === "signed" ? "SIGNED " + when(j.signed_at) : "WAITING FOR SIGNATURE";
+      var b = function (w, lab, on) { return '<button type="button" data-i="' + i + '" data-w="' + (on ? "undo_" + w : w) + '">' + (on ? "Undo: " : "") + lab + '</button>'; };
+      return '<div class="jl"><div class="top"><div><strong>' + e(j.job_no) + '</strong> ' + e(j.customer_name) + ': ' + e(j.title) + '</div><div>' + money(j.total) + '</div></div>' +
+        '<div style="margin-top:6px;"><span class="pill">' + e(st) + '</span>' + (j.deposit_paid_at ? '<span class="pill">FIRST PAYMENT IN</span>' : '') + (j.completed_at ? '<span class="pill">DONE</span>' : '') + (j.balance_paid_at ? '<span class="pill">PAID IN FULL</span>' : '') + '</div>' +
+        '<div class="muted" style="margin-top:4px;">Before: ' + money(j.due_before) + ' / When done: ' + money(j.due_after) + ' / ' + e(j.schedule) + (j.notes ? ' / Notes: ' + e(j.notes) : '') + '</div>' +
+        (j.status === "void" ? "" : '<div>' + b("deposit_paid", "First payment received", j.deposit_paid_at) + b("completed", "Job done", j.completed_at) + (Number(j.due_after) > 0 ? b("balance_paid", "Balance received", j.balance_paid_at) : "") +
+        '<button type="button" data-copy="' + i + '">Copy signing link</button><a href="' + e(link(j.token)) + '" target="_blank" rel="noopener">View</a> <button type="button" data-i="' + i + '" data-w="void">Void</button></div>') + '</div>';
+    }).join("");
+  }
+  $("list").addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (t.dataset.copy) { navigator.clipboard.writeText(link(JOBS[t.dataset.copy].token)); t.textContent = "Copied"; return; }
+    if (!t.dataset.w) return;
+    if (t.dataset.w === "void" && !confirm("Void this Job Order? The customer link will stop working.")) return;
+    rpc("job_mark", { pass: pass(), job_id: JOBS[t.dataset.i].id, what: t.dataset.w }).then(function () { open(pass(), false); });
+  });
+})();
+</script>
+<script src="app.js"></script>
+
+</body>
+</html>
