@@ -78,8 +78,15 @@ if (quoteForm) {
       source_page: window.location.pathname.split('/').pop() || 'index.html'
     };
 
-    var ES = document.documentElement.lang === 'es';
-    var MSG = ES ? {
+    var LANG = document.documentElement.lang;
+    var ES = LANG === 'es';
+    var MSG = LANG === 'vi' ? {
+      choose: 'Vui lòng chọn bạn cần gì trước khi gửi.',
+      busy: 'Đang gửi...',
+      done: 'Đã nhận yêu cầu. Chúng tôi sẽ trả lời qua email trong khoảng một ngày làm việc (giờ Mỹ).',
+      sent: 'Đã gửi',
+      fail: 'Có lỗi khi gửi. Vui lòng email anyrunlogistics@gmail.com.'
+    } : ES ? {
       choose: 'Por favor elija qué quiere enviar antes de continuar.',
       busy: 'Enviando...',
       done: 'Solicitud recibida. Le responderemos por correo en un día hábil.',
