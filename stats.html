@@ -270,6 +270,12 @@
       row("Gets around by", (a.transport || []).join(", ") + "  |  driver's license: " + a.drivers_license);
       row("Free", (a.availability || []).join(", "));
       row("Languages", a.languages); row("About", a.about); row("Heard about us", a.heard_from); row("Your notes", a.notes);
+      function fmt(t) { return new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
+      if (a.status === "approved") {
+        row("Welcome email", a.welcome_sent_at ? "sent " + fmt(a.welcome_sent_at) : "not sent yet");
+        row("Runner Agreement", a.agreement_signed_at ? "SIGNED by " + a.agreement_signer + ", " + fmt(a.agreement_signed_at) : "not signed yet");
+      }
+      if (a.status === "denied") row("Decline email", a.decline_sent_at ? "sent " + fmt(a.decline_sent_at) : "not sent");
       var acts = el("div", "acts");
       var tel = el("a", null, "Call " + a.phone); tel.href = "tel:" + a.phone.replace(/[^\d+]/g, ""); acts.appendChild(tel);
       var sms = el("a", null, "Text"); sms.href = "sms:" + a.phone.replace(/[^\d+]/g, ""); acts.appendChild(sms);
@@ -279,6 +285,16 @@
         var bt = el("button", b[2], b[1]); bt.type = "button";
         bt.addEventListener("click", function () { rnSet(a, b[0], bt); }); acts.appendChild(bt);
       });
+      if (a.status === "approved") {
+        var rw = el("button", null, a.welcome_sent_at ? "Resend welcome email" : "Send welcome email"); rw.type = "button";
+        rw.addEventListener("click", function () { rnMail(a, "welcome", rw); }); acts.appendChild(rw);
+        if (a.agreement_token) { var cl = el("button", null, "Copy agreement link"); cl.type = "button";
+          cl.addEventListener("click", function () { navigator.clipboard.writeText("https://anyrunlogistics.com/runner-agreement.html#t=" + a.agreement_token); cl.textContent = "Copied"; }); acts.appendChild(cl); }
+      }
+      if (a.status === "denied" && !a.decline_sent_at) {
+        var dm = el("button", null, "Send decline email"); dm.type = "button";
+        dm.addEventListener("click", function () { rnMail(a, "decline", dm); }); acts.appendChild(dm);
+      }
       c.appendChild(acts); box.appendChild(c);
     });
   }
@@ -290,9 +306,27 @@
   function rnSet(a, status, bt) {
     var note = status === "denied" ? (window.prompt("Optional note to yourself about why (leave blank to skip):", "") || null) : null;
     bt.disabled = true;
+    var sendDecline = status === "denied" && window.confirm("Send them a short, polite decline email?\n\nOK = deny and email them\nCancel = deny without an email");
     rnCall("runner_set_status", { pass: lsGet(), app_id: a.id, new_status: status, note: note }).then(function (u) {
       for (var i = 0; i < RN.length; i++) if (RN[i].id === a.id) RN[i] = u; rnRender();
+      if (status === "approved") rnMail(u, "welcome", null);
+      if (sendDecline) rnMail(u, "decline", null);
     }).catch(function () { bt.disabled = false; alert("Could not update. Try again."); });
+  }
+  function rnMail(a, kind, bt) {
+    if (bt) { bt.disabled = true; bt.textContent = "Sending..."; }
+    fetch(SUPABASE_URL + "/functions/v1/runner-email", { method: "POST", headers: { "apikey": SUPABASE_ANON_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ pass: lsGet(), app_id: a.id, kind: kind }) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (x.ok) { alert((kind === "welcome" ? "Welcome email with the Runner Agreement link" : "Decline email") + " sent to " + x.d.to + "."); return rnLoad(lsGet()); }
+        if (x.d && x.d.text) {
+          if (window.confirm("The email could not be sent automatically (" + (x.d.detail || "error") + ").\n\nOpen it in Gmail so you can send it yourself?")) {
+            window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(x.d.to) + "&su=" + encodeURIComponent(x.d.subject) + "&body=" + encodeURIComponent(x.d.text), "_blank", "noopener");
+          }
+        } else alert("Email not sent: " + ((x.d && x.d.error) || "unknown error"));
+        if (bt) { bt.disabled = false; bt.textContent = kind === "welcome" ? "Send welcome email" : "Send decline email"; }
+        rnLoad(lsGet());
+      }).catch(function () { alert("Email not sent. Check your connection and try again."); if (bt) bt.disabled = false; });
   }
   [].forEach.call(document.querySelectorAll("#rnTabs button"), function (b) {
     b.addEventListener("click", function () { rnFilter = b.getAttribute("data-f"); [].forEach.call(document.querySelectorAll("#rnTabs button"), function (x) { x.classList.toggle("on", x === b); }); rnRender(); });
