@@ -105,7 +105,7 @@
 
     <div class="st-card" id="runnersCard">
       <h2>Runner applications <span id="rnCount" class="st-sub" style="font-size:.9rem;"></span></h2>
-      <p class="note">New applications from the Become a Runner page. Approve or deny each one. Approving does not message them, so call or text them yourself.</p>
+      <p class="note">New applications from the Become a Runner page. Each applicant gets a thank-you email right away. Approve to send the welcome email with their Runner Agreement and profile links, then their profile shows up here.</p>
       <div class="rn-tabs" id="rnTabs">
         <button type="button" data-f="pending" class="on">Pending</button><button type="button" data-f="approved">Approved</button><button type="button" data-f="denied">Denied</button><button type="button" data-f="all">All</button>
       </div>
@@ -301,6 +301,10 @@
         if (a.agreement_token) { var cp = el("button", null, "Copy profile link"); cp.type = "button";
           cp.addEventListener("click", function () { navigator.clipboard.writeText("https://anyrunlogistics.com/runner-profile.html#t=" + a.agreement_token); cp.textContent = "Copied"; }); acts.appendChild(cp); }
       }
+      if (!a.received_sent_at && a.status !== "denied") {
+        var ty = el("button", null, "Send thank-you email"); ty.type = "button";
+        ty.addEventListener("click", function () { rnMail(a, "received", ty); }); acts.appendChild(ty);
+      }
       if (a.status === "denied" && !a.decline_sent_at) {
         var dm = el("button", null, "Send decline email"); dm.type = "button";
         dm.addEventListener("click", function () { rnMail(a, "decline", dm); }); acts.appendChild(dm);
@@ -368,13 +372,13 @@
     fetch(SUPABASE_URL + "/functions/v1/runner-email", { method: "POST", headers: { "apikey": SUPABASE_ANON_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ pass: lsGet(), app_id: a.id, kind: kind }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) {
-        if (x.ok) { alert((kind === "welcome" ? "Welcome email with the Runner Agreement link" : "Decline email") + " sent to " + x.d.to + "."); return rnLoad(lsGet()); }
+        if (x.ok) { alert(x.d.skipped ? "The thank-you email was already sent." : (kind === "welcome" ? "Welcome email with the Runner Agreement and profile links" : kind === "received" ? "Thank-you email" : "Decline email") + " sent" + (x.d.to ? " to " + x.d.to : "") + "."); return rnLoad(lsGet()); }
         if (x.d && x.d.text) {
           if (window.confirm("The email could not be sent automatically (" + (x.d.detail || "error") + ").\n\nOpen it in Gmail so you can send it yourself?")) {
             window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(x.d.to) + "&su=" + encodeURIComponent(x.d.subject) + "&body=" + encodeURIComponent(x.d.text), "_blank", "noopener");
           }
-        } else alert("Email not sent: " + ((x.d && x.d.error) || "unknown error"));
-        if (bt) { bt.disabled = false; bt.textContent = kind === "welcome" ? "Send welcome email" : "Send decline email"; }
+        } else alert("Email not sent: " + ((x.d && (x.d.detail || x.d.error)) || "unknown error"));
+        if (bt) { bt.disabled = false; bt.textContent = kind === "welcome" ? "Send welcome email" : kind === "received" ? "Send thank-you email" : "Send decline email"; }
         rnLoad(lsGet());
       }).catch(function () { alert("Email not sent. Check your connection and try again."); if (bt) bt.disabled = false; });
   }
