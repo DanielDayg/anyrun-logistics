@@ -260,7 +260,7 @@ function jobOrderHTML(j) {
     setVal("city", d.city || r.city); setVal("state", d.state || r.state); setVal("zip", d.zip || r.zip); setVal("country", d.country || r.country);
     setVal("languages", d.languages || r.languages);
     FIELDS.forEach(function (k) { if (d[k] != null) setVal(k, d[k]); });
-    if (r.profile) setVal("dob", r.profile.dob);
+    if (r.profile) { setVal("dob", r.profile.dob); $("pf_c1").checked = !!d.confirm_true; $("pf_c2").checked = !!d.confirm_updates; $("pf_c3").checked = !!d.confirm_photo; }
     MULTI.forEach(function (k) { var vals = d[k] || []; [].forEach.call(form.querySelectorAll('input[name="' + k + '"]'), function (x) { x.checked = vals.indexOf(x.value) >= 0; }); });
     if (r.profile && r.profile.has_photo) { $("pfPhotoNote").textContent = "Your photo is on file. Choose a new one only to replace it."; if ($("pfPhotoPrev").tagName !== "IMG") $("pfPhotoPrev").textContent = "Photo on file"; }
     if (r.profile && r.profile.has_id) $("pfIdNote").textContent = "Your ID photo is on file. Choose a new one only to replace it.";
