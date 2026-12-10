@@ -195,7 +195,7 @@ var RV = "2026-12-05";
   function render(r) {
     st.textContent = "";
     if (r.signed_at) {
-      sig.innerHTML = '<div class="signed"><p><strong>Signed.</strong> Runner Agreement version ' + e(r.version) + ', signed electronically.</p><p class="sig">' + e(r.signer) + '</p><p>' + e(r.signer) + ', ' + e(when(r.signed_at)) + '</p><p class="muted">Record ID: ' + e((r.hash || "").slice(0, 16)) + '</p><p><strong>Next step:</strong> reply to your welcome email with a W-9 form (W-8BEN if you live outside the US). We will text you when a job comes up near you.</p></div>';
+      sig.innerHTML = '<div class="signed"><p><strong>Signed.</strong> Runner Agreement version ' + e(r.version) + ', signed electronically.</p><p class="sig">' + e(r.signer) + '</p><p>' + e(r.signer) + ', ' + e(when(r.signed_at)) + '</p><p class="muted">Record ID: ' + e((r.hash || "").slice(0, 16)) + '</p><p><strong>Next steps:</strong> <a href="runner-profile.html#t=' + tok + '">set up your runner profile</a>, then reply to your welcome email with a W-9 form (W-8BEN if you live outside the US). We will text you when a job comes up near you.</p></div>';
       return;
     }
     sig.innerHTML = '<form class="sigbox no-print" id="sf"><h2 style="font-size:1.3rem;">Sign your Runner Agreement</h2><p>For: <strong>' + e(r.full_name) + '</strong>, ' + e(r.city) + ', ' + e(r.state) + '. Please read the full agreement below first.</p>' +

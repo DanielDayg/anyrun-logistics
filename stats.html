@@ -48,6 +48,12 @@
   .st-empty{color:var(--ink-dim);font-size:.92rem;padding:6px 0;}
   .st-foot{color:var(--ink-dim);font-size:.82rem;margin-top:22px;}
   .rn-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px;}
+  .rn-prof{border-top:1px dashed var(--border);margin-top:12px;padding-top:10px;}
+  .rn-prof h4{font-size:.95rem;margin:0 0 8px;}
+  .rn-pics{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 10px;}
+  .rn-pics a{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--ink-dim);text-decoration:none;}
+  .rn-pics img{width:150px;height:150px;object-fit:cover;border:1px solid var(--border);}
+  .rn-pics button{font:inherit;font-size:.85rem;cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--ink);padding:8px 14px;min-height:40px;border-radius:3px;}
   .rn-tabs button{font:inherit;font-size:.85rem;cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--ink);padding:8px 14px;min-height:40px;border-radius:3px;}
   .rn-tabs button.on{border-color:var(--accent);color:var(--accent);font-weight:600;}
   .rn{border:1px solid var(--border);background:var(--bg);padding:14px;margin-bottom:12px;border-radius:3px;}
@@ -275,6 +281,8 @@
         row("Welcome email", a.welcome_sent_at ? "sent " + fmt(a.welcome_sent_at) : "not sent yet");
         row("Runner Agreement", a.agreement_signed_at ? "SIGNED by " + a.agreement_signer + ", " + fmt(a.agreement_signed_at) : "not signed yet");
       }
+      row("Thank-you email", a.received_sent_at ? "sent " + fmt(a.received_sent_at) : "not sent");
+      if (a.status === "approved") rnProfile(c, a, row, fmt);
       if (a.status === "denied") row("Decline email", a.decline_sent_at ? "sent " + fmt(a.decline_sent_at) : "not sent");
       var acts = el("div", "acts");
       var tel = el("a", null, "Call " + a.phone); tel.href = "tel:" + a.phone.replace(/[^\d+]/g, ""); acts.appendChild(tel);
@@ -290,12 +298,54 @@
         rw.addEventListener("click", function () { rnMail(a, "welcome", rw); }); acts.appendChild(rw);
         if (a.agreement_token) { var cl = el("button", null, "Copy agreement link"); cl.type = "button";
           cl.addEventListener("click", function () { navigator.clipboard.writeText("https://anyrunlogistics.com/runner-agreement.html#t=" + a.agreement_token); cl.textContent = "Copied"; }); acts.appendChild(cl); }
+        if (a.agreement_token) { var cp = el("button", null, "Copy profile link"); cp.type = "button";
+          cp.addEventListener("click", function () { navigator.clipboard.writeText("https://anyrunlogistics.com/runner-profile.html#t=" + a.agreement_token); cp.textContent = "Copied"; }); acts.appendChild(cp); }
       }
       if (a.status === "denied" && !a.decline_sent_at) {
         var dm = el("button", null, "Send decline email"); dm.type = "button";
         dm.addEventListener("click", function () { rnMail(a, "decline", dm); }); acts.appendChild(dm);
       }
       c.appendChild(acts); box.appendChild(c);
+    });
+  }
+  function rnProfile(c, a, row, fmt) {
+    var p = a.profile;
+    if (!p) { row("Runner profile", "not filled in yet"); return; }
+    var d = p.data || {}, L = { zelle: "Zelle", cashapp: "Cash App", yes: "yes", no: "no", not_sure: "not sure", no_vehicle: "does not drive for jobs",
+      same_day: "same day is fine", few_hours: "a few hours", day: "a day ahead", days: "a few days ahead", none: "nothing heavy", any: "anywhere" };
+    function v(x) { return x == null || x === "" ? "" : (L[x] || x); }
+    var age = p.dob ? Math.floor((Date.now() - new Date(p.dob + "T12:00:00")) / 31557600000) : "";
+    var box = el("div", "rn-prof"); c.appendChild(box);
+    box.appendChild(el("h4", null, "Runner profile (updated " + fmt(p.updated_at) + ")"));
+    var pics = el("div", "rn-pics"); box.appendChild(pics);
+    function prow(k, val) { if (!val) return; var r = el("div", "row"); r.appendChild(el("b", null, k + ": ")); r.appendChild(document.createTextNode(val)); box.appendChild(r); }
+    prow("Legal name", d.legal_name + (d.preferred_name ? " (goes by " + d.preferred_name + ")" : ""));
+    prow("Date of birth", p.dob + (age !== "" ? "  |  age " + age : ""));
+    prow("Phone / email", [d.phone, d.email].filter(Boolean).join("  |  "));
+    prow("Address", [d.street, d.unit, d.city, d.state, d.zip, d.country].filter(Boolean).join(", "));
+    prow("Emergency contact", [d.emergency_name, d.emergency_relation, d.emergency_phone].filter(Boolean).join(", "));
+    prow("Pay by", v(d.payout_method) + (d.payout_handle ? ": " + d.payout_handle : ""));
+    prow("ID", [d.license_state, d.license_exp ? "expires " + d.license_exp : ""].filter(Boolean).join(", "));
+    prow("Vehicle", [d.vehicle_type, d.vehicle_year, d.vehicle_color, d.vehicle_make, d.vehicle_plate ? "plate " + d.vehicle_plate : ""].filter(Boolean).join(" "));
+    prow("Insurance", d.insurance ? "current: " + v(d.insurance) + "  |  covers business use: " + v(d.insurance_business) : "");
+    prow("Travel", "up to " + v(d.travel_miles) + (d.travel_miles && d.travel_miles !== "any" ? " miles" : "") + "  |  overnight trips: " + (v(d.overnight) || "?") + "  |  will fly: " + (v(d.fly) || "?") + "  |  passport: " + (v(d.passport) || "?"));
+    prow("Can lift", d.lift === "none" ? "nothing heavy" : d.lift ? "up to " + d.lift + " lb" : "");
+    prow("Notice needed", v(d.notice)); prow("Free on", (d.days || []).join(", ")); prow("Has", (d.equipment || []).join(", "));
+    prow("Comfortable with", (d.comfortable || []).join(", ")); prow("Languages", d.languages);
+    prow("Social", [d.instagram && "Instagram " + d.instagram, d.facebook && "Facebook " + d.facebook, d.tiktok && "TikTok " + d.tiktok, d.linkedin && "LinkedIn " + d.linkedin].filter(Boolean).join("  |  "));
+    prow("About", d.bio);
+    var sb = el("button", null, "Show face photo and ID"); sb.type = "button"; pics.appendChild(sb);
+    sb.addEventListener("click", function () {
+      sb.disabled = true; sb.textContent = "Loading...";
+      fetch(SUPABASE_URL + "/functions/v1/runner-email", { method: "POST", headers: { "apikey": SUPABASE_ANON_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ pass: lsGet(), app_id: a.id, kind: "files" }) })
+        .then(function (r) { return r.json(); }).then(function (x) {
+          pics.textContent = "";
+          [["photo", "Face photo"], ["id", "ID"]].forEach(function (k) {
+            if (!x[k[0]]) { pics.appendChild(el("span", "st-empty", k[1] + ": none")); return; }
+            var fig = el("a"); fig.href = x[k[0]]; fig.target = "_blank"; fig.rel = "noopener";
+            var im = el("img"); im.src = x[k[0]]; im.alt = k[1]; fig.appendChild(im); fig.appendChild(el("span", null, k[1])); pics.appendChild(fig);
+          });
+        }).catch(function () { sb.disabled = false; sb.textContent = "Show face photo and ID"; alert("Could not load the photos. Try again."); });
     });
   }
   function rnCall(fn, body) {

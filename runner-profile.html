@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Runner Profile | AnyRun Logistics</title>
+<meta name="description" content="Private profile page for approved AnyRun Logistics runners.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://anyrunlogistics.com/runner-profile.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Runner Profile | AnyRun Logistics">
+<meta property="og:description" content="Private profile page for approved AnyRun Logistics runners.">
+<meta property="og:url" content="https://anyrunlogistics.com/runner-profile.html">
+<meta property="og:image" content="https://anyrunlogistics.com/og-image.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+.agreement{max-width:780px;}
+.agreement .ag-title{font-size:1.6rem;margin-bottom:4px;}
+.agreement .ag-ver{font-family:var(--mono,monospace);font-size:.85rem;opacity:.8;margin-bottom:1.6em;}
+.agreement h3{font-size:1.2rem;margin:1.8em 0 .5em;}
+.agreement ul{padding-left:1.2em;margin:.4em 0 1em;}
+.agreement li{margin:.35em 0;}
+.tbl{overflow-x:auto;margin:1em 0 1.2em;}
+table.pay{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem;}
+table.pay th,table.pay td{border:1px solid rgba(0,0,0,.18);padding:10px 12px;text-align:left;vertical-align:top;}
+table.pay thead th{background:rgba(0,0,0,.05);}
+table.pay tbody th span{display:block;font-weight:400;font-size:.85rem;opacity:.8;margin-top:3px;}
+@media print{header,footer,.breadcrumb,.no-print,.menu-btn{display:none!important;} body{background:#fff;} a{color:#000;text-decoration:none;}}
+
+.pf-photo{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:12px;}
+.pf-photo img,.pf-photo .ph{width:120px;height:120px;flex:none;}
+.pf-photo img{object-fit:cover;border:2px solid var(--border);background:rgba(0,0,0,.04);}
+.pf-photo .ph{display:grid;place-items:center;border:2px dashed var(--border);color:var(--ink-dim);font-size:.85rem;text-align:center;padding:6px;}
+.pf-ok{border:2px solid #2e6b3a;padding:16px;margin:18px 0;color:#1f4d29;background:rgba(46,107,58,.07);}
+.pf-note{font-size:.88rem;color:var(--ink-dim);margin-top:6px;}
+.pf-sub{margin:22px 0 10px;font-weight:600;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a href="index.html#top" class="logo"><span class="logo-mark">any<em>run</em></span><span class="logo-tag">Logistics</span></a>
+    <nav class="links" id="navLinks">
+      <a href="index.html#move">What We Do</a>
+      <a href="index.html#how">How It Works</a>
+      <a href="become-a-runner.html">Become a Runner</a>
+      <a href="index.html#quote" class="btn" style="margin-top:8px;">Get a Quote</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">MENU</button>
+  </div>
+</header>
+
+<div class="breadcrumb">
+  <div class="wrap">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li>Runner Profile</li>
+    </ol>
+  </div>
+</div>
+
+<main>
+  <section class="service-hero" style="padding-bottom:12px;">
+    <div class="wrap" style="max-width:900px;">
+      <p class="eyebrow">For Runners</p>
+      <h1 style="max-width:22ch;">Your runner profile</h1>
+      <p class="lede">Everything we need to send you jobs and pay you. It takes about ten minutes, and you can come back to this link to update it any time.</p>
+    </div>
+  </section>
+  <section style="padding-top:0;">
+    <div class="wrap" style="max-width:900px;">
+      <div id="state" class="muted"></div>
+      <div id="done"></div>
+      <div class="manifest" id="pfBox" hidden>
+        <form class="runner-form" id="pf" novalidate>
+          <fieldset class="rf-group">
+            <legend><span class="rf-n">1</span>Your photo *</legend>
+            <p class="rf-help">A clear, recent photo of your face. No sunglasses, hats or filters. A selfie in good light is perfect.</p>
+            <div class="pf-photo"><div id="pfPhotoPrev" class="ph">No photo yet</div><div class="field"><label for="pf_photo">Choose or take a photo</label><input id="pf_photo" type="file" accept="image/*"><p class="pf-note" id="pfPhotoNote">JPG, PNG or HEIC, up to 10 MB.</p></div></div>
+          </fieldset>
+          <fieldset class="rf-group">
+            <legend><span class="rf-n">2</span>About you</legend>
+            <p class="rf-help">Your legal name and date of birth are used for your contract and tax forms.</p>
+            <div class="rf-grid"><div class="field"><label for="pf_legal_name">Full legal name *</label><input id="pf_legal_name" name="legal_name" type="text" required autocomplete="name" maxlength="120"></div><div class="field"><label for="pf_preferred_name">Name you go by</label><input id="pf_preferred_name" name="preferred_name" type="text" maxlength="60" placeholder="Optional"></div><div class="field"><label for="pf_dob">Date of birth *</label><input id="pf_dob" name="dob" type="date" required ></div><div class="field"><label for="pf_phone">Phone (call and text) *</label><input id="pf_phone" name="phone" type="tel" required autocomplete="tel" maxlength="40"></div><div class="field"><label for="pf_email">Email *</label><input id="pf_email" name="email" type="email" required autocomplete="email" maxlength="200"></div><div class="field"><label for="pf_languages">Languages you speak</label><input id="pf_languages" name="languages" type="text" maxlength="200" placeholder="English, Spanish"></div></div>
+          </fieldset>
+          <fieldset class="rf-group">
+            <legend><span class="rf-n">3</span>Home address</legend>
+            <p class="rf-help">Needed for your tax forms and to offer you jobs near home. Never shown to customers.</p>
+            <div class="rf-grid"><div class="field full"><label for="pf_street">Street address *</label><input id="pf_street" name="street" type="text" required autocomplete="address-line1" maxlength="200"></div><div class="field"><label for="pf_unit">Apt, suite or unit</label><input id="pf_unit" name="unit" type="text" autocomplete="address-line2" maxlength="60" placeholder="Optional"></div><div class="field"><label for="pf_city">City *</label><input id="pf_city" name="city" type="text" required autocomplete="address-level2" maxlength="100"></div><div class="field"><label for="pf_state">State or province *</label><input id="pf_state" name="state" type="text" required autocomplete="address-level1" maxlength="100"></div><div class="field"><label for="pf_zip">ZIP or postal code *</label><input id="pf_zip" name="zip" type="text" required autocomplete="postal-code" maxlength="20"></div><div class="field"><label for="pf_country">Country *</label><input id="pf_country" name="country" type="text" required autocomplete="country-name" maxlength="60"></div></div>
+          </fieldset>
+          <fieldset class="rf-group">
+            <legend><span class="rf-n">4</span>Emergency contact</legend>
+            <p class="rf-help">Someone we can call if something happens to you on a job.</p>
+            <div class="rf-grid"><div class="field"><label for="pf_emergency_name">Their name *</label><input id="pf_emergency_name" name="emergency_name" type="text" required maxlength="120"></div><div class="field"><label for="pf_emergency_relation">How you know them *</label><input id="pf_emergency_relation" name="emergency_relation" type="text" required maxlength="60" placeholder="Mother, spouse, friend"></div><div class="field"><label for="pf_emergency_phone">Their phone *</label><input id="pf_emergency_phone" name="emergency_phone" type="tel" required maxlength="40"></div></div>
+          </fieldset>
+          <fieldset class="rf-group">
+            <legend><span class="rf-n">5</span>Getting paid</legend>
+            <p class="rf-help">We pay you the same day you finish a job and send proof.</p>
+            <div class="rf-grid"><div class="field"><label for="pf_payout_method">Pay me by *</label><select id="pf_payout_method" name="payout_method" required><option value="">Choose</option><option value="zelle">Zelle</option><option value="cashapp">Cash App</option></select></div><div class="field"><label for="pf_payout_handle">Zelle email or phone, or your $Cashtag *</label><input id="pf_payout_handle" name="payout_handle" type="text" required maxlength="120"></div></div>
+          </fieldset>
+          <fieldset class="rf-group">
+            <legend><span class="rf-n">6</span>Your ID *</legend>
+            <p class="rf-help">A photo of the front of your driver's license or state ID, so we can confirm who you are. It is stored privately and only the owner of AnyRun Logistics can see it. Never send your Social Security number here.</p>
+            <div class="rf-grid"><div class="field full"><label for="pf_idfile">Photo of your ID</label><input id="pf_idfile" type="file" accept="image/*"><p class="pf-note" id="pfIdNote">JPG, PNG or HEIC, up to 10 MB.</p></div><div class="field"><label for="pf_license_state">License or ID state</label><input id="pf_license_state" name="license_state" type="text" maxlength="40"></div><div class="field"><label for="pf_license_exp">Expiration date</label><input id="pf_license_exp" name="license_exp" type="date" ></div></div>
+          </fieldset>
+          <fieldset class="rf-group">
+            <legend><span class="rf-n">7</span>Your vehicle</legend>
+            <p class="rf-help">Skip this if you do not drive for jobs. Customers may be told what car to look for.</p>
+            <div class="rf-grid"><div class="field"><label for="pf_vehicle_type">Vehicle</label><select id="pf_vehicle_type" name="vehicle_type"><option value="">Choose</option><option value="None">None</option><option value="Car">Car</option><option value="SUV">SUV</option><option value="Minivan">Minivan</option><option value="Pickup truck">Pickup truck</option><option value="Cargo van">Cargo van</option><option value="Box truck">Box truck</option><option value="Motorcycle">Motorcycle</option><option value="Bicycle or e-bike">Bicycle or e-bike</option></select></div><div class="field"><label for="pf_vehicle_make">Make and model</label><input id="pf_vehicle_make" name="vehicle_make" type="text" maxlength="80" placeholder="Toyota Camry"></div><div class="field"><label for="pf_vehicle_year">Year</label><input id="pf_vehicle_year" name="vehicle_year" type="number" min="1960" max="2030" inputmode="numeric"></div><div class="field"><label for="pf_vehicle_color">Color</label><input id="pf_vehicle_color" name="vehicle_color" type="text" maxlength="30"></div><div class="field"><label for="pf_vehicle_plate">License plate</label><input id="pf_vehicle_plate" name="vehicle_plate" type="text" maxlength="15" placeholder="Optional"></div><div class="field"><label for="pf_insurance">Is your auto insurance current?</label><select id="pf_insurance" name="insurance"><option value="">Choose</option><option value="yes">Yes</option><option value="no">No</option><option value="no_vehicle">I do not drive for jobs</option></select></div><div class="field"><label for="pf_insurance_business">Does it cover business or delivery use?</label><select id="pf_insurance_business" name="insurance_business"><option value="">Choose</option><option value="yes">Yes</option><option value="no">No</option><option value="not_sure">Not sure</option><option value="no_vehicle">I do not drive for jobs</option></select></div></div>
+          </fieldset>
+          <fieldset class="rf-group">
+            <legend><span class="rf-n">8</span>The work you want</legend>
+            <p class="rf-help">So we only offer you jobs that fit.</p>
+            <div class="rf-grid"><div class="field"><label for="pf_travel_miles">How far will you go for a job? *</label><select id="pf_travel_miles" name="travel_miles" required><option value="">Choose</option><option value="5">Up to 5 miles</option><option value="10">Up to 10 miles</option><option value="25">Up to 25 miles</option><option value="50">Up to 50 miles</option><option value="100">Up to 100 miles</option><option value="any">Anywhere, including long trips</option></select></div><div class="field"><label for="pf_lift">How much can you lift safely? *</label><select id="pf_lift" name="lift" required><option value="">Choose</option><option value="none">Nothing heavy</option><option value="25">Up to 25 lb</option><option value="50">Up to 50 lb</option><option value="75">Up to 75 lb</option><option value="100">100 lb or more</option></select></div><div class="field"><label for="pf_overnight">Overnight or out-of-state trips?</label><select id="pf_overnight" name="overnight"><option value="">Choose</option><option value="yes">Yes</option><option value="no">No</option></select></div><div class="field"><label for="pf_fly">Willing to fly for a job?</label><select id="pf_fly" name="fly"><option value="">Choose</option><option value="yes">Yes</option><option value="no">No</option></select></div><div class="field"><label for="pf_passport">Do you have a valid passport?</label><select id="pf_passport" name="passport"><option value="">Choose</option><option value="yes">Yes</option><option value="no">No</option></select></div><div class="field"><label for="pf_notice">How much notice do you need?</label><select id="pf_notice" name="notice"><option value="">Choose</option><option value="same_day">Same day is fine</option><option value="few_hours">A few hours</option><option value="day">A day ahead</option><option value="days">A few days ahead</option></select></div></div><p class="pf-sub">Days you are usually free</p><div class="check-grid"><label class="check"><input type="checkbox" name="days" value="Monday"><span>Monday</span></label><label class="check"><input type="checkbox" name="days" value="Tuesday"><span>Tuesday</span></label><label class="check"><input type="checkbox" name="days" value="Wednesday"><span>Wednesday</span></label><label class="check"><input type="checkbox" name="days" value="Thursday"><span>Thursday</span></label><label class="check"><input type="checkbox" name="days" value="Friday"><span>Friday</span></label><label class="check"><input type="checkbox" name="days" value="Saturday"><span>Saturday</span></label><label class="check"><input type="checkbox" name="days" value="Sunday"><span>Sunday</span></label></div><p class="pf-sub">Things you have</p><div class="check-grid"><label class="check"><input type="checkbox" name="equipment" value="Hand truck or dolly"><span>Hand truck or dolly</span></label><label class="check"><input type="checkbox" name="equipment" value="Moving blankets"><span>Moving blankets</span></label><label class="check"><input type="checkbox" name="equipment" value="Ratchet straps"><span>Ratchet straps</span></label><label class="check"><input type="checkbox" name="equipment" value="Basic tools"><span>Basic tools</span></label><label class="check"><input type="checkbox" name="equipment" value="Phone with a good camera"><span>Phone with a good camera</span></label><label class="check"><input type="checkbox" name="equipment" value="Cooler or insulated bag"><span>Cooler or insulated bag</span></label><label class="check"><input type="checkbox" name="equipment" value="Car charger"><span>Car charger</span></label></div><p class="pf-sub">You are comfortable with</p><div class="check-grid"><label class="check"><input type="checkbox" name="comfortable" value="Dogs"><span>Dogs</span></label><label class="check"><input type="checkbox" name="comfortable" value="Cats"><span>Cats</span></label><label class="check"><input type="checkbox" name="comfortable" value="Older adults"><span>Older adults</span></label><label class="check"><input type="checkbox" name="comfortable" value="Long drives"><span>Long drives</span></label><label class="check"><input type="checkbox" name="comfortable" value="Night jobs"><span>Night jobs</span></label><label class="check"><input type="checkbox" name="comfortable" value="Stairs and heavy lifting"><span>Stairs and heavy lifting</span></label><label class="check"><input type="checkbox" name="comfortable" value="Talking with customers in person"><span>Talking with customers in person</span></label></div>
+          </fieldset>
+          <fieldset class="rf-group">
+            <legend><span class="rf-n">9</span>Social media</legend>
+            <p class="rf-help">Optional. It helps us get to know you. Leave it blank if you prefer.</p>
+            <div class="rf-grid"><div class="field"><label for="pf_instagram">Instagram</label><input id="pf_instagram" name="instagram" type="text" maxlength="100" placeholder="@name"></div><div class="field"><label for="pf_facebook">Facebook</label><input id="pf_facebook" name="facebook" type="text" maxlength="200" placeholder="Link or name"></div><div class="field"><label for="pf_tiktok">TikTok</label><input id="pf_tiktok" name="tiktok" type="text" maxlength="100" placeholder="@name"></div><div class="field"><label for="pf_linkedin">LinkedIn</label><input id="pf_linkedin" name="linkedin" type="text" maxlength="200" placeholder="Link"></div></div>
+          </fieldset>
+          <fieldset class="rf-group">
+            <legend><span class="rf-n">10</span>A little about you</legend>
+            <p class="rf-help">Optional. A few friendly lines a customer might read before a job.</p>
+            <div class="field full"><label for="pf_bio">About you</label><textarea id="pf_bio" name="bio" maxlength="500" placeholder="Reliable and on time, great with older adults and dogs. I have a pickup truck."></textarea></div>
+          </fieldset>
+          <fieldset class="rf-group">
+            <legend><span class="rf-n">11</span>Please confirm *</legend>
+            <div class="check-grid" style="grid-template-columns:1fr;"><label class="check"><input type="checkbox" id="pf_c1"><span>The information on this page is true and complete.</span></label><label class="check"><input type="checkbox" id="pf_c2"><span>I will tell AnyRun Logistics right away if my license, insurance, vehicle or contact details change.</span></label><label class="check"><input type="checkbox" id="pf_c3"><span>AnyRun Logistics may share my first name, photo and vehicle with a customer before a job so they know who is coming.</span></label></div>
+          </fieldset>
+          <div class="submit-row" style="margin-top:28px;"><button class="btn" type="submit" id="pfSave">Save My Profile</button><p id="pfErr" class="err" role="alert"></p></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>AnyRun Logistics</h3>
+        <p>Errands, A to B runs, payment drop-offs and odd jobs across the US, plus courier runs, hand-carry by air, and car and pet transport. Quoted by a person, run by people you can trust.</p>
+      </div>
+      <div>
+        <h3>Get In Touch</h3>
+        <ul>
+          <li><a href="mailto:anyrunlogistics@gmail.com">anyrunlogistics@gmail.com</a></li>
+          <li><a href="tel:+16026235550">(602) 623-5550</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>On This Site</h3>
+        <ul>
+          <li><a href="index.html#move">What We Do</a></li>
+          <li><a href="index.html#how">How It Works</a></li>
+          <li><a href="index.html#quote">Get a Quote</a></li>
+          <li><a href="delivery-types.html">All Delivery Types</a></li>
+          <li><a href="routes.html">City-to-City Routes</a></li>
+          <li><a href="service-areas.html">Service Areas</a></li>
+          <li><a href="send-a-package-to-latin-america.html">Send to Latin America</a></li>
+          <li><a href="odd-jobs.html">Odd Jobs</a></li>
+          <li><a href="services.html">All Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="become-a-runner.html">Become a Runner</a></li>
+          <li><a href="answers.html">Questions &amp; Answers</a></li>
+          <li><a href="car-shipping-routes.html">State Shipping Routes</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal-line">
+      <span>&copy; <span id="year"></span> AnyRun Logistics. Legal transport and courier services only, in compliance with applicable state and federal regulations.</span>
+      <span><a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+var SB = "https://husfnbzhgudmrrmhjqqc.supabase.co", KEY = "sb_publishable_JsyLHn2vc3AMCGFjAq_xKw_B4-IcVDv";
+function rpc(fn, body) {
+  return fetch(SB + "/rest/v1/rpc/" + fn, { method: "POST", headers: { "apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    .then(function (r) { if (!r.ok) return r.text().then(function (t) { throw new Error(t || r.status); }); return r.json(); });
+}
+function e(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function money(n) { return "$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function when(t) { return t ? new Date(t).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) : ""; }
+var CLAUSES = {"standin": ["Stand-in", "We act only for the tasks listed in this Job Order. We do not sign legal, financial or medical documents for you, make decisions for you, or appear in court. You will give us any authorization letter or form the other party requires."], "purchase": ["Purchase authorization", "You authorize us to buy the item(s) or deliver the payment described in this Job Order, up to the purchase limit shown, including tax. Items bought for you belong to you. Their cost is refundable only to the extent the seller refunds it. If the real price is higher than the limit, we will ask you before buying."], "abroad": ["Customer outside the United States", "Full payment is due before we start. You or your receiver pay any import duties, taxes and fees in the destination country. We do not ship to, buy for or work for any country, company or person under US sanctions, and we do not provide a US address, phone number, account, identity or IP address to anyone."], "carrier": ["International shipping", "Once we hand a package to a shipping carrier, that carrier's rules, delivery times and liability limits apply. We give you the tracking number and help with any carrier claim. Carrier insurance is added only if you ask and pay for it."], "oddjob": ["Odd jobs", "We do not do licensed trade work (electrical, plumbing, gas, HVAC or roofing). You confirm you have permission to have the work done at the property and that you will tell us about any hazards."], "moving": ["Moving and box truck", "You tell us about stairs, elevators, long carries and very heavy items before the job. Extra time beyond the Job Order is billed at the extra time rate shown. You pack and secure fragile items unless this Job Order says we do."], "travel": ["Travel and hand-carry", "Travel costs are non-refundable once booked. You describe the contents truthfully. We inspect everything we carry and may refuse anything. Customs decisions, duties and delays at either border are outside our control, and duties are paid by you or the receiver."], "vehicle": ["Vehicle", "You confirm you have the right to have the vehicle driven, that it is registered, carries the insurance your state requires and is safe to drive. We note and photograph its condition at pickup. Fuel, tolls and parking are paid as stated in this Job Order."], "pet": ["Pet", "You confirm the animal is healthy enough to travel and provide any required health papers, food and carrier. We are not responsible for illness or behavior not caused by our care. If the animal becomes unwell, we may take it to a vet at your cost and will tell you right away."], "legal": ["Legal documents", "We are not a licensed process server, attorney or notary. You confirm the court and state allow service by a non-party adult, and you are responsible for deadlines and for filing any proof of service. We give you a written account of the delivery."]};
+var AG_VERSION = "2026-12-04";
+function jobOrderHTML(j) {
+  var rows = [];
+  function row(k, v, raw) { if (v === null || v === undefined || v === "") return; rows.push('<tr><th scope="row">' + e(k) + '</th><td>' + (raw ? v : e(v)) + '</td></tr>'); }
+  row("Job number", j.job_no);
+  row("Issued", when(j.created_at));
+  row("Customer", [j.customer_name, j.customer_email, j.customer_phone].filter(Boolean).join(", "));
+  row("The job", '<strong>' + e(j.title) + '</strong><div class="pre">' + e(j.scope) + '</div>', true);
+  row("Start or pickup", j.pickup);
+  row("Finish or deliver to", j.dropoff);
+  row("When", j.schedule + (j.firm_deadline ? " (firm deadline)" : ""));
+  row("Proof the job is done", j.proof);
+  row("Total price", money(j.total));
+  row("Pay before we start", money(j.due_before));
+  row("Pay when the job is done", money(j.due_after));
+  row("Payment schedule", j.plan);
+  row("How to pay", j.pay_methods);
+  if (j.purchase_limit != null) row("Purchase limit", money(j.purchase_limit) + " including tax");
+  if (j.declared_value != null) row("Declared value", money(j.declared_value));
+  row("Extra time rate", j.extra_rate);
+  var terms = (j.clauses || []).filter(function (k) { return CLAUSES[k]; }).map(function (k) { return '<li><strong>' + e(CLAUSES[k][0]) + ':</strong> ' + e(CLAUSES[k][1]) + '</li>'; });
+  if (j.special_terms) terms.push('<li><strong>Special terms:</strong> ' + e(j.special_terms) + '</li>');
+  if (terms.length) row("Terms for this job", "<ul>" + terms.join("") + "</ul>", true);
+  row("Agreement", 'This Job Order is part of the <a href="terms.html">AnyRun Logistics Customer Service Agreement</a>, version ' + e(j.agreement_version) + '.', true);
+  row("Signed for AnyRun", e(j.rep_name) + ", for AnyRun Logistics, by issuing this Job Order on " + e(when(j.created_at)), true);
+  return '<table class="jo">' + rows.join("") + '</table>';
+}
+
+(function () {
+  var m = location.hash.match(/t=([a-f0-9]{64})/), tok = m && m[1], $ = function (id) { return document.getElementById(id); };
+  var st = $("state"), box = $("pfBox"), form = $("pf"), P = null, files = { photo: null, id: null };
+  if (!tok) { st.innerHTML = "Approved runners get a personal profile link by email. Questions: anyrunlogistics@gmail.com or (602) 623-5550."; return; }
+  st.textContent = "Loading...";
+  var FIELDS = ["legal_name","preferred_name","phone","email","languages","street","unit","city","state","zip","country","emergency_name","emergency_relation","emergency_phone",
+    "payout_method","payout_handle","license_state","license_exp","vehicle_type","vehicle_make","vehicle_year","vehicle_color","vehicle_plate","insurance","insurance_business",
+    "travel_miles","lift","overnight","fly","passport","notice","instagram","facebook","tiktok","linkedin","bio"];
+  var MULTI = ["days","equipment","comfortable"];
+  function setVal(k, v) { var el = $("pf_" + k); if (el && v != null && v !== "") el.value = v; }
+  function shrink(file) {
+    // big phone photos become a 1600px JPEG when the browser can read them; otherwise the original is uploaded
+    if (!window.createImageBitmap) return Promise.resolve(file);
+    return createImageBitmap(file).then(function (bmp) {
+      var s = Math.min(1, 1600 / Math.max(bmp.width, bmp.height)), c = document.createElement("canvas");
+      c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s); c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      return new Promise(function (res) { c.toBlob(function (b) { res(b || file); }, "image/jpeg", 0.85); });
+    }).catch(function () { return file; });
+  }
+  function upload(kind, file) {
+    return shrink(file).then(function (b) {
+      var type = b.type || "image/jpeg", ext = (type.split("/")[1] || "jpg").replace("jpeg", "jpg");
+      var path = tok + "/" + kind + "-" + Date.now() + "." + ext;
+      return fetch(SB + "/storage/v1/object/runner-files/" + path, { method: "POST", headers: { "apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": type }, body: b })
+        .then(function (r) { if (!r.ok) return r.text().then(function (t) { throw new Error("upload " + kind + ": " + t); }); return path; });
+    });
+  }
+  function pick(input, kind, note) {
+    input.addEventListener("change", function () {
+      var fl = input.files && input.files[0]; files[kind] = null;
+      if (!fl) return;
+      if (fl.size > 10 * 1024 * 1024) { $(note).textContent = "That file is over 10 MB. Please choose a smaller photo."; input.value = ""; return; }
+      files[kind] = fl; $(note).textContent = "Ready: " + fl.name;
+      if (kind === "photo") { var img = document.createElement("img"); img.id = "pfPhotoPrev"; img.alt = "Your photo"; img.src = URL.createObjectURL(fl); $("pfPhotoPrev").replaceWith(img); }
+    });
+  }
+  pick($("pf_photo"), "photo", "pfPhotoNote"); pick($("pf_idfile"), "id", "pfIdNote");
+  function fill(r) {
+    P = r; st.textContent = ""; box.hidden = false;
+    var d = (r.profile && r.profile.data) || {};
+    setVal("legal_name", d.legal_name || r.full_name); setVal("phone", d.phone || r.phone); setVal("email", d.email || r.email);
+    setVal("city", d.city || r.city); setVal("state", d.state || r.state); setVal("zip", d.zip || r.zip); setVal("country", d.country || r.country);
+    setVal("languages", d.languages || r.languages);
+    FIELDS.forEach(function (k) { if (d[k] != null) setVal(k, d[k]); });
+    if (r.profile) setVal("dob", r.profile.dob);
+    MULTI.forEach(function (k) { var vals = d[k] || []; [].forEach.call(form.querySelectorAll('input[name="' + k + '"]'), function (x) { x.checked = vals.indexOf(x.value) >= 0; }); });
+    if (r.profile && r.profile.has_photo) { $("pfPhotoNote").textContent = "Your photo is on file. Choose a new one only to replace it."; if ($("pfPhotoPrev").tagName !== "IMG") $("pfPhotoPrev").textContent = "Photo on file"; }
+    if (r.profile && r.profile.has_id) $("pfIdNote").textContent = "Your ID photo is on file. Choose a new one only to replace it.";
+    if (r.profile) $("done").innerHTML = '<div class="pf-ok"><strong>Your profile is saved</strong> (last updated ' + e(when(r.profile.updated_at)) + '). Change anything below and save again.</div>';
+  }
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var err = $("pfErr"), btn = $("pfSave"), d = {}; err.textContent = "";
+    FIELDS.forEach(function (k) { var el = $("pf_" + k); if (el) d[k] = el.value.trim(); });
+    MULTI.forEach(function (k) { d[k] = [].map.call(form.querySelectorAll('input[name="' + k + '"]:checked'), function (x) { return x.value; }); });
+    d.confirm_true = $("pf_c1").checked; d.confirm_updates = $("pf_c2").checked; d.confirm_photo = $("pf_c3").checked;
+    var dob = $("pf_dob").value, has = P.profile || {};
+    var need = [["legal_name","your full legal name"],["phone","your phone"],["email","your email"],["street","your street address"],["city","your city"],["state","your state"],
+      ["zip","your ZIP code"],["country","your country"],["emergency_name","an emergency contact name"],["emergency_relation","how you know your emergency contact"],
+      ["emergency_phone","your emergency contact's phone"],["payout_method","how you want to be paid"],["payout_handle","your Zelle or Cash App details"],
+      ["travel_miles","how far you will go for a job"],["lift","how much you can lift"]];
+    for (var i = 0; i < need.length; i++) if (!d[need[i][0]]) { err.textContent = "Please add " + need[i][1] + "."; $("pf_" + need[i][0]).focus(); return; }
+    if (!dob) { err.textContent = "Please add your date of birth."; $("pf_dob").focus(); return; }
+    if (!files.photo && !has.has_photo) { err.textContent = "Please add a photo of your face (step 1)."; return; }
+    if (!files.id && !has.has_id) { err.textContent = "Please add a photo of your ID (step 6)."; return; }
+    if (!d.confirm_true || !d.confirm_updates || !d.confirm_photo) { err.textContent = "Please tick the three boxes at the end."; return; }
+    btn.disabled = true; btn.textContent = "Saving...";
+    var photoPath = null;
+    (files.photo ? upload("photo", files.photo) : Promise.resolve(null))
+      .then(function (p) { photoPath = p; return files.id ? upload("id", files.id) : null; })
+      .then(function (idPath) { return rpc("runner_profile_save", { tok: tok, d: d, dob: dob, photo: photoPath, idp: idPath }); })
+      .then(function (r) {
+        files = { photo: null, id: null }; $("pf_photo").value = ""; $("pf_idfile").value = "";
+        fill(r); btn.disabled = false; btn.textContent = "Save My Profile";
+        $("done").innerHTML = '<div class="pf-ok"><strong>Thank you, your profile is saved.</strong> ' + (r.signed ? "" : 'Next, please <a href="runner-agreement.html#t=' + tok + '">sign your Runner Agreement</a>. ') + 'We will text you when a job comes up near you. You can update this page any time with the same link.</div>';
+        window.scrollTo(0, 0);
+      }).catch(function (x) {
+        btn.disabled = false; btn.textContent = "Save My Profile";
+        var msg = String(x && x.message || "");
+        err.textContent = /18 or older/.test(msg) ? "Runners must be 18 or older. Please check your date of birth." :
+          /upload/.test(msg) ? "Your photo did not upload. Please try a different photo, or email it to anyrunlogistics@gmail.com." :
+          "Something went wrong saving your profile. Please try again, or email anyrunlogistics@gmail.com.";
+      });
+  });
+  rpc("runner_profile_get", { tok: tok }).then(fill).catch(function () { st.innerHTML = '<span class="err">We could not find this profile link.</span> Please contact anyrunlogistics@gmail.com or (602) 623-5550.'; });
+})();
+</script>
+<script src="app.js"></script>
+
+</body>
+</html>
