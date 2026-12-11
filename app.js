@@ -154,6 +154,15 @@ if (quoteForm) {
     var page = location.pathname.split('/').pop() || 'index.html';
     var seenKey = 'ar_pv_' + page;
     if (sessionStorage.getItem(seenKey)) return;
+    // Count only real people: search engine crawlers render pages but never scroll, tap, click or type.
+    var evs = ['scroll', 'pointerdown', 'touchstart', 'keydown', 'wheel'], sent = false;
+    function go() {
+      if (sent) return; sent = true;
+      evs.forEach(function (n) { window.removeEventListener(n, go, true); });
+      try { send(); } catch (e) {}
+    }
+    evs.forEach(function (n) { window.addEventListener(n, go, { capture: true, passive: true }); });
+    function send() {
     sessionStorage.setItem(seenKey, '1');
 
     var sid = sessionStorage.getItem('ar_sid');
@@ -177,5 +186,6 @@ if (quoteForm) {
       },
       body: JSON.stringify({ page: page, referrer: ref || null, sid: sid, width: window.innerWidth })
     }).catch(function () {});
+    }
   } catch (e) {}
 })();
