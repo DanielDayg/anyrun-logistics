@@ -155,9 +155,10 @@ if (quoteForm) {
     var seenKey = 'ar_pv_' + page;
     if (sessionStorage.getItem(seenKey)) return;
     // Count only real people: search engine crawlers render pages but never scroll, tap, click or type.
-    var evs = ['scroll', 'pointerdown', 'touchstart', 'keydown', 'wheel'], sent = false;
-    function go() {
-      if (sent) return; sent = true;
+    // (crawlers can scroll a page by script, so plain 'scroll' does not count; only trusted hand input does)
+    var evs = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'mousemove'], sent = false;
+    function go(ev) {
+      if (sent || (ev && ev.isTrusted === false)) return; sent = true;
       evs.forEach(function (n) { window.removeEventListener(n, go, true); });
       try { send(); } catch (e) {}
     }
