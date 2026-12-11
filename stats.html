@@ -117,6 +117,7 @@
         <p class="st-sub" id="updated">Loading...</p>
       </div>
       <div class="st-actions">
+        <a class="st-btn primary" href="team.html">Team dashboard</a>
         <button class="st-btn" id="refresh" type="button">Refresh</button>
         <button class="st-btn" id="lock" type="button">Lock</button>
       </div>
@@ -133,16 +134,16 @@
 
     <div class="st-card" id="gigsCard">
       <h2>Gigs <span id="gCount" class="st-sub" style="font-size:.9rem;"></span></h2>
-      <p class="note">Customers post gigs on <a href="post-a-gig.html" target="_blank">post-a-gig.html</a> and they wait under <strong>Needs approval</strong> until you approve them. Approved gigs show on runner boards and get a public page in their town within about 30 minutes (good for Google). Private gigs only go to runners you pick.</p>
+      <p class="note">Customers post gigs on <a href="post-a-gig.html" target="_blank">post-a-gig.html</a> and they wait under <strong>Needs approval</strong> until you approve them. Quote requests from the site land here too. Approve a gig, then use <strong>Pick runners</strong> to assign it: only the runners you pick can accept it (other runners in the state see "Being assigned"). Choose Open only if any approved runner in the state may accept it. Every approved gig gets a public page in its town within about 30 minutes (good for Google).</p>
       <details id="gNew"><summary style="cursor:pointer;font-weight:700;margin:6px 0;">+ Post a gig yourself</summary>
       <form id="gForm" class="g-form">
         <input id="gTitle" placeholder="What is the gig? (Pick up a dresser and deliver it)" maxlength="120" required>
         <div class="g-row"><input id="gCity" placeholder="City" maxlength="100" required><input id="gState" placeholder="State (AZ)" maxlength="60" required>
         <input id="gWhen" placeholder="When (Sat 10 am to noon)" maxlength="120" required><input id="gPay" type="number" min="0" step="1" placeholder="Pay to runner ($)" required></div>
-        <div class="g-row"><input id="gCat" list="gCats" placeholder="Type (Moving help)" maxlength="60"><select id="gVis"><option value="public">Public: every runner in the state sees it</option><option value="private">Private: only runners I pick</option></select></div>
+        <div class="g-row"><input id="gCat" list="gCats" placeholder="Type (Moving help)" maxlength="60"><select id="gVis"><option value="private">Assigned: only runners I pick</option><option value="public">Open: any approved runner in the state can accept it</option></select></div>
         <textarea id="gDetails" maxlength="2000" placeholder="Details every runner can see. This also shows on the public town page, so no exact address or phone."></textarea>
         <textarea id="gPrivate" maxlength="2000" placeholder="Just for the runner who takes it (addresses, names, phone numbers, gate codes)"></textarea>
-        <label style="display:block;margin:6px 0;"><input type="checkbox" id="gAlert" checked> Email approved runners in this state about it (public gigs only)</label>
+        <label style="display:block;margin:6px 0;"><input type="checkbox" id="gAlert" checked> If Open: email approved runners in this state about it</label>
         <button class="st-btn" type="submit" id="gPost">Post gig</button>
       </form></details>
       <datalist id="gCats"><option value="Errand"></option><option value="Pickup and delivery"></option><option value="Marketplace pickup"></option><option value="Moving help"></option><option value="Wait at a home for someone"></option><option value="Stand in line"></option><option value="Returns and drop-offs"></option><option value="Yard work or cleanup"></option><option value="Furniture assembly"></option><option value="Pet help"></option><option value="Check on a property"></option><option value="Other"></option></datalist>
@@ -421,14 +422,14 @@
               details: ta(g.details, "Details every runner can see. Also shown on the public town page: no exact address, name or phone."),
               private_details: ta(g.private_details, "Just for the runner who takes it (addresses, names, phone numbers)") };
     f.category.setAttribute("list", "gCats");
-    var vis = el("select"); [["public", "Public: every runner in the state sees it"], ["private", "Private: only runners I pick"]].forEach(function (o) {
+    var vis = el("select"); [["private", "Assigned: only runners I pick"], ["public", "Open: any approved runner in the state can accept it"]].forEach(function (o) {
       var op = el("option", null, o[1]); op.value = o[0]; if (g.visibility === o[0]) op.selected = true; vis.appendChild(op); });
     p.appendChild(f.title);
     var r1 = el("div", "g-row"); [f.city, f.state, f.when_text, f.pay].forEach(function (x) { r1.appendChild(x); }); p.appendChild(r1);
     var r2 = el("div", "g-row"); r2.appendChild(f.category); r2.appendChild(vis); p.appendChild(r2);
     p.appendChild(f.details); p.appendChild(f.private_details);
     var al = null;
-    if (approving) { var lb = el("label"); al = el("input"); al.type = "checkbox"; al.checked = true; lb.appendChild(al); lb.appendChild(document.createTextNode(" Email approved runners in this state (public gigs only)")); p.appendChild(lb); }
+    if (approving) { var lb = el("label"); al = el("input"); al.type = "checkbox"; al.checked = true; lb.appendChild(al); lb.appendChild(document.createTextNode(" If Open: email approved runners in this state")); p.appendChild(lb); }
     var acts = el("div", "acts");
     acts.appendChild(btn(approving ? "Approve and post" : "Save changes", "ok", function (b) {
       var d = {}; for (var k in f) d[k] = f[k].value.trim(); d.visibility = vis.value;
@@ -491,7 +492,7 @@
     var body = [g.title, "Where: " + g.city + ", " + st, "When: " + g.when_text, Number(g.pay) ? "Pay: " + gMoney(g.pay) : "", "",
       g.details || "", g.details ? "" : null,
       "How to get this gig:", "1. Apply at " + SITE + "/become-a-runner.html (about 2 minutes, free).",
-      "2. Once you are approved, open gigs near you show up on your phone. Tap I'll take it.", "",
+      "2. We review every application. Once approved, we reach out when a gig near you fits.", "",
       "More gigs in " + g.city + ": " + town, "18 or older. Independent contractor gig with AnyRun Logistics."].filter(function (x) { return x !== null; }).join("\n").replace(/\n{3,}/g, "\n\n");
     p.appendChild(el("p", null, "Ad title:"));
     var t1 = inp(head, "", 70); p.appendChild(t1);
@@ -527,11 +528,12 @@
       var lbl = { pending: "Needs your approval", open: "Open, waiting for a runner", taken: "Taken", done: "Done, pay the runner", paid: "Paid", cancelled: "Cancelled", rejected: "Rejected" }[g.status];
       var top = el("div", "g-st", lbl);
       if (g.source === "customer") top.appendChild(el("span", "g-badge", "Customer post"));
-      if (g.visibility === "private") top.appendChild(el("span", "g-badge", "Private"));
+      top.appendChild(el("span", "g-badge", g.visibility === "private" ? "Assigned" : "Open"));
+      if (g.source === "quote") top.appendChild(el("span", "g-badge", "Quote request"));
       d.appendChild(top);
       d.appendChild(el("strong", null, g.title + (Number(g.pay) ? " · " + gMoney(g.pay) : " · pay not set")));
       d.appendChild(el("div", null, g.city + ", " + g.state + " · " + g.when_text + (g.category ? " · " + g.category : "")));
-      if (g.source === "customer") {
+      if (g.source === "customer" || g.source === "quote") {
         var c = el("div", "g-cust");
         c.appendChild(el("div", null, "Customer: " + (g.cust_name || "") + " · " + (g.cust_phone || "") + (g.cust_email ? " · " + g.cust_email : "")));
         c.appendChild(el("div", null, "Their budget: " + (g.budget || "not given") + " · posted " + new Date(g.created_at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })));
@@ -547,7 +549,7 @@
         acts.appendChild(btn("Reject", "no", function (b) { if (!confirm("Reject this gig? It will not be posted.")) return; b.disabled = true; gSet(g.id, "rejected").then(gRender).catch(function () { b.disabled = false; alert("Could not update. Try again."); }); }));
       }
       if (g.status === "open") {
-        acts.appendChild(btn("Pick runners", "", function () { gOpen[g.id] = "pick"; gRender(); }));
+        acts.appendChild(btn(g.visibility === "private" ? "Pick runners (assign)" : "Pick runners", g.visibility === "private" && !(g.invites || []).length ? "ok" : "", function () { gOpen[g.id] = "pick"; gRender(); }));
         acts.appendChild(btn("Ad kit (Craigslist, Facebook)", "", function () { gOpen[g.id] = "kit"; gRender(); }));
         if (g.visibility !== "private") acts.appendChild(btn("Email runners in this state", "", function (b) { gAlert(g.id, b); }));
         acts.appendChild(btn("Edit", "", function () { gOpen[g.id] = "edit"; gRender(); }));

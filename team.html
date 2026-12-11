@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Team | AnyRun Logistics</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .st-wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px;}
+  .st-head{padding:28px 0 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;}
+  .st-head h1{font-size:clamp(1.8rem,5vw,2.6rem);margin:0;}
+  .st-sub{color:var(--ink-dim);margin:6px 0 0;font-size:.95rem;}
+  .st-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .st-btn{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--bg-panel);color:var(--ink);padding:10px 16px;min-height:44px;border-radius:4px;letter-spacing:.04em;text-transform:uppercase;font-size:.8rem;}
+  .st-btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+  .st-gate{max-width:440px;margin:48px auto;background:var(--bg-panel);border:1px dashed var(--border);padding:28px 22px;}
+  .st-gate label{display:block;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:8px;}
+  .st-gate input{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--border);background:var(--bg);color:var(--ink);min-height:44px;}
+  .st-gate .st-btn{margin-top:14px;width:100%;}
+  .st-err{color:var(--stamp);margin:12px 0 0;min-height:1.2em;font-size:.95rem;}
+  .st-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:20px 0;}
+  .st-tile{background:var(--bg-panel);border:1px solid var(--border);padding:16px 16px 14px;min-width:0;}
+  .st-tile .k{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);}
+  .st-tile .v{font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.1;margin:6px 0 2px;font-weight:700;}
+  .st-tile .s{font-size:.82rem;color:var(--ink-dim);}
+  .st-card{background:var(--bg-panel);border:1px solid var(--border);padding:18px 16px;margin:18px 0;min-width:0;}
+  .st-card h2{font-size:1.15rem;margin:0 0 4px;}
+  .st-card p.note{color:var(--ink-dim);font-size:.88rem;margin:0 0 14px;}
+  .st-cols{display:grid;gap:18px;grid-template-columns:1fr;}
+  @media (min-width:900px){.st-cols{grid-template-columns:1fr 1fr;}}
+  .st-chart{width:100%;height:auto;display:block;}
+  .st-chart .bar-v{fill:var(--border);}
+  .st-chart .bar-u{fill:var(--accent);}
+  .st-chart text{fill:var(--ink-dim);font-size:11px;font-family:inherit;}
+  .st-chart line{stroke:var(--border);stroke-width:1;}
+  .st-legend{display:flex;gap:16px;font-size:.82rem;color:var(--ink-dim);margin-top:8px;flex-wrap:wrap;}
+  .st-legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:middle;}
+  .st-tbl{width:100%;border-collapse:collapse;font-size:.92rem;}
+  .st-tbl th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);padding:6px 8px 8px 0;border-bottom:1px solid var(--border);}
+  .st-tbl td{padding:8px 8px 8px 0;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:anywhere;}
+  .st-tbl th.n,.st-tbl td.n{text-align:right;white-space:nowrap;padding-right:0;padding-left:8px;}
+  .st-bar{height:6px;background:var(--bg-panel-2);margin-top:5px;}
+  .st-bar b{display:block;height:100%;background:var(--accent);}
+  .st-empty{color:var(--ink-dim);font-size:.92rem;padding:6px 0;}
+  .st-foot{color:var(--ink-dim);font-size:.82rem;margin-top:22px;}
+  .tm-map{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;max-width:640px;margin:14px 0 6px;}
+  .tm-map button{aspect-ratio:1;font:inherit;font-size:.72rem;font-weight:700;border:1px solid var(--border);background:var(--bg-panel);color:var(--ink-dim);cursor:pointer;padding:0;line-height:1.1;}
+  .tm-map button.has{background:#e9c9b6;color:#1b1b1b;}
+  .tm-map button.has2{background:#c98a64;color:#fff;}
+  .tm-map button.has3{background:#A9431A;color:#fff;}
+  .tm-map button.on{outline:3px solid #1b1b1b;outline-offset:-3px;}
+  .tm-map button small{display:block;font-weight:400;font-size:.68rem;}
+  .tm-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0;}
+  .tm-bar input,.tm-bar select{font:inherit;padding:9px 10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);min-height:42px;}
+  .tm-bar input{flex:1;min-width:200px;}
+  .tm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;}
+  .tm-card{background:var(--bg-panel);border:1px solid var(--border);padding:16px;display:flex;flex-direction:column;gap:8px;}
+  .tm-top{display:flex;gap:14px;align-items:center;}
+  .tm-ph{width:84px;height:84px;flex:none;object-fit:cover;border:1px solid var(--border);background:#e6dccd;display:grid;place-items:center;font-size:1.6rem;font-weight:700;color:#8a6f55;}
+  .tm-name{font-size:1.15rem;font-weight:700;margin:0;}
+  .tm-loc{color:var(--ink-dim);margin:2px 0 0;font-size:.92rem;}
+  .tm-badge{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);padding:1px 6px;margin:4px 4px 0 0;}
+  .tm-badge.ok{background:#2e6b3a;border-color:#2e6b3a;color:#fff;}
+  .tm-badge.warn{background:#f3e2c4;}
+  .tm-rows{font-size:.9rem;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;}
+  .tm-rows b{color:var(--ink-dim);font-weight:600;}
+  .tm-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+  .tm-acts a,.tm-acts button{font:inherit;font-size:.85rem;padding:7px 10px;border:1px solid var(--border);background:transparent;color:inherit;text-decoration:none;cursor:pointer;}
+  .tm-sum{display:flex;flex-wrap:wrap;gap:18px;margin:8px 0 0;font-size:.95rem;}
+  .tm-sum strong{font-size:1.4rem;display:block;}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-mark">any<em>run</em></span><span class="logo-tag">Logistics</span></a>
+  </div>
+</header>
+
+<main class="st-wrap">
+  <div class="st-gate" id="gate">
+    <h1 style="font-size:1.6rem;margin:0 0 6px;">Team</h1>
+    <p class="st-sub" style="margin-bottom:18px;">Private. Enter your passcode.</p>
+    <form id="gateForm" autocomplete="off">
+      <label for="pass">Passcode</label>
+      <input id="pass" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+      <button class="st-btn primary" type="submit">Open team</button>
+      <p class="st-err" id="gateErr" role="alert"></p>
+    </form>
+  </div>
+
+  <div id="dash" hidden>
+    <div class="st-head">
+      <div>
+        <h1>Team</h1>
+        <p class="st-sub">Everyone who applied, with their profile, photo and where they live. Click a state to filter.</p>
+      </div>
+      <div class="st-actions">
+        <a class="st-btn" href="stats.html">Stats and gigs</a>
+        <button class="st-btn" id="csv" type="button">Download CSV</button>
+        <button class="st-btn" id="lock" type="button">Lock</button>
+      </div>
+    </div>
+    <div class="tm-sum" id="sum"></div>
+    <div class="tm-map" id="map"></div>
+    <div class="tm-bar">
+      <input id="q" type="search" placeholder="Search name, city, phone, email">
+      <select id="st"><option value="approved">Approved runners</option><option value="pending">Pending applications</option><option value="denied">Denied</option><option value="all">Everyone</option></select>
+      <button class="st-btn" id="clear" type="button">Show all states</button>
+    </div>
+    <p class="st-sub" id="count"></p>
+    <div class="tm-grid" id="grid"></div>
+    <p class="st-foot">Photo links last one hour. Keep this page private: it shows personal information.</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  var SUPABASE_URL = "https://husfnbzhgudmrrmhjqqc.supabase.co";
+  var KEY = "sb_publishable_JsyLHn2vc3AMCGFjAq_xKw_B4-IcVDv", LS = "ar_stats_pass", SITE = "https://anyrunlogistics.com";
+  var $ = function (id) { return document.getElementById(id); };
+  var ALL = [], PH = {}, pickSt = "";
+  var ST = { alabama: "AL", alaska: "AK", arizona: "AZ", arkansas: "AR", california: "CA", colorado: "CO", connecticut: "CT", delaware: "DE", florida: "FL", georgia: "GA",
+    hawaii: "HI", idaho: "ID", illinois: "IL", indiana: "IN", iowa: "IA", kansas: "KS", kentucky: "KY", louisiana: "LA", maine: "ME", maryland: "MD", massachusetts: "MA",
+    michigan: "MI", minnesota: "MN", mississippi: "MS", missouri: "MO", montana: "MT", nebraska: "NE", nevada: "NV", "new hampshire": "NH", "new jersey": "NJ",
+    "new mexico": "NM", "new york": "NY", "north carolina": "NC", "north dakota": "ND", ohio: "OH", oklahoma: "OK", oregon: "OR", pennsylvania: "PA", "rhode island": "RI",
+    "south carolina": "SC", "south dakota": "SD", tennessee: "TN", texas: "TX", utah: "UT", vermont: "VT", virginia: "VA", washington: "WA", "west virginia": "WV",
+    wisconsin: "WI", wyoming: "WY", "district of columbia": "DC", "puerto rico": "PR" };
+  function stc(s) { var t = String(s || "").trim().toLowerCase().replace(/\./g, ""); return ST[t] || t.toUpperCase(); }
+  var TILES = [["AK",0,0],["ME",0,11],["WI",1,6],["VT",1,10],["NH",1,11],["WA",2,1],["ID",2,2],["MT",2,3],["ND",2,4],["MN",2,5],["IL",2,6],["MI",2,7],["NY",2,9],["MA",2,10],
+    ["OR",3,1],["NV",3,2],["WY",3,3],["SD",3,4],["IA",3,5],["IN",3,6],["OH",3,7],["PA",3,8],["NJ",3,9],["CT",3,10],["RI",3,11],
+    ["CA",4,1],["UT",4,2],["CO",4,3],["NE",4,4],["MO",4,5],["KY",4,6],["WV",4,7],["VA",4,8],["MD",4,9],["DE",4,10],
+    ["AZ",5,2],["NM",5,3],["KS",5,4],["AR",5,5],["TN",5,6],["NC",5,7],["SC",5,8],["DC",5,9],["OK",6,4],["LA",6,5],["MS",6,6],["AL",6,7],["GA",6,8],
+    ["HI",7,0],["TX",7,4],["FL",7,9]];
+  function lsGet() { try { return localStorage.getItem(LS) || ""; } catch (e) { return ""; } }
+  function lsSet(v) { try { if (v) localStorage.setItem(LS, v); else localStorage.removeItem(LS); } catch (e) {} }
+  function el(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
+  function rpc(fn, body) {
+    return fetch(SUPABASE_URL + "/rest/v1/rpc/" + fn, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function fn(body) {
+    return fetch(SUPABASE_URL + "/functions/v1/runner-email", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+  }
+  var L = { zelle: "Zelle", cashapp: "Cash App" };
+  function age(a) { var p = a.dob; return p ? Math.floor((Date.now() - new Date(p + "T12:00:00")) / 31557600000) : a.age; }
+  function name(a) { var d = a.profile || {}; return d.legal_name || a.full_name; }
+  function where(a) { var d = a.profile || {}; return [d.city || a.city, stc(d.state || a.state)].filter(Boolean).join(", "); }
+  function stOf(a) { var d = a.profile || {}; return stc(d.state || a.state); }
+  function fmtPhone(p) { var x = String(p || "").replace(/\D/g, ""); if (x.length === 11 && x[0] === "1") x = x.slice(1); return x.length === 10 ? "(" + x.slice(0, 3) + ") " + x.slice(3, 6) + "-" + x.slice(6) : (p || ""); }
+  function list() {
+    var want = $("st").value, q = $("q").value.trim().toLowerCase();
+    return ALL.filter(function (a) {
+      if (want !== "all" && a.status !== want) return false;
+      if (pickSt && stOf(a) !== pickSt) return false;
+      if (!q) return true;
+      var d = a.profile || {};
+      return [a.full_name, d.legal_name, d.preferred_name, a.city, d.city, a.state, a.phone, d.phone, a.email, d.email].join(" ").toLowerCase().indexOf(q) >= 0;
+    });
+  }
+  function drawMap() {
+    var want = $("st").value, cnt = {};
+    ALL.forEach(function (a) { if (want === "all" || a.status === want) { var s = stOf(a); cnt[s] = (cnt[s] || 0) + 1; } });
+    var m = $("map"); m.innerHTML = "";
+    TILES.forEach(function (t) {
+      var n = cnt[t[0]] || 0, b = el("button", n >= 5 ? "has3" : n >= 2 ? "has2" : n ? "has" : "");
+      b.type = "button"; b.style.gridRow = (t[1] + 1); b.style.gridColumn = (t[2] + 1);
+      b.innerHTML = t[0] + (n ? "<small>" + n + "</small>" : ""); if (pickSt === t[0]) b.classList.add("on");
+      b.title = t[0] + ": " + n; b.addEventListener("click", function () { pickSt = pickSt === t[0] ? "" : t[0]; render(); });
+      m.appendChild(b);
+    });
+  }
+  function row(box, k, v, html) { if (v == null || v === "" || (Array.isArray(v) && !v.length)) return; box.appendChild(el("b", null, k)); var s = el("span"); if (html) s.innerHTML = v; else s.textContent = Array.isArray(v) ? v.join(", ") : v; box.appendChild(s); }
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function card(a) {
+    var d = a.profile || {}, c = el("div", "tm-card"), top = el("div", "tm-top");
+    if (PH[a.id]) { var im = el("img", "tm-ph"); im.src = PH[a.id]; im.alt = name(a); top.appendChild(im); }
+    else { var ph = el("div", "tm-ph", (name(a) || "?").split(" ").map(function (x) { return x[0]; }).slice(0, 2).join("").toUpperCase()); top.appendChild(ph); }
+    var t = el("div"); t.appendChild(el("p", "tm-name", name(a) + (d.preferred_name ? " (" + d.preferred_name + ")" : "")));
+    t.appendChild(el("p", "tm-loc", where(a) + (age(a) ? " · age " + age(a) : "")));
+    var bd = el("div");
+    bd.appendChild(el("span", "tm-badge" + (a.status === "approved" ? " ok" : ""), a.status));
+    if (a.status === "approved") {
+      bd.appendChild(el("span", "tm-badge" + (a.has_photo ? "" : " warn"), a.has_photo ? "profile done" : "no profile yet"));
+      if (!a.terms_version) bd.appendChild(el("span", "tm-badge warn", "terms not agreed"));
+    }
+    t.appendChild(bd); top.appendChild(t); c.appendChild(top);
+    var r = el("div", "tm-rows"), phone = d.phone || a.phone, mail = d.email || a.email;
+    row(r, "Phone", phone ? '<a href="tel:' + esc(String(phone).replace(/[^\d+]/g, "")) + '">' + esc(fmtPhone(phone)) + '</a>' : "", true);
+    row(r, "Email", mail ? '<a href="mailto:' + esc(mail) + '">' + esc(mail) + '</a>' : "", true);
+    row(r, "Address", [d.street, d.unit, d.city, d.state, d.zip].filter(Boolean).join(", ") || [a.city, a.state, a.zip].filter(Boolean).join(", "));
+    row(r, "Paid by", d.payout_method ? (L[d.payout_method] || d.payout_method) + ": " + (d.payout_handle || "") : "");
+    row(r, "Vehicle", [d.vehicle_type, d.vehicle_year, d.vehicle_make, d.vehicle_color].filter(Boolean).join(" ") || (a.transport || []).join(", "));
+    row(r, "Can do", a.services || []);
+    row(r, "Free", (d.days && d.days.length ? d.days : a.availability) || []);
+    row(r, "Languages", d.languages || a.languages);
+    row(r, "Emergency", [d.emergency_name, d.emergency_relation, d.emergency_phone].filter(Boolean).join(", "));
+    row(r, "ID on file", a.status === "approved" ? (a.has_id ? "yes" : "no") : "");
+    row(r, "Gigs", a.status === "approved" ? (a.gigs_active + " active, " + a.gigs_done + " done, $" + Number(a.paid_total || 0).toFixed(0) + " paid") : "");
+    row(r, "Applied", new Date(a.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }));
+    row(r, "About", d.bio || a.about);
+    c.appendChild(r);
+    var acts = el("div", "tm-acts");
+    if (phone) { var tx = el("a", null, "Text"); tx.href = "sms:" + String(phone).replace(/[^\d+]/g, ""); acts.appendChild(tx); }
+    if (a.agreement_token) {
+      var cp = el("button", null, "Copy gigs board link"); cp.type = "button";
+      cp.addEventListener("click", function () { navigator.clipboard.writeText(SITE + "/open-gigs.html#t=" + a.agreement_token).then(function () { cp.textContent = "Copied"; }); });
+      acts.appendChild(cp);
+    }
+    if (a.has_id) {
+      var idb = el("button", null, "Show ID"); idb.type = "button";
+      idb.addEventListener("click", function () { idb.disabled = true; fn({ pass: lsGet(), app_id: a.id, kind: "files" }).then(function (x) { idb.disabled = false; if (x.id) window.open(x.id, "_blank", "noopener"); else alert("No ID photo."); }); });
+      acts.appendChild(idb);
+    }
+    c.appendChild(acts);
+    return c;
+  }
+  function render() {
+    drawMap();
+    var L2 = list(), g = $("grid"); g.innerHTML = "";
+    $("count").textContent = L2.length + (L2.length === 1 ? " person" : " people") + (pickSt ? " in " + pickSt : "") + ".";
+    L2.forEach(function (a) { g.appendChild(card(a)); });
+    var ap = ALL.filter(function (a) { return a.status === "approved"; });
+    $("sum").innerHTML = "<div><strong>" + ap.length + "</strong>approved runners</div><div><strong>" + ap.filter(function (a) { return a.has_photo; }).length + "</strong>with a profile</div><div><strong>" +
+      ALL.filter(function (a) { return a.status === "pending"; }).length + "</strong>waiting for review</div><div><strong>" + Object.keys(ap.reduce(function (o, a) { o[stOf(a)] = 1; return o; }, {})).length + "</strong>states covered</div>";
+  }
+  function load(pass) {
+    return rpc("team_admin_list", { pass: pass }).then(function (d) {
+      ALL = d || []; lsSet(pass); $("gate").hidden = true; $("dash").hidden = false; render();
+      return fn({ pass: pass, app_id: "00000000-0000-0000-0000-000000000000", kind: "team_photos" }).then(function (x) { PH = (x && x.photos) || {}; render(); }).catch(function () {});
+    });
+  }
+  $("gateForm").addEventListener("submit", function (ev) {
+    ev.preventDefault(); $("gateErr").textContent = "";
+    load($("pass").value).catch(function () { $("gateErr").textContent = "That passcode did not work."; });
+  });
+  $("lock").addEventListener("click", function () { lsSet(""); location.reload(); });
+  $("q").addEventListener("input", render); $("st").addEventListener("change", function () { pickSt = ""; render(); });
+  $("clear").addEventListener("click", function () { pickSt = ""; render(); });
+  $("csv").addEventListener("click", function () {
+    var cols = ["Name", "Status", "City", "State", "Zip", "Phone", "Email", "Address", "Paid by", "Payout handle", "Vehicle", "Age", "Gigs done", "Applied"];
+    var rows = list().map(function (a) { var d = a.profile || {}; return [name(a), a.status, d.city || a.city, stOf(a), d.zip || a.zip, fmtPhone(d.phone || a.phone), d.email || a.email,
+      [d.street, d.unit].filter(Boolean).join(" "), L[d.payout_method] || d.payout_method || "", d.payout_handle || "", [d.vehicle_type, d.vehicle_year, d.vehicle_make].filter(Boolean).join(" "),
+      age(a) || "", a.gigs_done, String(a.created_at).slice(0, 10)]; });
+    var csv = [cols].concat(rows).map(function (r) { return r.map(function (v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\n");
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "anyrun-team.csv"; a.click();
+  });
+  if (lsGet()) load(lsGet()).catch(function () { lsSet(""); });
+})();
+</script>
+</body>
+</html>

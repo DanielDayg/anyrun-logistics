@@ -81,8 +81,8 @@ def errand_link(city, st, files):
 
 def gig_card(g):
     if g["visibility"] == "private":
-        return (f'<div class="gq-lock"><strong>Private gig: {esc(g["category"] or "Gig")}</strong><br>{esc(g["city"])}, {esc(g["st"])} &middot; Invite only. '
-                f'We hand private gigs to approved runners who fit the job. <a href="{gig_slug(g)}">More</a></div>')
+        return (f'<div class="gq-lock"><strong>Private gig: {esc(g["category"] or "Gig")}</strong><br>{esc(g["city"])}, {esc(g["st"])} &middot; Being assigned. '
+                f'Our team is assigning this one to an approved runner in the area. <a href="{gig_slug(g)}">More</a></div>')
     pay = f' &middot; <span class="gq-pay">{money(g["pay"])}</span>' if g.get("pay") else ""
     return (f'<div class="gq-card"><h3><a href="{gig_slug(g)}">{esc(g["title"])}</a></h3>'
             f'<p class="gq-meta">{esc(g["city"])}, {esc(g["st"])} &middot; {esc(g["when_text"])}{pay}</p></div>')
@@ -94,11 +94,11 @@ def build_gig_page(g, files):
     pay_txt = money(g["pay"]) if g["visibility"] == "public" and g.get("pay") else ""
     meta = f"{esc(city)}, {esc(st)} &middot; {esc(g['when_text'])}" + (f' &middot; <span class="gq-pay">Pays {pay_txt}</span>' if pay_txt else "")
     body_txt = (details or f"A {g['category'] or 'local'} gig in {city}, {st}. Details are shared with the runner we pick.")
-    desc_plain = no_dash(f"{title} in {city}, {st}. {g['when_text']}." + (f" Pays {pay_txt}." if pay_txt else "") + " Approved AnyRun runners take gigs from their phone.")[:300]
+    desc_plain = no_dash(f"{title} in {city}, {st}. {g['when_text']}." + (f" Pays {pay_txt}." if pay_txt else "") + " Reviewed by our team and assigned to an approved AnyRun runner nearby.")[:300]
     posted = (g.get("approved_at") or "")[:10] or datetime.date.today().isoformat()
     valid = (datetime.date.fromisoformat(posted) + datetime.timedelta(days=45)).isoformat()
     desc_html = f"<p>{esc(body_txt)}</p><p>When: {esc(g['when_text'])}.</p>" + (f"<p>Pay: {pay_txt} for the gig.</p>" if pay_txt else "") + \
-        "<p>Independent contractor gig. Apply to become an AnyRun runner, then take open gigs from your phone, first come, first served.</p>"
+        "<p>Independent contractor gig. Every job is reviewed by our team and assigned to an approved AnyRun runner in the area. Apply to become a runner to be considered.</p>"
     ld = {"@context": "https://schema.org", "@type": "JobPosting", "title": no_dash(title), "description": no_dash(desc_html),
           "datePosted": posted, "validThrough": valid + "T23:59:00-07:00", "employmentType": "CONTRACTOR",
           "identifier": {"@type": "PropertyValue", "name": "AnyRun Logistics", "value": g["id"][:8]},
@@ -119,13 +119,13 @@ def build_gig_page(g, files):
   <section style="padding-top:0;">
     <div class="wrap" style="max-width:820px;">
       <div class="gq-pre">{esc(body_txt)}</div>
-      <h2 style="font-size:1.35rem;margin-top:26px;">How to take this gig</h2>
+      <h2 style="font-size:1.35rem;margin-top:26px;">How to get gigs like this</h2>
       <ol>
         <li><a href="become-a-runner.html">Apply to be a runner</a>. It takes about 2 minutes and it is free.</li>
-        <li>Once we approve you, open gigs in your state show up on your personal gigs board{', and we may pick you for private gigs like this one' if g['visibility'] == 'private' else ''}.</li>
-        <li>Tap <strong>I'll take it</strong>. First come, first served. Exact addresses go only to the runner who takes it.</li>
+        <li>We review every application by hand. Once you are approved, you get your own gigs board.</li>
+        <li>Every job is carefully reviewed by our team. When one near you fits, we reach out to go over the details, and you accept it on your board. Exact addresses go only to the runner on the job.</li>
       </ol>
-      <p class="muted">Gigs fill fast. If this one is taken by the time you are approved, new gigs in {esc(city)} show up on your board and in your email.</p>
+      <p class="muted">If this one is already assigned by the time you are approved, new gigs in {esc(city)} come to you the same way.</p>
       <div class="gq-cta"><a class="btn" href="become-a-runner.html">Apply to be a runner</a><a class="btn ghost" href="{city_slug(city, st)}">More gigs in {esc(city)}</a></div>
       <p class="muted">Need something done in {esc(city)} yourself? <a href="post-a-gig.html">Post a gig</a>{f' or see our <a href="{el}">errand service in {esc(city)}</a>' if el else ''}. All towns: <a href="local-gigs.html">local gigs</a>.</p>
     </div>
@@ -144,7 +144,7 @@ def build_city_page(city, st, open_g, filled, files):
             f'<p class="gq-done">{esc(gig_title(g))} &middot; filled</p>' for g in filled[:12])
     title = f"Gigs in {city}, {st}: Errands and Odd Jobs" + (" Open Now" if open_g else "") + " | AnyRun"
     desc = no_dash(f"Local gigs in {city}, {name}: errands, pickups, moving help and odd jobs posted on AnyRun. "
-                   + (f"{len(open_g)} open now. " if open_g else "") + "Apply free, then take gigs from your phone.")[:300]
+                   + (f"{len(open_g)} open now. " if open_g else "") + "Apply free to be considered for gigs near you.")[:300]
     bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "Local gigs", "item": SITE + "/local-gigs.html"},
@@ -156,7 +156,7 @@ def build_city_page(city, st, open_g, filled, files):
     <div class="wrap" style="max-width:820px;">
       <p class="eyebrow">Local gigs &middot; {esc(name)}</p>
       <h1 style="max-width:22ch;">Gigs in {esc(city)}, {esc(st)}</h1>
-      <p class="lede">Real gigs people in {esc(city)} posted on AnyRun: errands, pickups, moving help, waiting at home for a repair, and more. Approved runners take them from their phone, first come, first served.</p>
+      <p class="lede">Real gigs people in {esc(city)} posted on AnyRun: errands, pickups, moving help, waiting at home for a repair, and more. Every job is carefully reviewed by our team and assigned to an approved runner in the area.</p>
       <div class="gq-cta"><a class="btn" href="become-a-runner.html">Apply to be a runner</a><a class="btn ghost" href="post-a-gig.html">Post a gig in {esc(city)}</a></div>
     </div>
   </section>
@@ -169,7 +169,7 @@ def build_city_page(city, st, open_g, filled, files):
       <ol>
         <li><a href="become-a-runner.html">Apply</a> (about 2 minutes, free). You must be 18 or older.</li>
         <li>We approve you and email you a private link to your gigs board.</li>
-        <li>Add your photo and how you want to be paid, then tap <strong>I'll take it</strong> on any open gig you want.</li>
+        <li>Add your photo and how you want to be paid. When a job near you fits, we reach out to go over the details, and you accept it on your board.</li>
         <li>Do the gig, send a proof photo, and get paid.</li>
       </ol>
       <p class="muted">You are an independent contractor and you pick your own gigs. See the short <a href="runner-agreement.html">Runner Terms</a>.{f' Need help in {esc(city)}? See our <a href="{el}">errand service in {esc(city)}</a>.' if el else ''} All towns: <a href="local-gigs.html">local gigs</a>.</p>
@@ -189,18 +189,18 @@ def build_hub(cities):
     <div class="wrap" style="max-width:820px;">
       <p class="eyebrow">Local gigs</p>
       <h1 style="max-width:22ch;">Local gigs near you</h1>
-      <p class="lede">Errands, pickups, moving help and odd jobs that people posted on AnyRun, by town. Apply once, then take gigs from your phone.</p>
+      <p class="lede">Errands, pickups, moving help and odd jobs that people posted on AnyRun, by town. Every job is reviewed by our team and assigned to an approved runner nearby.</p>
       <div class="gq-cta"><a class="btn" href="become-a-runner.html">Apply to be a runner</a><a class="btn ghost" href="post-a-gig.html">Post a gig</a></div>
     </div>
   </section>
   <section style="padding-top:0;">
     <div class="wrap" style="max-width:820px;">
       {''.join(rows) if rows else '<p>New gigs are posted here as they are approved. <a href="become-a-runner.html">Apply now</a> to get them by email.</p>'}
-      <p class="muted" style="margin-top:20px;">Don't see your town? Runners in every state can apply. When a gig is approved near you, it shows up here and on your gigs board.</p>
+      <p class="muted" style="margin-top:20px;">Don't see your town? Runners in every state can apply. When a gig is approved near you, it shows up here, and we reach out to approved runners who fit.</p>
     </div>
   </section>
 </main>"""
-    desc = "Local gigs by town: errands, pickups, moving help and odd jobs posted on AnyRun." + (f" {total} open now." if total else "") + " Apply free and take gigs from your phone."
+    desc = "Local gigs by town: errands, pickups, moving help and odd jobs posted on AnyRun." + (f" {total} open now." if total else "") + " Apply free to be considered."
     return page("local-gigs.html", "Local Gigs Near You: Errands and Odd Jobs by Town | AnyRun", desc, "Local Gigs", main)
 
 def write_if_changed(name, content, changed):

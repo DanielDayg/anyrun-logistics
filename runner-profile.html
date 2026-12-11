@@ -286,7 +286,7 @@ function jobOrderHTML(j) {
       .then(function (r) {
         files = { photo: null, id: null }; $("pf_photo").value = ""; $("pf_idfile").value = "";
         fill(r); btn.disabled = false; btn.textContent = "Save My Profile";
-        $("done").innerHTML = '<div class="pf-ok"><strong>Thank you, your profile is saved.</strong> ' + 'Now <a href="open-gigs.html#t=' + tok + '">see open gigs</a> and grab one.';
+        $("done").innerHTML = '<div class="pf-ok"><strong>Thank you, your profile is saved.</strong> ' + 'Now <a href="open-gigs.html#t=' + tok + '">open your gigs board</a>. We reach out to you when a job near you fits.';
         window.scrollTo(0, 0);
       }).catch(function (x) {
         btn.disabled = false; btn.textContent = "Save My Profile";
