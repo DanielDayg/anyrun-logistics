@@ -68,6 +68,13 @@
   .pill{display:inline-block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:3px;border:1px solid currentColor;margin-left:6px;vertical-align:middle;}
   .pill.pending{color:var(--accent);} .pill.approved{color:#2f7d4a;} .pill.denied{color:var(--stamp);}
   [hidden]{display:none !important;}
+  .g-form{display:grid;gap:8px;margin:10px 0 16px;}
+  .g-form input,.g-form textarea{width:100%;padding:9px 10px;border:1px solid var(--border);font:inherit;background:transparent;color:inherit;}
+  .g-form textarea{min-height:64px;}
+  .g-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;}
+  .g-item{border:1px solid var(--border);padding:12px 14px;margin:10px 0;}
+  .g-item .g-st{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
+  .g-item pre{white-space:pre-wrap;font:inherit;margin:6px 0;}
 </style>
 </head>
 <body>
@@ -105,11 +112,27 @@
 
     <div class="st-card" id="runnersCard">
       <h2>Runner applications <span id="rnCount" class="st-sub" style="font-size:.9rem;"></span></h2>
-      <p class="note">New applications from the Become a Runner page. Each applicant gets a thank-you email right away. Approve to send the welcome email with their Runner Agreement and profile links, then their profile shows up here.</p>
+      <p class="note">New applications from the Become a Runner page. Each applicant gets a thank-you email right away. Approve to send the welcome email with their open gigs board and profile links. They agreed to the Runner Terms with a checkbox when they applied.</p>
       <div class="rn-tabs" id="rnTabs">
         <button type="button" data-f="pending" class="on">Pending</button><button type="button" data-f="approved">Approved</button><button type="button" data-f="denied">Denied</button><button type="button" data-f="all">All</button>
       </div>
       <div id="runners"></div>
+    </div>
+
+    <div class="st-card" id="gigsCard">
+      <h2>Open gigs <span id="gCount" class="st-sub" style="font-size:.9rem;"></span></h2>
+      <p class="note">Post a gig and approved runners see it on their gigs board. The first one to tap "I'll take it" gets it, and you get an email. Exact addresses and contacts go in "Just for the runner", which only the runner who takes it can see.</p>
+      <form id="gForm" class="g-form">
+        <input id="gTitle" placeholder="What is the gig? (Pick up a dresser and deliver it)" maxlength="120" required>
+        <div class="g-row"><input id="gCity" placeholder="City" maxlength="100" required><input id="gState" placeholder="State (AZ)" maxlength="60" required>
+        <input id="gWhen" placeholder="When (Sat 10 am to noon)" maxlength="120" required><input id="gPay" type="number" min="0" step="1" placeholder="Pay to runner ($)" required></div>
+        <textarea id="gDetails" maxlength="2000" placeholder="Details every runner can see (size, what is needed, no exact address)"></textarea>
+        <textarea id="gPrivate" maxlength="2000" placeholder="Just for the runner who takes it (addresses, names, phone numbers, gate codes)"></textarea>
+        <label style="display:block;margin:6px 0;"><input type="checkbox" id="gAlert" checked> Email approved runners in this state about it</label>
+        <button class="st-btn" type="submit" id="gPost">Post gig</button>
+      </form>
+      <div class="rn-tabs" id="gTabs"><button type="button" data-f="active" class="on">Active</button><button type="button" data-f="paid">Paid</button><button type="button" data-f="cancelled">Cancelled</button></div>
+      <div id="gigs"></div>
     </div>
 
     <div class="st-grid" id="tiles"></div>
@@ -279,7 +302,7 @@
       function fmt(t) { return new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
       if (a.status === "approved") {
         row("Welcome email", a.welcome_sent_at ? "sent " + fmt(a.welcome_sent_at) : "not sent yet");
-        row("Runner Agreement", a.agreement_signed_at ? "SIGNED by " + a.agreement_signer + ", " + fmt(a.agreement_signed_at) : "not signed yet");
+        row("Runner Terms", a.terms_at ? "agreed (version " + a.terms_version + "), " + fmt(a.terms_at) : (a.agreement_signed_at ? "signed " + fmt(a.agreement_signed_at) : "not yet (they agree on their gigs board)"));
       }
       row("Thank-you email", a.received_sent_at ? "sent " + fmt(a.received_sent_at) : "not sent");
       if (a.status === "approved") rnProfile(c, a, row, fmt);
@@ -296,8 +319,8 @@
       if (a.status === "approved") {
         var rw = el("button", null, a.welcome_sent_at ? "Resend welcome email" : "Send welcome email"); rw.type = "button";
         rw.addEventListener("click", function () { rnMail(a, "welcome", rw); }); acts.appendChild(rw);
-        if (a.agreement_token) { var cl = el("button", null, "Copy agreement link"); cl.type = "button";
-          cl.addEventListener("click", function () { navigator.clipboard.writeText("https://anyrunlogistics.com/runner-agreement.html#t=" + a.agreement_token); cl.textContent = "Copied"; }); acts.appendChild(cl); }
+        if (a.agreement_token) { var cl = el("button", null, "Copy gigs board link"); cl.type = "button";
+          cl.addEventListener("click", function () { navigator.clipboard.writeText("https://anyrunlogistics.com/open-gigs.html#t=" + a.agreement_token); cl.textContent = "Copied"; }); acts.appendChild(cl); }
         if (a.agreement_token) { var cp = el("button", null, "Copy profile link"); cp.type = "button";
           cp.addEventListener("click", function () { navigator.clipboard.writeText("https://anyrunlogistics.com/runner-profile.html#t=" + a.agreement_token); cp.textContent = "Copied"; }); acts.appendChild(cp); }
       }
@@ -356,6 +379,63 @@
     return fetch(SUPABASE_URL + "/rest/v1/rpc/" + fn, { method: "POST", headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
+  var GG = [], gFilter = "active";
+  function gMoney(n) { return "$" + Number(n || 0).toFixed(2).replace(/\.00$/, ""); }
+  function gRender() {
+    var box = $("gigs"); box.innerHTML = "";
+    var list = GG.filter(function (g) { return gFilter === "active" ? ["open", "taken", "done"].indexOf(g.status) >= 0 : g.status === gFilter; });
+    $("gCount").textContent = "(" + GG.filter(function (g) { return g.status === "open"; }).length + " open, " + GG.filter(function (g) { return g.status === "done"; }).length + " waiting to be paid)";
+    if (!list.length) { box.innerHTML = '<p class="note">Nothing here.</p>'; return; }
+    list.forEach(function (g) {
+      var d = el("div", "g-item");
+      var lbl = { open: "Open, waiting for a runner", taken: "Taken", done: "Done, pay the runner", paid: "Paid", cancelled: "Cancelled" }[g.status];
+      d.appendChild(el("div", "g-st", lbl));
+      d.appendChild(el("strong", null, g.title + " · " + gMoney(g.pay)));
+      d.appendChild(el("div", null, g.city + ", " + g.state + " · " + g.when_text));
+      if (g.details) d.appendChild(el("pre", null, g.details));
+      if (g.private_details) d.appendChild(el("pre", null, "Just for the runner: " + g.private_details));
+      if (g.runner) d.appendChild(el("div", null, "Runner: " + g.runner.name + ", " + g.runner.phone + ", " + g.runner.email));
+      var acts = el("div", "acts");
+      var opts = { open: [["cancelled", "Cancel"]], taken: [["done", "Mark done"], ["open", "Reopen (take it back)"], ["cancelled", "Cancel"]],
+                   done: [["paid", "Mark paid"], ["open", "Reopen"]], paid: [], cancelled: [["open", "Reopen"]] }[g.status] || [];
+      opts.forEach(function (o) {
+        var b = el("button", o[0] === "paid" ? "ok" : (o[0] === "cancelled" ? "no" : ""), o[1]); b.type = "button";
+        b.addEventListener("click", function () {
+          if (o[0] === "cancelled" && !confirm("Cancel this gig?")) return;
+          b.disabled = true; rnCall("gig_admin_set", { pass: lsGet(), gig: g.id, new_status: o[0] }).then(function (x) { GG = x || []; gRender(); }).catch(function () { b.disabled = false; alert("Could not update. Try again."); });
+        }); acts.appendChild(b);
+      });
+      if (g.status === "open") {
+        var al = el("button", null, "Email runners about it"); al.type = "button";
+        al.addEventListener("click", function () { gAlert(g.id, al); }); acts.appendChild(al);
+      }
+      d.appendChild(acts); box.appendChild(d);
+    });
+  }
+  function gAlert(id, bt) {
+    if (bt) { bt.disabled = true; bt.textContent = "Sending..."; }
+    return fetch(SUPABASE_URL + "/functions/v1/runner-email", { method: "POST", headers: { "apikey": SUPABASE_ANON_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ pass: lsGet(), app_id: id, kind: "gig_alert" }) })
+      .then(function (r) { return r.json(); }).then(function (d) {
+        if (bt) { bt.disabled = false; bt.textContent = "Email runners about it"; }
+        alert(d.ok ? (d.sent ? "Emailed " + d.sent + " approved runner" + (d.sent === 1 ? "" : "s") + " in that state." : "No approved runners in that state yet. The gig is still on the board.") : "Email not sent: " + (d.detail || d.error));
+      }).catch(function () { if (bt) bt.disabled = false; alert("Email not sent. Try again."); });
+  }
+  function gLoad(pass) { return rnCall("gig_admin_list", { pass: pass }).then(function (d) { GG = d || []; gRender(); }).catch(function () { $("gigs").textContent = "Could not load gigs. Try Refresh."; }); }
+  $("gForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var b = $("gPost"), body = { pass: lsGet(), title: $("gTitle").value.trim(), city: $("gCity").value.trim(), state: $("gState").value.trim(),
+      when_text: $("gWhen").value.trim(), pay: Number($("gPay").value), details: $("gDetails").value.trim() || null, private_details: $("gPrivate").value.trim() || null };
+    if (!body.title || !body.city || !body.state || !body.when_text || isNaN(body.pay)) { alert("Fill in the gig, city, state, when and pay."); return; }
+    var want = $("gAlert").checked;
+    b.disabled = true; b.textContent = "Posting...";
+    rnCall("gig_admin_post", body).then(function (id) {
+      $("gForm").reset(); $("gAlert").checked = true;
+      return gLoad(lsGet()).then(function () { if (want) return gAlert(id, null); });
+    }).catch(function () { alert("Could not post the gig. Try again."); }).then(function () { b.disabled = false; b.textContent = "Post gig"; });
+  });
+  [].forEach.call(document.querySelectorAll("#gTabs button"), function (b) {
+    b.addEventListener("click", function () { gFilter = b.getAttribute("data-f"); [].forEach.call(document.querySelectorAll("#gTabs button"), function (x) { x.classList.toggle("on", x === b); }); gRender(); });
+  });
   function rnLoad(pass) { return rnCall("runner_list", { pass: pass }).then(function (d) { RN = d || []; rnRender(); }).catch(function () { $("runners").textContent = "Could not load applications. Try Refresh."; }); }
   function rnSet(a, status, bt) {
     var note = status === "denied" ? (window.prompt("Optional note to yourself about why (leave blank to skip):", "") || null) : null;
@@ -372,7 +452,7 @@
     fetch(SUPABASE_URL + "/functions/v1/runner-email", { method: "POST", headers: { "apikey": SUPABASE_ANON_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ pass: lsGet(), app_id: a.id, kind: kind }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) {
-        if (x.ok) { alert(x.d.skipped ? "The thank-you email was already sent." : (kind === "welcome" ? "Welcome email with the Runner Agreement and profile links" : kind === "received" ? "Thank-you email" : "Decline email") + " sent" + (x.d.to ? " to " + x.d.to : "") + "."); return rnLoad(lsGet()); }
+        if (x.ok) { alert(x.d.skipped ? "The thank-you email was already sent." : (kind === "welcome" ? "Welcome email with their gigs board and profile links" : kind === "received" ? "Thank-you email" : "Decline email") + " sent" + (x.d.to ? " to " + x.d.to : "") + "."); return rnLoad(lsGet()); }
         if (x.d && x.d.text) {
           if (window.confirm("The email could not be sent automatically (" + (x.d.detail || "error") + ").\n\nOpen it in Gmail so you can send it yourself?")) {
             window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(x.d.to) + "&su=" + encodeURIComponent(x.d.subject) + "&body=" + encodeURIComponent(x.d.text), "_blank", "noopener");
@@ -397,7 +477,7 @@
       if (!res.ok) throw new Error("down");
       return res.json();
     }).then(function (d) {
-      lsSet(pass); $("gate").hidden = true; $("dash").hidden = false; render(d); rnLoad(pass);
+      lsSet(pass); $("gate").hidden = true; $("dash").hidden = false; render(d); rnLoad(pass); gLoad(pass);
     }).catch(function (e) {
       if (e.message === "denied") {
         lsSet(""); $("dash").hidden = true; $("gate").hidden = false;

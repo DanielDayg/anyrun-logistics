@@ -65,7 +65,7 @@
       work_area: radio("work_area"), services: checked("services"), transport: checked("transport"),
       drivers_license: radio("drivers_license"), availability: checked("availability"),
       languages: val("languages") || null, about: val("about") || null, heard_from: val("heard_from") || null,
-      consent_18: true, consent_terms: true, consent_contact: true,
+      consent_18: true, consent_terms: true, consent_contact: true, terms_version: "2026-12-11",
       source_page: window.location.pathname.split("/").pop() || "become-a-runner.html"
     };
 
