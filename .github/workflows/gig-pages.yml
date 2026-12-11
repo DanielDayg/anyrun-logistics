@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "anyrun-gig-pages"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- 'open-gig-*.html' 'gigs-in-*.html' local-gigs.html sitemap-gigs.xml
+          git add -A .  # sparse checkout: only the gig pages are here
           if git diff --cached --quiet; then echo "No changes"; echo "pushed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -q -m "Update gig pages"
           for i in 1 2 3; do
