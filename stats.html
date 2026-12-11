@@ -76,6 +76,12 @@
   .g-item .g-st{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
   .g-item pre{white-space:pre-wrap;font:inherit;margin:6px 0;}
   .g-item select,.g-form select{padding:9px 10px;border:1px solid var(--border);font:inherit;background:transparent;color:inherit;}
+  .g-form input[type=checkbox],.g-pick input[type=checkbox]{width:auto;margin-right:6px;}
+  .g-item .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+  .g-item .acts button{padding:8px 12px;border:1px solid var(--border);background:transparent;color:inherit;font:inherit;font-size:.9rem;cursor:pointer;}
+  .g-item .acts button.ok{background:#2e6b3a;border-color:#2e6b3a;color:#fff;}
+  .g-item .acts button.no{background:#a33;border-color:#a33;color:#fff;}
+  .g-item .acts button:disabled{opacity:.5;cursor:default;}
   .g-badge{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border:1px solid var(--border);padding:1px 7px;margin-left:6px;}
   .g-cust{background:rgba(169,67,26,.06);border-left:4px solid #A9431A;padding:8px 12px;margin:8px 0;}
   .g-panel{border-top:1px dashed var(--border);margin-top:10px;padding-top:10px;}
@@ -429,7 +435,7 @@
       if (!d.pay || isNaN(Number(d.pay))) { alert("Set the pay for the runner first."); return; }
       b.disabled = true;
       gSave(g, d).then(function () { return approving ? gSet(g.id, "open") : null; }).then(function () {
-        delete gOpen[g.id]; gRender();
+        delete gOpen[g.id]; if (approving) { gFilter = "active"; gTabsSync(); } gRender();
         if (approving && al && al.checked && d.visibility === "public") gAlert(g.id, null);
         if (approving && d.visibility === "private") { gOpen[g.id] = "pick"; gFilter = "active"; gTabsSync(); gRender(); }
       }).catch(function () { b.disabled = false; alert("Could not save. Try again."); });

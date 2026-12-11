@@ -187,7 +187,7 @@ function jobOrderHTML(j) {
     if (!d.agree) { err.textContent = MSG["agree first"]; return; }
     btn.disabled = true; btn.textContent = "Posting...";
     rpc("gig_customer_post", { d: d }).then(function () {
-      f.hidden = true; var ok = document.getElementById("pgDone"); ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "center" });
+      f.hidden = true; f.style.display = "none"; var ok = document.getElementById("pgDone"); ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "center" });
     }).catch(function (x) {
       btn.disabled = false; btn.textContent = "Post My Gig";
       var t = String(x && x.message || ""), m = "Something went wrong. Please try again, or text (602) 623-5550.";
