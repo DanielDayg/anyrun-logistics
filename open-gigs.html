@@ -40,6 +40,8 @@ table.pay tbody th span{display:block;font-weight:400;font-size:.85rem;opacity:.
 .gb-tag{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border:1px solid var(--border);margin-left:6px;}
 .gb-note{border:2px solid #A9431A;padding:14px 16px;margin:16px 0;}
 .gb-ok{border:2px solid #2e6b3a;padding:12px 16px;margin:16px 0;color:#1f4d29;background:rgba(46,107,58,.07);}
+.gb-lock{border:2px dashed var(--border);padding:12px 16px;margin:10px 0;color:var(--ink-dim);}
+.gb-lock strong{color:var(--ink);}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);}
 </style>
 </head>
@@ -82,6 +84,7 @@ table.pay tbody th span{display:block;font-weight:400;font-size:.85rem;opacity:.
       <div id="mine"></div>
       <h2 style="font-size:1.4rem;margin-top:26px;">Open now</h2>
       <div id="open"></div>
+      <div id="locked"></div>
       <p class="muted" style="margin-top:28px;">Questions? Text or call (602) 623-5550, or email anyrunlogistics@gmail.com. Keep this link private: it is your personal key.
       <a href="runner-agreement.html">Runner Terms</a></p>
     </div>
@@ -173,7 +176,7 @@ var RV = "2026-12-11";
               "profile first": "Add your photo and payout first, then come back.", "terms first": "Please agree to the Runner Terms first.", "not yours": "That gig is no longer yours." };
   function msg(err) { var t = String(err && err.message || err); for (var k in ERR) if (t.indexOf(k) >= 0) return ERR[k]; return "Something went wrong. Please try again."; }
   function card(g, mine) {
-    var h = '<div class="gb-card"><h3>' + e(g.title) + (mine ? '<span class="gb-tag">' + e(g.status === "taken" ? "Yours" : g.status === "done" ? "Done, waiting for pay" : "Paid") + '</span>' : '') + '</h3>' +
+    var h = '<div class="gb-card"><h3>' + e(g.title) + (!mine && g.invited ? '<span class="gb-tag">Picked for you</span>' : '') + (mine ? '<span class="gb-tag">' + e(g.status === "taken" ? "Yours" : g.status === "done" ? "Done, waiting for pay" : "Paid") + '</span>' : '') + '</h3>' +
       '<p class="gb-meta">' + e(g.city) + ', ' + e(g.state) + ' &middot; ' + e(g.when_text) + '</p><p class="gb-pay">' + money(g.pay) + '</p>' +
       (g.details ? '<div class="gb-pre">' + e(g.details) + '</div>' : '');
     if (mine && g.private_details && g.status === "taken") h += '<div class="gb-priv"><strong>Just for you:</strong>\n' + e(g.private_details) + '</div>';
@@ -193,7 +196,11 @@ var RV = "2026-12-11";
     if (d.terms_version && d.profile_ok) gate = '<p class="muted"><a href="runner-profile.html#t=' + tok + '">Update my profile</a></p>';
     $("gate").innerHTML = gate;
     $("mine").innerHTML = d.mine.length ? '<h2 style="font-size:1.4rem;margin-top:18px;">My gigs</h2>' + d.mine.map(function (g) { return card(g, true); }).join("") : "";
-    $("open").innerHTML = d.open.length ? d.open.map(function (g) { return card(g, false); }).join("") : '<p class="muted">No open gigs right now. We email you when a new one opens near you, so check back soon.</p>';
+    $("open").innerHTML = (d.open.length ? d.open.map(function (g) { return card(g, false); }).join("") : '<p class="muted">No open gigs in your state right now. We email you when a new one opens near you, so check back soon.</p>') +
+      (d.elsewhere ? '<p class="muted">' + d.elsewhere + ' more open gig' + (d.elsewhere === 1 ? ' is' : 's are') + ' in other states.</p>' : '');
+    var lk = d.locked || [];
+    $("locked").innerHTML = lk.length ? '<h2 style="font-size:1.4rem;margin-top:26px;">Private gigs</h2><p class="muted">These are real gigs we hand to runners who fit the job. Finish your profile and do great work on your gigs to get picked. If we pick you, it shows up above and we email you.</p>' +
+      lk.map(function (g) { return '<div class="gb-lock"><strong>Private gig: ' + e(g.category) + '</strong><br>' + e(g.city) + ', ' + e(g.state) + ' &middot; Invite only</div>'; }).join("") : "";
     var tb = $("tb");
     if (tb) tb.addEventListener("click", function () {
       if (!$("tc").checked) { $("te").textContent = "Please tick the box first."; return; }
@@ -215,7 +222,8 @@ var RV = "2026-12-11";
       render({ first: "Alex", terms_version: RV, profile_ok: true,
         mine: [{ id: "x1", title: "Pick up a dresser and deliver it", city: "Glendale", state: "AZ", when_text: "Saturday, 10 am to noon", pay: 60, status: "taken",
                  details: "One dresser, two people can lift it. Truck or SUV needed.", private_details: "Pickup: 123 Sample St, Glendale. Seller: Jordan, (555) 010-0000.\nDrop off: 456 Example Ave, Phoenix." }],
-        open: [{ id: "x2", title: "Wait at a house for an internet install", city: "Phoenix", state: "AZ", when_text: "Tuesday, 8 am to noon", pay: 45, details: "Let the technician in, wait, lock up. Bring something to do." },
+        locked: [{ category: "Moving help", city: "Tempe", state: "AZ" }], elsewhere: 0,
+        open: [{ id: "x2", title: "Wait at a house for an internet install", city: "Phoenix", state: "AZ", when_text: "Tuesday, 8 am to noon", pay: 45, invited: true, details: "Let the technician in, wait, lock up. Bring something to do." },
                { id: "x3", title: "Return 3 packages to the UPS Store", city: "Scottsdale", state: "AZ", when_text: "Today by 5 pm", pay: 20, details: "Labels are printed. Get a receipt photo." }] });
       $("state").innerHTML = "<strong>Owner preview</strong> with sample gigs. Buttons are turned off.";
       return;

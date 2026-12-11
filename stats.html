@@ -75,6 +75,12 @@
   .g-item{border:1px solid var(--border);padding:12px 14px;margin:10px 0;}
   .g-item .g-st{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
   .g-item pre{white-space:pre-wrap;font:inherit;margin:6px 0;}
+  .g-item select,.g-form select{padding:9px 10px;border:1px solid var(--border);font:inherit;background:transparent;color:inherit;}
+  .g-badge{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border:1px solid var(--border);padding:1px 7px;margin-left:6px;}
+  .g-cust{background:rgba(169,67,26,.06);border-left:4px solid #A9431A;padding:8px 12px;margin:8px 0;}
+  .g-panel{border-top:1px dashed var(--border);margin-top:10px;padding-top:10px;}
+  .g-panel textarea{width:100%;min-height:90px;padding:9px 10px;border:1px solid var(--border);font:inherit;background:transparent;color:inherit;}
+  .g-pick label{display:block;margin:4px 0;}
 </style>
 </head>
 <body>
@@ -120,18 +126,21 @@
     </div>
 
     <div class="st-card" id="gigsCard">
-      <h2>Open gigs <span id="gCount" class="st-sub" style="font-size:.9rem;"></span></h2>
-      <p class="note">Post a gig and approved runners see it on their gigs board. The first one to tap "I'll take it" gets it, and you get an email. Exact addresses and contacts go in "Just for the runner", which only the runner who takes it can see.</p>
+      <h2>Gigs <span id="gCount" class="st-sub" style="font-size:.9rem;"></span></h2>
+      <p class="note">Customers post gigs on <a href="post-a-gig.html" target="_blank">post-a-gig.html</a> and they wait under <strong>Needs approval</strong> until you approve them. Approved gigs show on runner boards and get a public page in their town within about 30 minutes (good for Google). Private gigs only go to runners you pick.</p>
+      <details id="gNew"><summary style="cursor:pointer;font-weight:700;margin:6px 0;">+ Post a gig yourself</summary>
       <form id="gForm" class="g-form">
         <input id="gTitle" placeholder="What is the gig? (Pick up a dresser and deliver it)" maxlength="120" required>
         <div class="g-row"><input id="gCity" placeholder="City" maxlength="100" required><input id="gState" placeholder="State (AZ)" maxlength="60" required>
         <input id="gWhen" placeholder="When (Sat 10 am to noon)" maxlength="120" required><input id="gPay" type="number" min="0" step="1" placeholder="Pay to runner ($)" required></div>
-        <textarea id="gDetails" maxlength="2000" placeholder="Details every runner can see (size, what is needed, no exact address)"></textarea>
+        <div class="g-row"><input id="gCat" list="gCats" placeholder="Type (Moving help)" maxlength="60"><select id="gVis"><option value="public">Public: every runner in the state sees it</option><option value="private">Private: only runners I pick</option></select></div>
+        <textarea id="gDetails" maxlength="2000" placeholder="Details every runner can see. This also shows on the public town page, so no exact address or phone."></textarea>
         <textarea id="gPrivate" maxlength="2000" placeholder="Just for the runner who takes it (addresses, names, phone numbers, gate codes)"></textarea>
-        <label style="display:block;margin:6px 0;"><input type="checkbox" id="gAlert" checked> Email approved runners in this state about it</label>
+        <label style="display:block;margin:6px 0;"><input type="checkbox" id="gAlert" checked> Email approved runners in this state about it (public gigs only)</label>
         <button class="st-btn" type="submit" id="gPost">Post gig</button>
-      </form>
-      <div class="rn-tabs" id="gTabs"><button type="button" data-f="active" class="on">Active</button><button type="button" data-f="paid">Paid</button><button type="button" data-f="cancelled">Cancelled</button></div>
+      </form></details>
+      <datalist id="gCats"><option value="Errand"></option><option value="Pickup and delivery"></option><option value="Marketplace pickup"></option><option value="Moving help"></option><option value="Wait at a home for someone"></option><option value="Stand in line"></option><option value="Returns and drop-offs"></option><option value="Yard work or cleanup"></option><option value="Furniture assembly"></option><option value="Pet help"></option><option value="Check on a property"></option><option value="Other"></option></datalist>
+      <div class="rn-tabs" id="gTabs"><button type="button" data-f="pending" class="on">Needs approval</button><button type="button" data-f="active">Active</button><button type="button" data-f="paid">Paid</button><button type="button" data-f="closed">Closed</button></div>
       <div id="gigs"></div>
     </div>
 
@@ -379,62 +388,207 @@
     return fetch(SUPABASE_URL + "/rest/v1/rpc/" + fn, { method: "POST", headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
-  var GG = [], gFilter = "active";
+  var GG = [], gFilter = "pending", gOpen = {};
+  var SITE = "https://anyrunlogistics.com";
+  var ST = { alabama: "AL", alaska: "AK", arizona: "AZ", arkansas: "AR", california: "CA", colorado: "CO", connecticut: "CT", delaware: "DE", florida: "FL", georgia: "GA",
+    hawaii: "HI", idaho: "ID", illinois: "IL", indiana: "IN", iowa: "IA", kansas: "KS", kentucky: "KY", louisiana: "LA", maine: "ME", maryland: "MD", massachusetts: "MA",
+    michigan: "MI", minnesota: "MN", mississippi: "MS", missouri: "MO", montana: "MT", nebraska: "NE", nevada: "NV", "new hampshire": "NH", "new jersey": "NJ",
+    "new mexico": "NM", "new york": "NY", "north carolina": "NC", "north dakota": "ND", ohio: "OH", oklahoma: "OK", oregon: "OR", pennsylvania: "PA", "rhode island": "RI",
+    "south carolina": "SC", "south dakota": "SD", tennessee: "TN", texas: "TX", utah: "UT", vermont: "VT", virginia: "VA", washington: "WA", "west virginia": "WV",
+    wisconsin: "WI", wyoming: "WY", "district of columbia": "DC", "puerto rico": "PR" };
+  function stc(s) { var t = String(s || "").trim().toLowerCase().replace(/\./g, ""); return ST[t] || t.toUpperCase(); }
+  function slugify(s, n) { return (String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, n || 60).replace(/-+$/, "")) || "gig"; }
+  function townPage(g) { return SITE + "/gigs-in-" + slugify(g.city, 50) + "-" + stc(g.state).toLowerCase() + ".html"; }
+  function hx(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function gMoney(n) { return "$" + Number(n || 0).toFixed(2).replace(/\.00$/, ""); }
+  function gSave(g, data) { return rnCall("gig_admin_save", { pass: lsGet(), gig: g.id, d: data }).then(function (x) { GG = x || []; }); }
+  function gSet(id, st) { return rnCall("gig_admin_set", { pass: lsGet(), gig: id, new_status: st }).then(function (x) { GG = x || []; }); }
+  function btn(txt, cls, fn) { var b = el("button", cls || "", txt); b.type = "button"; b.addEventListener("click", function () { fn(b); }); return b; }
+  function inp(val, ph, max, type) { var i = el("input"); i.value = val == null ? "" : val; i.placeholder = ph; if (max) i.maxLength = max; if (type) i.type = type; return i; }
+  function ta(val, ph) { var t = el("textarea"); t.value = val || ""; t.placeholder = ph; t.maxLength = 2000; return t; }
+
+  // Edit / approve form
+  function editPanel(g, approving) {
+    var p = el("div", "g-panel g-form");
+    var f = { title: inp(g.title, "Gig title", 120), city: inp(g.city, "City", 100), state: inp(g.state, "State", 60), when_text: inp(g.when_text, "When", 120),
+              pay: inp(approving && !Number(g.pay) ? "" : g.pay, "Pay to runner ($)", null, "number"), category: inp(g.category, "Type", 60),
+              details: ta(g.details, "Details every runner can see. Also shown on the public town page: no exact address, name or phone."),
+              private_details: ta(g.private_details, "Just for the runner who takes it (addresses, names, phone numbers)") };
+    f.category.setAttribute("list", "gCats");
+    var vis = el("select"); [["public", "Public: every runner in the state sees it"], ["private", "Private: only runners I pick"]].forEach(function (o) {
+      var op = el("option", null, o[1]); op.value = o[0]; if (g.visibility === o[0]) op.selected = true; vis.appendChild(op); });
+    p.appendChild(f.title);
+    var r1 = el("div", "g-row"); [f.city, f.state, f.when_text, f.pay].forEach(function (x) { r1.appendChild(x); }); p.appendChild(r1);
+    var r2 = el("div", "g-row"); r2.appendChild(f.category); r2.appendChild(vis); p.appendChild(r2);
+    p.appendChild(f.details); p.appendChild(f.private_details);
+    var al = null;
+    if (approving) { var lb = el("label"); al = el("input"); al.type = "checkbox"; al.checked = true; lb.appendChild(al); lb.appendChild(document.createTextNode(" Email approved runners in this state (public gigs only)")); p.appendChild(lb); }
+    var acts = el("div", "acts");
+    acts.appendChild(btn(approving ? "Approve and post" : "Save changes", "ok", function (b) {
+      var d = {}; for (var k in f) d[k] = f[k].value.trim(); d.visibility = vis.value;
+      if (!d.pay || isNaN(Number(d.pay))) { alert("Set the pay for the runner first."); return; }
+      b.disabled = true;
+      gSave(g, d).then(function () { return approving ? gSet(g.id, "open") : null; }).then(function () {
+        delete gOpen[g.id]; gRender();
+        if (approving && al && al.checked && d.visibility === "public") gAlert(g.id, null);
+        if (approving && d.visibility === "private") { gOpen[g.id] = "pick"; gFilter = "active"; gTabsSync(); gRender(); }
+      }).catch(function () { b.disabled = false; alert("Could not save. Try again."); });
+    }));
+    acts.appendChild(btn("Close", "", function () { delete gOpen[g.id]; gRender(); }));
+    p.appendChild(acts);
+    return p;
+  }
+
+  // Pick runners near the gig
+  function pickPanel(g) {
+    var p = el("div", "g-panel g-pick");
+    var already = {}; (g.invites || []).forEach(function (i) { already[i.id] = 1; });
+    var st = stc(g.state), city = String(g.city || "").toLowerCase().trim();
+    var ap = RN.filter(function (a) { return a.status === "approved"; });
+    var near = ap.filter(function (a) { return stc(a.state) === st; }).sort(function (x, y) {
+      return (String(y.city || "").toLowerCase().trim() === city) - (String(x.city || "").toLowerCase().trim() === city); });
+    var far = ap.filter(function (a) { return stc(a.state) !== st; });
+    p.appendChild(el("p", null, near.length ? "Approved runners in " + st + " (same town first). Tick who should see this gig:" : "No approved runners in " + st + " yet. Use the ad kit to find one."));
+    var boxes = [];
+    function row(a, parent) {
+      var lb = el("label"), c = el("input"); c.type = "checkbox"; c.value = a.id;
+      if (already[a.id]) { c.checked = true; c.disabled = true; }
+      lb.appendChild(c); lb.appendChild(document.createTextNode(" " + a.full_name + " (" + a.city + ", " + a.state + ")" + (already[a.id] ? " already picked" : "")));
+      parent.appendChild(lb); boxes.push(c);
+    }
+    near.forEach(function (a) { row(a, p); });
+    if (far.length) { var dt = el("details"), sm = el("summary", null, "Runners in other states (" + far.length + ")"); dt.appendChild(sm); far.forEach(function (a) { row(a, dt); }); p.appendChild(dt); }
+    var acts = el("div", "acts");
+    if (ap.length) acts.appendChild(btn("Pick them and email them", "ok", function (b) {
+      var ids = boxes.filter(function (c) { return c.checked && !c.disabled; }).map(function (c) { return c.value; });
+      if (!ids.length) { alert("Tick at least one runner."); return; }
+      b.disabled = true;
+      rnCall("gig_admin_invite", { pass: lsGet(), gig: g.id, runners: ids }).then(function (x) {
+        GG = x || [];
+        return fetch(SUPABASE_URL + "/functions/v1/runner-email", { method: "POST", headers: { "apikey": SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ pass: lsGet(), app_id: g.id, kind: "gig_invite", runners: ids }) }).then(function (r) { return r.json(); });
+      }).then(function (d) {
+        alert(d && d.ok ? "Picked " + ids.length + " runner" + (ids.length === 1 ? "" : "s") + ". Emailed " + d.sent + "." : "Picked them, but the email did not send: " + ((d && (d.detail || d.error)) || "unknown"));
+        delete gOpen[g.id]; gRender();
+      }).catch(function () { b.disabled = false; alert("Could not pick runners. Try again."); });
+    }));
+    acts.appendChild(btn("Close", "", function () { delete gOpen[g.id]; gRender(); }));
+    p.appendChild(acts);
+    return p;
+  }
+
+  // Ready-to-paste ad for Craigslist, Facebook groups, Nextdoor
+  function kitPanel(g) {
+    var p = el("div", "g-panel");
+    var st = stc(g.state), town = townPage(g);
+    var head = "Paid gig in " + g.city + ": " + g.title + (Number(g.pay) ? " (" + gMoney(g.pay) + ")" : "");
+    var body = [g.title, "Where: " + g.city + ", " + st, "When: " + g.when_text, Number(g.pay) ? "Pay: " + gMoney(g.pay) : "", "",
+      g.details || "", g.details ? "" : null,
+      "How to get this gig:", "1. Apply at " + SITE + "/become-a-runner.html (about 2 minutes, free).",
+      "2. Once you are approved, open gigs near you show up on your phone. Tap I'll take it.", "",
+      "More gigs in " + g.city + ": " + town, "18 or older. Independent contractor gig with AnyRun Logistics."].filter(function (x) { return x !== null; }).join("\n").replace(/\n{3,}/g, "\n\n");
+    p.appendChild(el("p", null, "Ad title:"));
+    var t1 = inp(head, "", 70); p.appendChild(t1);
+    p.appendChild(el("p", null, "Ad text (edit it if you want):"));
+    var t2 = ta(body, ""); t2.maxLength = 4000; p.appendChild(t2);
+    var acts = el("div", "acts");
+    acts.appendChild(btn("Copy title", "", function (b) { navigator.clipboard.writeText(t1.value).then(function () { b.textContent = "Copied"; }); }));
+    acts.appendChild(btn("Copy ad text", "ok", function (b) { navigator.clipboard.writeText(t2.value).then(function () { b.textContent = "Copied"; }); }));
+    p.appendChild(acts);
+    var links = el("p");
+    links.innerHTML = 'Post it here: <a target="_blank" rel="noopener" href="https://geo.craigslist.org/iso/us/' + st.toLowerCase() + '">Craigslist in ' + st + '</a> (pick the closest city, then gigs &gt; labor gigs or domestic gigs)' +
+      ' &middot; <a target="_blank" rel="noopener" href="https://www.facebook.com/search/groups/?q=' + encodeURIComponent(g.city + " " + st + " gigs") + '">Facebook groups in ' + hx(g.city) + '</a>' +
+      ' &middot; <a target="_blank" rel="noopener" href="https://nextdoor.com/">Nextdoor</a> &middot; <a target="_blank" rel="noopener" href="' + town + '">Public town page</a> (live within about 30 minutes of approval)';
+    p.appendChild(links);
+    p.appendChild(el("p", "note", "Craigslist rules: post each ad once, in the one city closest to the gig. The same ad in many cities gets flagged. Craigslist shows any posting fee before you post."));
+    p.appendChild(btn("Close", "", function () { delete gOpen[g.id]; gRender(); }));
+    return p;
+  }
+
+  function gTabsSync() { [].forEach.call(document.querySelectorAll("#gTabs button"), function (x) { x.classList.toggle("on", x.getAttribute("data-f") === gFilter); }); }
   function gRender() {
     var box = $("gigs"); box.innerHTML = "";
-    var list = GG.filter(function (g) { return gFilter === "active" ? ["open", "taken", "done"].indexOf(g.status) >= 0 : g.status === gFilter; });
-    $("gCount").textContent = "(" + GG.filter(function (g) { return g.status === "open"; }).length + " open, " + GG.filter(function (g) { return g.status === "done"; }).length + " waiting to be paid)";
-    if (!list.length) { box.innerHTML = '<p class="note">Nothing here.</p>'; return; }
+    var pend = GG.filter(function (g) { return g.status === "pending"; }).length;
+    var pb = document.querySelector('#gTabs button[data-f="pending"]'); if (pb) pb.textContent = "Needs approval" + (pend ? " (" + pend + ")" : "");
+    var list = GG.filter(function (g) {
+      if (gFilter === "active") return ["open", "taken", "done"].indexOf(g.status) >= 0;
+      if (gFilter === "closed") return ["cancelled", "rejected"].indexOf(g.status) >= 0;
+      return g.status === gFilter; });
+    $("gCount").textContent = "(" + pend + " to approve, " + GG.filter(function (g) { return g.status === "open"; }).length + " open, " + GG.filter(function (g) { return g.status === "done"; }).length + " waiting to be paid)";
+    if (!list.length) { box.innerHTML = '<p class="note">' + (gFilter === "pending" ? "No gigs waiting for approval." : "Nothing here.") + '</p>'; return; }
     list.forEach(function (g) {
       var d = el("div", "g-item");
-      var lbl = { open: "Open, waiting for a runner", taken: "Taken", done: "Done, pay the runner", paid: "Paid", cancelled: "Cancelled" }[g.status];
-      d.appendChild(el("div", "g-st", lbl));
-      d.appendChild(el("strong", null, g.title + " · " + gMoney(g.pay)));
-      d.appendChild(el("div", null, g.city + ", " + g.state + " · " + g.when_text));
+      var lbl = { pending: "Needs your approval", open: "Open, waiting for a runner", taken: "Taken", done: "Done, pay the runner", paid: "Paid", cancelled: "Cancelled", rejected: "Rejected" }[g.status];
+      var top = el("div", "g-st", lbl);
+      if (g.source === "customer") top.appendChild(el("span", "g-badge", "Customer post"));
+      if (g.visibility === "private") top.appendChild(el("span", "g-badge", "Private"));
+      d.appendChild(top);
+      d.appendChild(el("strong", null, g.title + (Number(g.pay) ? " · " + gMoney(g.pay) : " · pay not set")));
+      d.appendChild(el("div", null, g.city + ", " + g.state + " · " + g.when_text + (g.category ? " · " + g.category : "")));
+      if (g.source === "customer") {
+        var c = el("div", "g-cust");
+        c.appendChild(el("div", null, "Customer: " + (g.cust_name || "") + " · " + (g.cust_phone || "") + (g.cust_email ? " · " + g.cust_email : "")));
+        c.appendChild(el("div", null, "Their budget: " + (g.budget || "not given") + " · posted " + new Date(g.created_at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })));
+        d.appendChild(c);
+      }
       if (g.details) d.appendChild(el("pre", null, g.details));
       if (g.private_details) d.appendChild(el("pre", null, "Just for the runner: " + g.private_details));
+      if ((g.invites || []).length) d.appendChild(el("div", null, "Picked: " + g.invites.map(function (i) { return i.name; }).join(", ")));
       if (g.runner) d.appendChild(el("div", null, "Runner: " + g.runner.name + ", " + g.runner.phone + ", " + g.runner.email));
       var acts = el("div", "acts");
-      var opts = { open: [["cancelled", "Cancel"]], taken: [["done", "Mark done"], ["open", "Reopen (take it back)"], ["cancelled", "Cancel"]],
-                   done: [["paid", "Mark paid"], ["open", "Reopen"]], paid: [], cancelled: [["open", "Reopen"]] }[g.status] || [];
-      opts.forEach(function (o) {
-        var b = el("button", o[0] === "paid" ? "ok" : (o[0] === "cancelled" ? "no" : ""), o[1]); b.type = "button";
-        b.addEventListener("click", function () {
-          if (o[0] === "cancelled" && !confirm("Cancel this gig?")) return;
-          b.disabled = true; rnCall("gig_admin_set", { pass: lsGet(), gig: g.id, new_status: o[0] }).then(function (x) { GG = x || []; gRender(); }).catch(function () { b.disabled = false; alert("Could not update. Try again."); });
-        }); acts.appendChild(b);
-      });
-      if (g.status === "open") {
-        var al = el("button", null, "Email runners about it"); al.type = "button";
-        al.addEventListener("click", function () { gAlert(g.id, al); }); acts.appendChild(al);
+      if (g.status === "pending") {
+        acts.appendChild(btn("Review and approve", "ok", function () { gOpen[g.id] = "approve"; gRender(); }));
+        acts.appendChild(btn("Reject", "no", function (b) { if (!confirm("Reject this gig? It will not be posted.")) return; b.disabled = true; gSet(g.id, "rejected").then(gRender).catch(function () { b.disabled = false; alert("Could not update. Try again."); }); }));
       }
-      d.appendChild(acts); box.appendChild(d);
+      if (g.status === "open") {
+        acts.appendChild(btn("Pick runners", "", function () { gOpen[g.id] = "pick"; gRender(); }));
+        acts.appendChild(btn("Ad kit (Craigslist, Facebook)", "", function () { gOpen[g.id] = "kit"; gRender(); }));
+        if (g.visibility !== "private") acts.appendChild(btn("Email runners in this state", "", function (b) { gAlert(g.id, b); }));
+        acts.appendChild(btn("Edit", "", function () { gOpen[g.id] = "edit"; gRender(); }));
+      }
+      var opts = { open: [["cancelled", "Cancel"]], taken: [["done", "Mark done"], ["open", "Reopen (take it back)"], ["cancelled", "Cancel"]],
+                   done: [["paid", "Mark paid"], ["open", "Reopen"]], paid: [], cancelled: [["open", "Reopen"]], rejected: [["open", "Approve after all"]] }[g.status] || [];
+      opts.forEach(function (o) {
+        acts.appendChild(btn(o[1], o[0] === "paid" ? "ok" : (o[0] === "cancelled" ? "no" : ""), function (b) {
+          if (o[0] === "cancelled" && !confirm("Cancel this gig?")) return;
+          if (g.status === "rejected") { gOpen[g.id] = "approve"; gRender(); return; }
+          b.disabled = true; gSet(g.id, o[0]).then(gRender).catch(function () { b.disabled = false; alert("Could not update. Try again."); });
+        }));
+      });
+      d.appendChild(acts);
+      var mode = gOpen[g.id];
+      if (mode === "approve" || mode === "edit") d.appendChild(editPanel(g, mode === "approve"));
+      if (mode === "pick") d.appendChild(pickPanel(g));
+      if (mode === "kit") d.appendChild(kitPanel(g));
+      box.appendChild(d);
     });
   }
   function gAlert(id, bt) {
+    var lab = bt ? bt.textContent : "";
     if (bt) { bt.disabled = true; bt.textContent = "Sending..."; }
     return fetch(SUPABASE_URL + "/functions/v1/runner-email", { method: "POST", headers: { "apikey": SUPABASE_ANON_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ pass: lsGet(), app_id: id, kind: "gig_alert" }) })
       .then(function (r) { return r.json(); }).then(function (d) {
-        if (bt) { bt.disabled = false; bt.textContent = "Email runners about it"; }
-        alert(d.ok ? (d.sent ? "Emailed " + d.sent + " approved runner" + (d.sent === 1 ? "" : "s") + " in that state." : "No approved runners in that state yet. The gig is still on the board.") : "Email not sent: " + (d.detail || d.error));
-      }).catch(function () { if (bt) bt.disabled = false; alert("Email not sent. Try again."); });
+        if (bt) { bt.disabled = false; bt.textContent = lab; }
+        alert(d.ok ? (d.sent ? "Emailed " + d.sent + " approved runner" + (d.sent === 1 ? "" : "s") + " in that state." : "No approved runners in that state yet. Use the ad kit to find one.") : "Email not sent: " + (d.detail || d.error));
+      }).catch(function () { if (bt) { bt.disabled = false; bt.textContent = lab; } alert("Email not sent. Try again."); });
   }
-  function gLoad(pass) { return rnCall("gig_admin_list", { pass: pass }).then(function (d) { GG = d || []; gRender(); }).catch(function () { $("gigs").textContent = "Could not load gigs. Try Refresh."; }); }
+  function gLoad(pass) { return rnCall("gig_admin_list", { pass: pass }).then(function (d) { GG = d || []; if (gFilter === "pending" && !GG.some(function (g) { return g.status === "pending"; })) { gFilter = "active"; gTabsSync(); } gRender(); }).catch(function () { $("gigs").textContent = "Could not load gigs. Try Refresh."; }); }
   $("gForm").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var b = $("gPost"), body = { pass: lsGet(), title: $("gTitle").value.trim(), city: $("gCity").value.trim(), state: $("gState").value.trim(),
-      when_text: $("gWhen").value.trim(), pay: Number($("gPay").value), details: $("gDetails").value.trim() || null, private_details: $("gPrivate").value.trim() || null };
+      when_text: $("gWhen").value.trim(), pay: Number($("gPay").value), details: $("gDetails").value.trim() || null, private_details: $("gPrivate").value.trim() || null,
+      visibility: $("gVis").value, category: $("gCat").value.trim() || null };
     if (!body.title || !body.city || !body.state || !body.when_text || isNaN(body.pay)) { alert("Fill in the gig, city, state, when and pay."); return; }
-    var want = $("gAlert").checked;
+    var want = $("gAlert").checked && body.visibility === "public", priv = body.visibility === "private";
     b.disabled = true; b.textContent = "Posting...";
     rnCall("gig_admin_post", body).then(function (id) {
-      $("gForm").reset(); $("gAlert").checked = true;
+      $("gForm").reset(); $("gAlert").checked = true; $("gNew").open = false;
+      gFilter = "active"; gTabsSync(); if (priv) gOpen[id] = "pick";
       return gLoad(lsGet()).then(function () { if (want) return gAlert(id, null); });
     }).catch(function () { alert("Could not post the gig. Try again."); }).then(function () { b.disabled = false; b.textContent = "Post gig"; });
   });
   [].forEach.call(document.querySelectorAll("#gTabs button"), function (b) {
-    b.addEventListener("click", function () { gFilter = b.getAttribute("data-f"); [].forEach.call(document.querySelectorAll("#gTabs button"), function (x) { x.classList.toggle("on", x === b); }); gRender(); });
+    b.addEventListener("click", function () { gFilter = b.getAttribute("data-f"); gTabsSync(); gRender(); });
   });
   function rnLoad(pass) { return rnCall("runner_list", { pass: pass }).then(function (d) { RN = d || []; rnRender(); }).catch(function () { $("runners").textContent = "Could not load applications. Try Refresh."; }); }
   function rnSet(a, status, bt) {

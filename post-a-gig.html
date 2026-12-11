@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post a Gig: Get Errands and Odd Jobs Done Near You | AnyRun</title>
+<meta name="description" content="Post a gig for free: errands, pickups, Marketplace runs, moving help, waiting at home. AnyRun reviews it, finds an approved runner near you and confirms the price first.">
+
+<link rel="canonical" href="https://anyrunlogistics.com/post-a-gig.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Post a Gig: Get Errands and Odd Jobs Done Near You | AnyRun">
+<meta property="og:description" content="Post a gig for free: errands, pickups, Marketplace runs, moving help, waiting at home. AnyRun reviews it, finds an approved runner near you and confirms the price first.">
+<meta property="og:url" content="https://anyrunlogistics.com/post-a-gig.html">
+<meta property="og:image" content="https://anyrunlogistics.com/og-image.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+.agreement{max-width:780px;}
+.agreement .ag-title{font-size:1.6rem;margin-bottom:4px;}
+.agreement .ag-ver{font-family:var(--mono,monospace);font-size:.85rem;opacity:.8;margin-bottom:1.6em;}
+.agreement h3{font-size:1.2rem;margin:1.8em 0 .5em;}
+.agreement ul{padding-left:1.2em;margin:.4em 0 1em;}
+.agreement li{margin:.35em 0;}
+.tbl{overflow-x:auto;margin:1em 0 1.2em;}
+table.pay{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem;}
+table.pay th,table.pay td{border:1px solid rgba(0,0,0,.18);padding:10px 12px;text-align:left;vertical-align:top;}
+table.pay thead th{background:rgba(0,0,0,.05);}
+table.pay tbody th span{display:block;font-weight:400;font-size:.85rem;opacity:.8;margin-top:3px;}
+@media print{header,footer,.breadcrumb,.no-print,.menu-btn{display:none!important;} body{background:#fff;} a{color:#000;text-decoration:none;}}
+.gb-steps{display:grid;gap:6px;border:2px solid var(--border);padding:14px 18px;margin:6px 0 20px;}
+.gb-steps p{margin:0;}
+.pf-ok{border:2px solid #2e6b3a;padding:16px;margin:18px 0;color:#1f4d29;background:rgba(46,107,58,.07);}
+.runner-form textarea{width:100%;}</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a href="index.html#top" class="logo"><span class="logo-mark">any<em>run</em></span><span class="logo-tag">Logistics</span></a>
+    <nav class="links" id="navLinks">
+      <a href="index.html#move">What We Do</a>
+      <a href="index.html#how">How It Works</a>
+      <a href="become-a-runner.html">Become a Runner</a>
+      <a href="index.html#quote" class="btn" style="margin-top:8px;">Get a Quote</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">MENU</button>
+  </div>
+</header>
+
+<div class="breadcrumb">
+  <div class="wrap">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li>Post a Gig</li>
+    </ol>
+  </div>
+</div>
+
+<main>
+  <section class="service-hero" style="padding-bottom:12px;">
+    <div class="wrap" style="max-width:860px;">
+      <p class="eyebrow">Post a Gig</p>
+      <h1 style="max-width:22ch;">Need something done? Post a gig.</h1>
+      <p class="lede">Errands, pickups, Marketplace runs, moving help, waiting at home for a delivery or a repair. Tell us what you need and where. We review it, find a runner near you, and confirm the price with you before anyone starts.</p>
+    </div>
+  </section>
+  <section style="padding-top:0;">
+    <div class="wrap" style="max-width:860px;">
+      <div class="gb-steps">
+        <p><strong>1. Post it.</strong> Takes about 2 minutes. Posting is free.</p>
+        <p><strong>2. We approve it.</strong> We check every gig, then call or text you to agree on the price.</p>
+        <p><strong>3. A runner takes it.</strong> One of our approved runners does the job, and we keep you posted until it is done.</p>
+      </div>
+      <div id="pgDone" class="pf-ok" hidden><strong>Got it. Your gig is in.</strong><br>We review every gig and will call or text you to confirm the price before anything happens. Questions? Text (602) 623-5550.</div>
+      <form class="runner-form" id="pg" novalidate>
+          <fieldset class="rf-group">
+            <legend><span class="rf-n">1</span>The gig</legend>
+            <p class="rf-help">Say what you need done. Leave out exact addresses here: there is a private box for those below.</p>
+            <div class="rf-grid"><div class="field full"><label for="pg_title">What do you need done? *</label><input id="pg_title" name="title" type="text" required maxlength="120" placeholder="Pick up a dresser and bring it to my apartment"></div><div class="field"><label for="pg_category">Type of gig *</label><select id="pg_category" name="category" required><option value="">Choose</option><option value="Errand">Errand</option><option value="Pickup and delivery">Pickup and delivery</option><option value="Marketplace pickup">Marketplace pickup</option><option value="Moving help">Moving help</option><option value="Wait at a home for someone">Wait at a home for someone</option><option value="Stand in line">Stand in line</option><option value="Returns and drop-offs">Returns and drop-offs</option><option value="Yard work or cleanup">Yard work or cleanup</option><option value="Furniture assembly">Furniture assembly</option><option value="Pet help">Pet help</option><option value="Check on a property">Check on a property</option><option value="Other">Other</option></select></div><div class="field"><label for="pg_when_text">When? *</label><input id="pg_when_text" name="when_text" type="text" required maxlength="120" placeholder="Saturday morning, or any day this week"></div><div class="field full"><label for="pg_details">Describe the job *</label><textarea id="pg_details" name="details" rows="4" maxlength="2000" placeholder="Size and weight, how many items, anything the runner should bring. No addresses or phone numbers here." required></textarea></div><div class="field"><label for="pg_budget">Your budget (optional)</label><input id="pg_budget" name="budget" type="text" maxlength="80" placeholder="About $60"></div></div>
+          </fieldset>
+          <fieldset class="rf-group">
+            <legend><span class="rf-n">2</span>Where</legend>
+            <div class="rf-grid"><div class="field"><label for="pg_city">City or town *</label><input id="pg_city" name="city" type="text" required maxlength="100" autocomplete="address-level2"></div><div class="field"><label for="pg_state">State *</label><select id="pg_state" name="state" required><option value="">Choose</option><option value="AL">AL</option><option value="AK">AK</option><option value="AZ">AZ</option><option value="AR">AR</option><option value="CA">CA</option><option value="CO">CO</option><option value="CT">CT</option><option value="DE">DE</option><option value="DC">DC</option><option value="FL">FL</option><option value="GA">GA</option><option value="HI">HI</option><option value="ID">ID</option><option value="IL">IL</option><option value="IN">IN</option><option value="IA">IA</option><option value="KS">KS</option><option value="KY">KY</option><option value="LA">LA</option><option value="ME">ME</option><option value="MD">MD</option><option value="MA">MA</option><option value="MI">MI</option><option value="MN">MN</option><option value="MS">MS</option><option value="MO">MO</option><option value="MT">MT</option><option value="NE">NE</option><option value="NV">NV</option><option value="NH">NH</option><option value="NJ">NJ</option><option value="NM">NM</option><option value="NY">NY</option><option value="NC">NC</option><option value="ND">ND</option><option value="OH">OH</option><option value="OK">OK</option><option value="OR">OR</option><option value="PA">PA</option><option value="RI">RI</option><option value="SC">SC</option><option value="SD">SD</option><option value="TN">TN</option><option value="TX">TX</option><option value="UT">UT</option><option value="VT">VT</option><option value="VA">VA</option><option value="WA">WA</option><option value="WV">WV</option><option value="WI">WI</option><option value="WY">WY</option><option value="PR">PR</option></select></div><div class="field full"><label for="pg_private_details">Exact addresses and private notes (optional)</label><textarea id="pg_private_details" name="private_details" rows="4" maxlength="2000" placeholder="Pickup and drop-off addresses, gate codes, who to ask for. Only the runner we send will see this."></textarea></div></div>
+          </fieldset>
+          <fieldset class="rf-group">
+            <legend><span class="rf-n">3</span>How we reach you</legend>
+            <p class="rf-help">Your name, phone and email are never shown on the site.</p>
+            <div class="rf-grid"><div class="field"><label for="pg_name">Your name *</label><input id="pg_name" name="name" type="text" required maxlength="100" autocomplete="name"></div><div class="field"><label for="pg_phone">Phone *</label><input id="pg_phone" name="phone" type="tel" required maxlength="20" autocomplete="tel"></div><div class="field full"><label for="pg_email">Email (so we can tell you when it is approved)</label><input id="pg_email" name="email" type="email" maxlength="200" autocomplete="email"></div><div class="field" style="position:absolute;left:-5000px;" aria-hidden="true"><label for="pg_website">Website</label><input id="pg_website" name="website" tabindex="-1" autocomplete="off"></div></div><label class="check" style="margin-top:14px;"><input type="checkbox" id="pg_agree" required><span>I agree to the <a href="terms.html" target="_blank">AnyRun Terms</a>. I understand AnyRun reviews every gig first, and confirms the price with me before any work starts.</span></label>
+          </fieldset>
+          <div class="submit-row" style="margin-top:24px;"><button class="btn" type="submit" id="pgSend">Post My Gig</button><p id="pgErr" class="err" role="alert"></p></div>
+      </form>
+      <p class="muted" style="margin-top:26px;">Want to earn money doing gigs like these instead? <a href="become-a-runner.html">Become a runner</a>. Browse <a href="local-gigs.html">open gigs by city</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>AnyRun Logistics</h3>
+        <p>Errands, A to B runs, payment drop-offs and odd jobs across the US, plus courier runs, hand-carry by air, and car and pet transport. Quoted by a person, run by people you can trust.</p>
+      </div>
+      <div>
+        <h3>Get In Touch</h3>
+        <ul>
+          <li><a href="mailto:anyrunlogistics@gmail.com">anyrunlogistics@gmail.com</a></li>
+          <li><a href="tel:+16026235550">(602) 623-5550</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>On This Site</h3>
+        <ul>
+          <li><a href="index.html#move">What We Do</a></li>
+          <li><a href="index.html#how">How It Works</a></li>
+          <li><a href="index.html#quote">Get a Quote</a></li>
+          <li><a href="delivery-types.html">All Delivery Types</a></li>
+          <li><a href="routes.html">City-to-City Routes</a></li>
+          <li><a href="service-areas.html">Service Areas</a></li>
+          <li><a href="send-a-package-to-latin-america.html">Send to Latin America</a></li>
+          <li><a href="odd-jobs.html">Odd Jobs</a></li>
+          <li><a href="services.html">All Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="become-a-runner.html">Become a Runner</a></li>
+          <li><a href="answers.html">Questions &amp; Answers</a></li>
+          <li><a href="car-shipping-routes.html">State Shipping Routes</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal-line">
+      <span>&copy; <span id="year"></span> AnyRun Logistics. Legal transport and courier services only, in compliance with applicable state and federal regulations.</span>
+      <span><a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+var SB = "https://husfnbzhgudmrrmhjqqc.supabase.co", KEY = "sb_publishable_JsyLHn2vc3AMCGFjAq_xKw_B4-IcVDv";
+function rpc(fn, body) {
+  return fetch(SB + "/rest/v1/rpc/" + fn, { method: "POST", headers: { "apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    .then(function (r) { if (!r.ok) return r.text().then(function (t) { throw new Error(t || r.status); }); return r.json(); });
+}
+function e(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function money(n) { return "$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function when(t) { return t ? new Date(t).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) : ""; }
+var CLAUSES = {"standin": ["Stand-in", "We act only for the tasks listed in this Job Order. We do not sign legal, financial or medical documents for you, make decisions for you, or appear in court. You will give us any authorization letter or form the other party requires."], "purchase": ["Purchase authorization", "You authorize us to buy the item(s) or deliver the payment described in this Job Order, up to the purchase limit shown, including tax. Items bought for you belong to you. Their cost is refundable only to the extent the seller refunds it. If the real price is higher than the limit, we will ask you before buying."], "abroad": ["Customer outside the United States", "Full payment is due before we start. You or your receiver pay any import duties, taxes and fees in the destination country. We do not ship to, buy for or work for any country, company or person under US sanctions, and we do not provide a US address, phone number, account, identity or IP address to anyone."], "carrier": ["International shipping", "Once we hand a package to a shipping carrier, that carrier's rules, delivery times and liability limits apply. We give you the tracking number and help with any carrier claim. Carrier insurance is added only if you ask and pay for it."], "oddjob": ["Odd jobs", "We do not do licensed trade work (electrical, plumbing, gas, HVAC or roofing). You confirm you have permission to have the work done at the property and that you will tell us about any hazards."], "moving": ["Moving and box truck", "You tell us about stairs, elevators, long carries and very heavy items before the job. Extra time beyond the Job Order is billed at the extra time rate shown. You pack and secure fragile items unless this Job Order says we do."], "travel": ["Travel and hand-carry", "Travel costs are non-refundable once booked. You describe the contents truthfully. We inspect everything we carry and may refuse anything. Customs decisions, duties and delays at either border are outside our control, and duties are paid by you or the receiver."], "vehicle": ["Vehicle", "You confirm you have the right to have the vehicle driven, that it is registered, carries the insurance your state requires and is safe to drive. We note and photograph its condition at pickup. Fuel, tolls and parking are paid as stated in this Job Order."], "pet": ["Pet", "You confirm the animal is healthy enough to travel and provide any required health papers, food and carrier. We are not responsible for illness or behavior not caused by our care. If the animal becomes unwell, we may take it to a vet at your cost and will tell you right away."], "legal": ["Legal documents", "We are not a licensed process server, attorney or notary. You confirm the court and state allow service by a non-party adult, and you are responsible for deadlines and for filing any proof of service. We give you a written account of the delivery."]};
+var AG_VERSION = "2026-12-04";
+function jobOrderHTML(j) {
+  var rows = [];
+  function row(k, v, raw) { if (v === null || v === undefined || v === "") return; rows.push('<tr><th scope="row">' + e(k) + '</th><td>' + (raw ? v : e(v)) + '</td></tr>'); }
+  row("Job number", j.job_no);
+  row("Issued", when(j.created_at));
+  row("Customer", [j.customer_name, j.customer_email, j.customer_phone].filter(Boolean).join(", "));
+  row("The job", '<strong>' + e(j.title) + '</strong><div class="pre">' + e(j.scope) + '</div>', true);
+  row("Start or pickup", j.pickup);
+  row("Finish or deliver to", j.dropoff);
+  row("When", j.schedule + (j.firm_deadline ? " (firm deadline)" : ""));
+  row("Proof the job is done", j.proof);
+  row("Total price", money(j.total));
+  row("Pay before we start", money(j.due_before));
+  row("Pay when the job is done", money(j.due_after));
+  row("Payment schedule", j.plan);
+  row("How to pay", j.pay_methods);
+  if (j.purchase_limit != null) row("Purchase limit", money(j.purchase_limit) + " including tax");
+  if (j.declared_value != null) row("Declared value", money(j.declared_value));
+  row("Extra time rate", j.extra_rate);
+  var terms = (j.clauses || []).filter(function (k) { return CLAUSES[k]; }).map(function (k) { return '<li><strong>' + e(CLAUSES[k][0]) + ':</strong> ' + e(CLAUSES[k][1]) + '</li>'; });
+  if (j.special_terms) terms.push('<li><strong>Special terms:</strong> ' + e(j.special_terms) + '</li>');
+  if (terms.length) row("Terms for this job", "<ul>" + terms.join("") + "</ul>", true);
+  row("Agreement", 'This Job Order is part of the <a href="terms.html">AnyRun Logistics Customer Service Agreement</a>, version ' + e(j.agreement_version) + '.', true);
+  row("Signed for AnyRun", e(j.rep_name) + ", for AnyRun Logistics, by issuing this Job Order on " + e(when(j.created_at)), true);
+  return '<table class="jo">' + rows.join("") + '</table>';
+}
+
+(function () {
+  var f = document.getElementById("pg"), err = document.getElementById("pgErr"), btn = document.getElementById("pgSend");
+  var MSG = { "agree first": "Please tick the box to agree.", "bad phone": "Please enter a phone number with area code.", "bad email": "Please check your email address.",
+              "missing name": "Please enter your name.", "too many": "You have posted several gigs today. Text (602) 623-5550 and we will help.", "busy": "We are getting a lot of posts. Please try again in a few minutes." };
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault(); err.textContent = "";
+    var v = function (n) { var x = f.elements[n]; return x ? String(x.value || "").trim() : ""; };
+    var d = { title: v("title"), category: v("category"), when_text: v("when_text"), details: v("details"), budget: v("budget"), city: v("city"), state: v("state"),
+              private_details: v("private_details"), name: v("name"), phone: v("phone"), email: v("email"), website: v("website"), agree: document.getElementById("pg_agree").checked };
+    if (d.title.length < 3 || !d.category || !d.when_text || !d.details || !d.city || !d.state || !d.name || !d.phone) { err.textContent = "Please fill in every box marked with a star."; return; }
+    if (!d.agree) { err.textContent = MSG["agree first"]; return; }
+    btn.disabled = true; btn.textContent = "Posting...";
+    rpc("gig_customer_post", { d: d }).then(function () {
+      f.hidden = true; var ok = document.getElementById("pgDone"); ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "center" });
+    }).catch(function (x) {
+      btn.disabled = false; btn.textContent = "Post My Gig";
+      var t = String(x && x.message || ""), m = "Something went wrong. Please try again, or text (602) 623-5550.";
+      for (var k in MSG) if (t.indexOf(k) >= 0) m = MSG[k];
+      err.textContent = m;
+    });
+  });
+})();
+</script>
+<script src="app.js"></script>
+
+</body>
+</html>
