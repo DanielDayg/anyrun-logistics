@@ -190,6 +190,7 @@ var RV = "2026-12-05";
   var m = location.hash.match(/t=([a-f0-9]{64})/), tok = m && m[1];
   var st = document.getElementById("state"), sig = document.getElementById("sig");
   document.getElementById("printBtn").addEventListener("click", function (ev) { ev.preventDefault(); window.print(); });
+  if (location.hash === "#preview") { st.innerHTML = '<strong>Owner preview.</strong> This is exactly what an approved runner sees at their personal link. Signing is turned off on this preview.'; sig.innerHTML = '<div class="sigbox no-print"><h2 style="font-size:1.3rem;">Sign your Runner Agreement</h2><p>For: <strong>Sample Runner</strong>, Glendale, AZ. Please read the full agreement below first.</p>' + '<label><input type="checkbox" disabled> I have read the AnyRun Logistics Runner Agreement (version ' + RV + ') below and I agree to it, including the Declaration of Independent Business Status.</label>' + '<label><input type="checkbox" disabled> I agree to sign electronically and to receive this agreement electronically.</label>' + '<label>Type your full legal name as your signature</label><input type="text" disabled placeholder="Runner types their full legal name here">' + '<p style="margin-top:14px;"><button class="btn" type="button" disabled>Sign Runner Agreement</button></p></div>'; return; }
   if (!tok) { st.innerHTML = 'Approved runners receive a personal signing link by email. Questions: anyrunlogistics@gmail.com or (602) 623-5550.'; return; }
   st.textContent = "Loading...";
   function render(r) {
