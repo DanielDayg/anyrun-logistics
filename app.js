@@ -135,7 +135,7 @@ if (quoteForm) {
           statusEl.className = 'form-status err';
         }
         submitBtn.disabled = false;
-        submitBtn.textContent = submitBtn.getAttribute('data-label') || 'Submit Manifest';
+        submitBtn.textContent = submitBtn.getAttribute('data-label') || 'Get My Quote';
       });
   });
 }

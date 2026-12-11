@@ -599,3 +599,44 @@ nav.links a{white-space:nowrap;}
 .rf-group legend{float:left;width:100%;}
 .rf-group > :not(legend){clear:both;}
 .rf-help{padding-top:8px;margin-top:0;}
+
+/* ================= 2026-12-11 refresh: plain, modern small-business look =================
+   Overrides the old cream + serif + "manifest" styling above. Delete this block to roll back. */
+:root,:root[data-theme="light"]{
+  --font-head:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --bg:#FFFFFF;--bg-panel:#F5F7FA;--bg-panel-2:#EEF2F6;
+  --ink:#0F172A;--ink-dim:#475569;
+  --accent:#E8590C;--accent-ink:#FFFFFF;
+  --line:#1D4ED8;--stamp:#E8590C;--border:#E2E8F0;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 4px 14px rgba(15,23,42,.05);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1220;--bg-panel:#111A2B;--bg-panel-2:#162036;--ink:#E5E9F0;--ink-dim:#9AA6B8;
+  --accent:#FB7A2E;--accent-ink:#0B1220;--line:#7AA2FF;--stamp:#FB7A2E;--border:#223049;}}
+h1,h2,h3{letter-spacing:-.025em;font-weight:800;}
+h2{font-weight:750;}
+.logo .logo-mark{letter-spacing:-.01em;font-weight:800;}
+section{padding:72px 0;}
+/* no little labels above every heading */
+.eyebrow{display:none !important;}
+.cut-line{border-top:1px solid var(--border);}
+header{background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--border);}
+@media (prefers-color-scheme:dark){header{background:rgba(11,18,32,.9);}}
+.btn{border-radius:10px;}
+/* cards: soft, rounded, no thick outlines */
+.cat-card,.pq-badge,.hero-card,.callout,.factor,.pq-group,.pq-subpanel{border:1px solid var(--border) !important;border-radius:14px !important;box-shadow:var(--shadow);}
+.callout{border-left:4px solid var(--accent) !important;}
+.cat-card .tag,.pq-group .tag{display:none;}
+.pq-pill{border-width:1px;border-radius:999px;}
+.hero-points li,.faq-list,.faq-item{border-style:solid !important;border-width:0 0 1px !important;}
+.faq-list{border-top-width:1px !important;}
+/* quote form: a normal form, not a shipping ticket */
+.manifest{border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);background:var(--bg);}
+.manifest::before,.manifest::after{display:none;}
+.ticket-head{display:none;}
+.field input,.field select,.field textarea{border:1px solid #CBD5E1 !important;border-radius:10px !important;background:var(--bg) !important;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--line) !important;outline:3px solid rgba(29,78,216,.15);}
+.field label{letter-spacing:0;text-transform:none;font-weight:600;color:var(--ink);font-size:.88rem;}
+.rf-group,.runner-form .submit-row{border-top-style:solid;}
+.status-pill{transform:none;border-radius:999px;}
+.menu-btn{border:1px solid var(--border) !important;border-radius:10px !important;text-transform:none !important;letter-spacing:0 !important;font-weight:600;}
