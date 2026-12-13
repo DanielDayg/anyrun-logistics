@@ -609,12 +609,18 @@
       if (sendDecline) rnMail(u, "decline", null);
     }).catch(function () { bt.disabled = false; alert("Could not update. Try again."); });
   }
+  function smsNote(m) {
+    if (!m) return "";
+    if (m.ok) return "\nWelcome text sent to their phone too.";
+    if (m.skipped === "not set up") return "";
+    return "\nThe welcome text did not go out (" + (m.skipped || m.error || "error") + "). Text them yourself if needed.";
+  }
   function rnMail(a, kind, bt) {
     if (bt) { bt.disabled = true; bt.textContent = "Sending..."; }
     fetch(SUPABASE_URL + "/functions/v1/runner-email", { method: "POST", headers: { "apikey": SUPABASE_ANON_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ pass: lsGet(), app_id: a.id, kind: kind }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) {
-        if (x.ok) { alert(x.d.skipped ? "The thank-you email was already sent." : (kind === "welcome" ? "Welcome email with their gigs board and profile links" : kind === "received" ? "Thank-you email" : "Decline email") + " sent" + (x.d.to ? " to " + x.d.to : "") + "."); return rnLoad(lsGet()); }
+        if (x.ok) { alert(x.d.skipped ? "The thank-you email was already sent." : (kind === "welcome" ? "Welcome email with their gigs board and profile links" : kind === "received" ? "Thank-you email" : "Decline email") + " sent" + (x.d.to ? " to " + x.d.to : "") + "." + smsNote(x.d.sms)); return rnLoad(lsGet()); }
         if (x.d && x.d.text) {
           if (window.confirm("The email could not be sent automatically (" + (x.d.detail || "error") + ").\n\nOpen it in Gmail so you can send it yourself?")) {
             window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(x.d.to) + "&su=" + encodeURIComponent(x.d.subject) + "&body=" + encodeURIComponent(x.d.text), "_blank", "noopener");
