@@ -611,7 +611,7 @@
   }
   function smsNote(m) {
     if (!m) return "";
-    if (m.ok) return "\nWelcome text sent to their phone too.";
+    if (m.ok) return "\nWelcome text sent to Twilio for their phone too.";
     if (m.skipped === "not set up") return "";
     return "\nThe welcome text did not go out (" + (m.skipped || m.error || "error") + "). Text them yourself if needed.";
   }
