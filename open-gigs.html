@@ -186,6 +186,15 @@ var RV = "2026-12-12";
       (g.invited ? '<p class="muted" style="margin-top:8px;">We will reach out to go over the details. Can\'t do it? Just leave it, or call (602) 623-5550.</p>' : '');
     return h + '</div>';
   }
+  // The runner's city, only when it is in the US (we build local runner pages for US cities only).
+  var US = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" ");
+  var USN = "alabama,alaska,arizona,arkansas,california,colorado,connecticut,delaware,district of columbia,florida,georgia,hawaii,idaho,illinois,indiana,iowa,kansas,kentucky,louisiana,maine,maryland,massachusetts,michigan,minnesota,mississippi,missouri,montana,nebraska,nevada,new hampshire,new jersey,new mexico,new york,north carolina,north dakota,ohio,oklahoma,oregon,pennsylvania,rhode island,south carolina,south dakota,tennessee,texas,utah,vermont,virginia,washington,west virginia,wisconsin,wyoming".split(",");
+  function usCity(c, st) {
+    c = String(c || "").trim(); st = String(st || "").trim();
+    var two = USN.indexOf(st.toLowerCase().replace(/\./g, "")) >= 0 || US.indexOf(st.toUpperCase().replace(/\./g, "")) >= 0;
+    if (!c || !two) return "";
+    return c === c.toLowerCase() || c === c.toUpperCase() ? c.toLowerCase().replace(/\b[a-z]/g, function (x) { return x.toUpperCase(); }) : c;
+  }
   function render(d) {
     $("state").textContent = "";
     $("hi").textContent = "Hi " + d.first + ". Every job is carefully reviewed by our team. When one near you fits, we reach out to go over the details, and it shows up here for you to accept.";
@@ -202,7 +211,12 @@ var RV = "2026-12-12";
     $("open").innerHTML = opn.length ? '<h2 style="font-size:1.4rem;margin-top:26px;">Open gigs near you</h2><p class="muted">Open to any approved runner in your area.</p>' + opn.map(function (g) { return card(g, false); }).join("") : "";
     $("locked").innerHTML = lk.length ? '<h2 style="font-size:1.4rem;margin-top:26px;">Being assigned near you</h2><p class="muted">Our team is reviewing these and lining up the right runner. Keep your profile complete and your phone on: if one fits you, we reach out.</p>' +
       lk.map(function (g) { return '<div class="gb-lock"><strong>' + e(g.category) + '</strong><br>' + e(g.city) + ', ' + e(g.state) + ' &middot; Being assigned</div>'; }).join("") : "";
-    if (!asg.length && !opn.length && !d.mine.length) $("assigned").innerHTML = '<div class="gb-note" style="border-color:var(--border);"><p style="margin:0;"><strong>You are open for gigs.</strong> Nothing is assigned to you right now. When a job near you fits, we reach out to you by phone or email to go over the details, and it shows up here.</p></div>';
+    if (!asg.length && !opn.length && !d.mine.length) {
+      var town = usCity(d.city, d.state);
+      $("assigned").innerHTML = '<div class="gb-note" style="border-color:var(--border);"><p style="margin:0;">' + (town && !lk.length ?
+        '<strong>No gigs near ' + e(town) + ' yet.</strong> You are one of our first runners here, so we have started promoting AnyRun in your area. Keep your profile complete and your phone on. We will reach out when the first one comes in.' :
+        '<strong>You are open for gigs.</strong> Nothing is assigned to you right now. When a job near you fits, we reach out to you by phone or email to go over the details, and it shows up here.') + '</p></div>';
+    }
     var tb = $("tb");
     if (tb) tb.addEventListener("click", function () {
       if (!$("tc").checked) { $("te").textContent = "Please tick the box first."; return; }
