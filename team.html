@@ -69,6 +69,8 @@
   .tm-rows{font-size:.9rem;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;}
   .tm-rows b{color:var(--ink-dim);font-weight:600;}
   .tm-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+  .tm-acts button.ok{background:#2f7d32;border-color:#2f7d32;color:#fff;font-weight:700;}
+  .tm-acts button.no{background:#c2410c;border-color:#c2410c;color:#fff;font-weight:700;}
   .tm-acts a,.tm-acts button{font:inherit;font-size:.85rem;padding:7px 10px;border:1px solid var(--border);background:transparent;color:inherit;text-decoration:none;cursor:pointer;}
   .tm-sum{display:flex;flex-wrap:wrap;gap:18px;margin:8px 0 0;font-size:.95rem;}
   .tm-sum strong{font-size:1.4rem;display:block;}
@@ -205,6 +207,12 @@
     row(r, "About", d.bio || a.about);
     c.appendChild(r);
     var acts = el("div", "tm-acts");
+    if (a.status === "pending") {
+      var ok = el("button", "ok", "Approve"); ok.type = "button";
+      ok.addEventListener("click", function () { decide(a, "approved", ok); }); acts.appendChild(ok);
+      var no = el("button", "no", "Deny"); no.type = "button";
+      no.addEventListener("click", function () { decide(a, "denied", no); }); acts.appendChild(no);
+    }
     if (phone) { var tx = el("a", null, "Text"); tx.href = "sms:" + String(phone).replace(/[^\d+]/g, ""); acts.appendChild(tx); }
     if (a.agreement_token) {
       var cp = el("button", null, "Copy gigs board link"); cp.type = "button";
@@ -218,6 +226,22 @@
     }
     c.appendChild(acts);
     return c;
+  }
+  // Approve or deny a pending application. Approving sends the welcome email (and welcome text) right away.
+  function decide(a, status, bt) {
+    var sendDecline = status === "denied" && window.confirm("Deny " + name(a) + "?\n\nOK = deny and send a short, polite decline email\nCancel = deny without an email");
+    if (status === "approved" && !window.confirm("Approve " + name(a) + "? They get the welcome email (and text) right away.")) return;
+    bt.disabled = true; bt.textContent = "Saving...";
+    rpc("runner_set_status", { pass: lsGet(), app_id: a.id, new_status: status, note: null }).then(function () {
+      var kind = status === "approved" ? "welcome" : sendDecline ? "decline" : null;
+      return kind ? fn({ pass: lsGet(), app_id: a.id, kind: kind }) : null;
+    }).then(function (x) {
+      var msg = status === "approved" ? name(a) + " is approved." : name(a) + " is denied.";
+      if (x && x.ok) msg += status === "approved" ? " Welcome email sent to " + x.to + "." + (x.sms && x.sms.ok ? " Welcome text sent to Twilio too." : "") : " Decline email sent.";
+      else if (x) msg += " The email did not send (" + (x.detail || x.error || "error") + "). Use Resend on the Site stats page.";
+      alert(msg);
+      return load(lsGet());
+    }).catch(function () { bt.disabled = false; bt.textContent = status === "approved" ? "Approve" : "Deny"; alert("Could not update. Try again."); });
   }
   function render() {
     drawMap();
