@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your request | AnyRun Logistics</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=20261214">
+<style>
+.qn{max-width:640px;padding:40px 0 72px;}
+.qn h1{font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.1;margin-bottom:10px;}
+.qn .sum{color:var(--ink-dim);margin-bottom:28px;}
+.qn .card{background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:22px 20px;margin-bottom:16px;}
+.qn .card h2{font-size:1.1rem;margin:0 0 12px;letter-spacing:-.01em;}
+.qn .card h2 .ok{color:#15803D;font-size:.9rem;font-weight:700;margin-left:6px;}
+.qn .pills{display:flex;flex-wrap:wrap;gap:10px;}
+.qn .pill{appearance:none;-webkit-appearance:none;font:inherit;font-weight:600;font-size:.95rem;padding:11px 16px;border-radius:999px;
+  border:1px solid #CBD5E1;background:var(--bg-panel);color:var(--ink);cursor:pointer;min-height:44px;}
+.qn .pill.on{background:#FFF4ED;border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 1px var(--accent);}
+.qn input[type=date],.qn textarea{font:inherit;font-size:16px;width:100%;margin-top:12px;padding:11px 12px;border:1px solid #CBD5E1;border-radius:10px;background:var(--bg);color:var(--ink);}
+.qn textarea{min-height:90px;resize:vertical;}
+.qn .go{display:block;width:100%;text-align:center;font-size:1.1rem;padding:16px;border-radius:12px;border:0;cursor:pointer;background:var(--accent);color:#fff;font-weight:800;}
+.qn .go[disabled]{opacity:.7;cursor:default;}
+.qn .fine{font-size:.88rem;color:var(--ink-dim);margin-top:10px;}
+.qn .done{background:#F0FDF4;border:1px solid #86EFAC;border-radius:16px;padding:20px;margin-bottom:16px;}
+.qn .done strong{display:block;font-size:1.15rem;margin-bottom:4px;color:#166534;}
+.qn .save{margin-top:10px;}
+.qn .status{font-size:.88rem;color:#15803D;min-height:1.3em;margin-top:8px;}
+.qn .err{color:#B91C1C;}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav-inner">
+    <a href="index.html#top" class="logo"><span class="logo-mark">any<em>run</em></span><span class="logo-tag">Logistics</span></a>
+  </div>
+</header>
+<main>
+  <div class="wrap qn" id="qn">
+    <h1>Loading your request...</h1>
+  </div>
+</main>
+<script>
+(function () {
+  var SB = "https://husfnbzhgudmrrmhjqqc.supabase.co", KEY = "sb_publishable_JsyLHn2vc3AMCGFjAq_xKw_B4-IcVDv";
+  var WHEN = ["Today", "Tomorrow", "This week"], BUDGET = ["Under $100", "$100 to $300", "$300 to $750", "$750+", "Send me a price"];
+  var P = new URLSearchParams(location.search), tok = P.get("t") || "", box = document.getElementById("qn"), q = null;
+  function rpc(fn, args) {
+    return fetch(SB + "/rest/v1/rpc/" + fn, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(args) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag); attrs = attrs || {};
+    for (var k in attrs) { if (k === "text") e.textContent = attrs[k]; else if (k === "on") e.addEventListener("click", attrs[k]); else e.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) e.appendChild(c); });
+    return e;
+  }
+  function fail(msg) { box.innerHTML = ""; box.appendChild(el("h1", { text: "Hmm, that link didn't work." })); box.appendChild(el("p", { class: "sum", text: msg })); }
+  function save(args, statusEl) {
+    args.tok = tok;
+    if (statusEl) { statusEl.className = "status"; statusEl.textContent = "Saving..."; }
+    return rpc("quote_followup_answer", args).then(function (r) {
+      if (!r || !r.ok) throw new Error("no");
+      return load();
+    }).catch(function () { if (statusEl) { statusEl.className = "status err"; statusEl.textContent = "Couldn't save that. Please call (602) 623-5550."; } else { return load(); } });
+  }
+  function load() {
+    return rpc("quote_followup_get", { tok: tok }).then(function (r) { if (!r) throw new Error("none"); q = r; render(); })
+      .catch(function () { fail("This request link has expired or is incomplete. Reply to our email or call (602) 623-5550 and we'll take care of you."); });
+  }
+  function render() {
+    box.innerHTML = "";
+    var route = [q.pickup, q.dropoff].filter(function (x) { return x && String(x).trim(); }).join(" to ");
+    box.appendChild(el("h1", { text: q.confirmed ? "We're on it, " + (q.first || "there") + "." : "Almost there, " + (q.first || "there") + "." }));
+    box.appendChild(el("p", { class: "sum", text: [q.category, route].filter(Boolean).join(": ") }));
+    if (q.confirmed) {
+      box.appendChild(el("div", { class: "done" }, [el("strong", { text: "We're lining up a runner for you." }),
+        el("span", { text: "Daniel will call or email you shortly with a price. Nothing happens until you approve it. Add anything below that helps." })]));
+    }
+    var whenSet = q.needed_date ? "On " + q.needed_date : q.needed_when;
+    // 1. when
+    var st1 = el("div", { class: "status" }), date = el("input", { type: "date", min: new Date().toISOString().slice(0, 10) });
+    if (q.needed_date) date.value = q.needed_date;
+    date.addEventListener("change", function () { if (date.value) save({ p_when: "On a date", p_date: date.value }, st1); });
+    var showDate = q.needed_when === "On a date" || !!q.needed_date || P.get("when") === "On a date";
+    var pills1 = el("div", { class: "pills" }, WHEN.concat(["Pick a date"]).map(function (w) {
+      var on = w === "Pick a date" ? showDate : (q.needed_when === w && !q.needed_date);
+      return el("button", { type: "button", class: "pill" + (on ? " on" : ""), text: w, on: function () {
+        if (w === "Pick a date") { date.style.display = "block"; date.focus(); if (date.showPicker) try { date.showPicker(); } catch (e) {} return; }
+        save({ p_when: w }, st1);
+      } });
+    }));
+    date.style.display = showDate ? "block" : "none";
+    box.appendChild(el("div", { class: "card" }, [el("h2", { text: "1. When do you need it done?" }, [whenSet ? el("span", { class: "ok", text: "✓ " + whenSet }) : null]), pills1, date, st1]));
+    // 2. budget
+    var st2 = el("div", { class: "status" });
+    var pills2 = el("div", { class: "pills" }, BUDGET.map(function (b) {
+      return el("button", { type: "button", class: "pill" + (q.budget === b ? " on" : ""), text: b, on: function () { save({ p_budget: b }, st2); } });
+    }));
+    box.appendChild(el("div", { class: "card" }, [el("h2", { text: "2. What budget works for you?" }, [q.budget ? el("span", { class: "ok", text: "✓ " + q.budget }) : null]), pills2, st2]));
+    // 3. go
+    if (!q.confirmed) {
+      var st3 = el("div", { class: "status" });
+      var go = el("button", { type: "button", class: "go", text: "Yes, find me a runner now", on: function () { go.disabled = true; save({ p_confirm: true }, st3).then(function () { window.scrollTo(0, 0); }); } });
+      box.appendChild(el("div", { class: "card" }, [el("h2", { text: "3. Ready for us to start?" }), go, el("p", { class: "fine", text: "You approve the final price before anything happens." }), st3]));
+    }
+    // note
+    var st4 = el("div", { class: "status" }), ta = el("textarea", { placeholder: "Size, weight, pickup hours, gate codes, anything that helps." });
+    ta.value = q.note || "";
+    var sv = el("button", { type: "button", class: "pill save", text: "Save note", on: function () { if (ta.value.trim()) save({ p_note: ta.value }, st4); } });
+    box.appendChild(el("div", { class: "card" }, [el("h2", { text: (q.confirmed ? "" : "4. ") + "Anything we should know?" }), ta, sv, st4]));
+    box.appendChild(el("p", { class: "fine", text: "Questions? Call or text (602) 623-5550." }));
+  }
+  if (!/^[0-9a-f-]{36}$/i.test(tok)) return fail("This link is missing part of the address. Please tap the button in our email again.");
+  // a tap in the email saves that answer right away
+  var first = {}, w = P.get("when"), b = P.get("budget");
+  if (w && WHEN.indexOf(w) >= 0) first.p_when = w;
+  if (b && BUDGET.indexOf(b) >= 0) first.p_budget = b;
+  if (P.get("go") === "1") first.p_confirm = true;
+  (Object.keys(first).length ? save(first) : load()).then(function () {
+    if (history.replaceState) history.replaceState(null, "", location.pathname + "?t=" + encodeURIComponent(tok));
+  });
+})();
+</script>
+</body>
+</html>

@@ -83,19 +83,19 @@ if (quoteForm) {
     var MSG = LANG === 'vi' ? {
       choose: 'Vui lòng chọn bạn cần gì trước khi gửi.',
       busy: 'Đang gửi...',
-      done: 'Đã nhận yêu cầu. Chúng tôi sẽ trả lời qua email trong khoảng một ngày làm việc (giờ Mỹ).',
+      done: 'Đã nhận. Hãy kiểm tra email ngay: chúng tôi vừa gửi 3 câu hỏi nhanh để bắt đầu tìm người chạy việc cho bạn.',
       sent: 'Đã gửi',
       fail: 'Có lỗi khi gửi. Vui lòng email anyrunlogistics@gmail.com.'
     } : ES ? {
       choose: 'Por favor elija qué quiere enviar antes de continuar.',
       busy: 'Enviando...',
-      done: 'Solicitud recibida. Le responderemos por correo en un día hábil.',
+      done: 'Recibido. Revise su correo ahora: le enviamos 3 preguntas rápidas para empezar a buscar su runner.',
       sent: 'Enviada',
       fail: 'Algo salió mal al enviar. Por favor escriba a anyrunlogistics@gmail.com o llame al (602) 623-5550.'
     } : {
       choose: 'Please choose what\'s moving before submitting.',
       busy: 'Submitting...',
-      done: 'Manifest received. We’ll follow up by email within one business day.',
+      done: 'Check your email now. We just sent you 3 quick questions so we can start finding your runner.',
       sent: 'Submitted',
       fail: 'Something went wrong submitting this. Please email anyrunlogistics@gmail.com directly for now.'
     };
