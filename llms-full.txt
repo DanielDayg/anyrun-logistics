@@ -110,7 +110,7 @@ Limits: Some stores only refund to the card you paid with in person. Check the s
 Page: https://anyrunlogistics.com/hire-someone-to-return-something-for-me.html
 
 ## Can I hire someone to run errands for my elderly parents?
-Yes. AnyRun Logistics runs errands for aging parents while you live far away: grocery and supply runs, payment and paperwork drop-offs, returns, waiting at home for repairs, and quick check-ins, with a text and photos after every visit.
+Yes. AnyRun Logistics runs errands for aging parents while you live far away: payment and paperwork drop-offs, returns, waiting at home for repairs, and quick check-ins, with a text and photos after every visit.
 How it works: Tell us about your parent and the errands. We set a one-time visit or a regular schedule. A runner does the errands and says hello. You get an update and photos after each visit.
 Cost: Priced per visit by time and distance. Regular schedules are easy to set up.
 Limits: We are not caregivers or medical staff. No personal care, medication handling or medical decisions.
@@ -211,9 +211,8 @@ Page: https://anyrunlogistics.com/store-returns-and-shipping-drop-offs.html
 We pick up bags and boxes of donations and drop them at the donation center you choose, then send you the receipt for your records.
 Page: https://anyrunlogistics.com/donation-drop-off-runs.html
 
-## Grocery and supply runs
-We shop your list at the store you choose and bring it to your door. Groceries, hardware, party supplies, pet food and office supplies.
-Page: https://anyrunlogistics.com/grocery-and-supply-runs.html
+## supply runs
+We shop your list at the store you choose and bring it to your door. Hardware, party supplies, pet food and office supplies.
 
 ## Car to the shop
 We drive your car to the mechanic, the oil change, the car wash, the tire shop or the inspection station and bring it back. No lost afternoon.
@@ -228,7 +227,7 @@ Need something from a specific store, a local shop or a market across town? We b
 Page: https://anyrunlogistics.com/personal-shopping-and-delivery.html
 
 ## Errands for aging parents
-When you live far away, we run errands for your mom or dad: groceries, returns, small repairs to arrange, mail, check-ins. You get updates every time.
+When you live far away, we run errands for your mom or dad: returns, small repairs to arrange, mail, check-ins. You get updates every time.
 Page: https://anyrunlogistics.com/errands-for-elderly-parents.html
 
 ## Event setup and teardown
