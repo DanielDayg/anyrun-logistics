@@ -19,6 +19,8 @@
   try {
     var q = new URLSearchParams(window.location.search);
     ["city", "state"].forEach(function (k) { var v = q.get(k), el = form.elements[k]; if (v && el && !el.value) el.value = v.slice(0, 100); });
+    var cv = q.get("country"), cs = form.elements["country"];
+    if (cv && cs && cs.options) { [].forEach.call(cs.options, function (o) { if ((o.value || o.text) === cv) cs.value = o.value || o.text; }); }
   } catch (e) {}
   var btn = form.querySelector('button[type="submit"]');
 
