@@ -354,7 +354,7 @@
   function rnProfile(c, a, row, fmt) {
     var p = a.profile;
     if (!p) { row("Runner profile", "not filled in yet"); return; }
-    var d = p.data || {}, L = { zelle: "Zelle", cashapp: "Cash App", yes: "yes", no: "no", not_sure: "not sure", no_vehicle: "does not drive for jobs",
+    var d = p.data || {}, L = { zelle: "Zelle", cashapp: "Cash App", etransfer: "Interac e-Transfer", yes: "yes", no: "no", not_sure: "not sure", no_vehicle: "does not drive for jobs",
       same_day: "same day is fine", few_hours: "a few hours", day: "a day ahead", days: "a few days ahead", none: "nothing heavy", any: "anywhere" };
     function v(x) { return x == null || x === "" ? "" : (L[x] || x); }
     var age = p.dob ? Math.floor((Date.now() - new Date(p.dob + "T12:00:00")) / 31557600000) : "";

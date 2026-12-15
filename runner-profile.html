@@ -89,8 +89,8 @@ table.pay tbody th span{display:block;font-weight:400;font-size:.85rem;opacity:.
           </fieldset>
           <fieldset class="rf-group">
             <legend><span class="rf-n">3</span>Getting paid</legend>
-            <p class="rf-help">We pay you the same day you finish a job and send proof.</p>
-            <div class="rf-grid"><div class="field"><label for="pf_payout_method">Pay me by *</label><select id="pf_payout_method" name="payout_method" required><option value="">Choose</option><option value="zelle">Zelle</option><option value="cashapp">Cash App</option></select></div><div class="field"><label for="pf_payout_handle">Zelle email or phone, or your $Cashtag *</label><input id="pf_payout_handle" name="payout_handle" type="text" required maxlength="120"></div></div>
+            <p class="rf-help">We pay you the same day you finish a job and send proof: Zelle or Cash App in the US, Interac e-Transfer in Canada.</p>
+            <div class="rf-grid"><div class="field"><label for="pf_payout_method">Pay me by *</label><select id="pf_payout_method" name="payout_method" required><option value="">Choose</option><option value="zelle">Zelle (US)</option><option value="cashapp">Cash App (US)</option><option value="etransfer">Interac e-Transfer (Canada)</option></select></div><div class="field"><label for="pf_payout_handle" id="pf_payout_label">Zelle email or phone, $Cashtag, or e-Transfer email *</label><input id="pf_payout_handle" name="payout_handle" type="text" required maxlength="120"></div></div>
           </fieldset>
 <details class="rf-group" style="padding:14px 16px;"><summary style="cursor:pointer;font-weight:700;">More about you (optional, fill in any time)</summary>          <fieldset class="rf-group">
             <legend><span class="rf-n">4</span>Home address</legend>
@@ -253,6 +253,15 @@ function jobOrderHTML(j) {
     });
   }
   pick($("pf_photo"), "photo", "pfPhotoNote"); pick($("pf_idfile"), "id", "pfIdNote");
+  function payoutFit() {
+    var c = String(($("pf_country") && $("pf_country").value) || (P && P.country) || "").trim().toLowerCase(), m = $("pf_payout_method"), lab = $("pf_payout_label");
+    var ca = /^(canada|ca)$/.test(c);
+    [].forEach.call(m.options, function (o) { if (o.value) o.hidden = ca ? o.value !== "etransfer" : o.value === "etransfer" && !!c; });
+    if (ca && m.value !== "etransfer") m.value = "etransfer";
+    if (!ca && c && m.value === "etransfer") m.value = "";
+    if (lab) lab.textContent = ca ? "Your e-Transfer email or phone *" : (c ? "Zelle email or phone, or your $Cashtag *" : "Zelle email or phone, $Cashtag, or e-Transfer email *");
+  }
+  if ($("pf_country")) $("pf_country").addEventListener("input", payoutFit);
   function fill(r) {
     P = r; st.textContent = ""; box.hidden = false;
     var d = (r.profile && r.profile.data) || {};
@@ -260,6 +269,7 @@ function jobOrderHTML(j) {
     setVal("city", d.city || r.city); setVal("state", d.state || r.state); setVal("zip", d.zip || r.zip); setVal("country", d.country || r.country);
     setVal("languages", d.languages || r.languages);
     FIELDS.forEach(function (k) { if (d[k] != null) setVal(k, d[k]); });
+    payoutFit();
     if (r.profile) { setVal("dob", r.profile.dob); $("pf_c1").checked = !!d.confirm_true; $("pf_c2").checked = !!d.confirm_updates; $("pf_c3").checked = !!d.confirm_photo; }
     MULTI.forEach(function (k) { var vals = d[k] || []; [].forEach.call(form.querySelectorAll('input[name="' + k + '"]'), function (x) { x.checked = vals.indexOf(x.value) >= 0; }); });
     if (r.profile && r.profile.has_photo) { $("pfPhotoNote").textContent = "Your photo is on file. Choose a new one only to replace it."; if ($("pfPhotoPrev").tagName !== "IMG") $("pfPhotoPrev").textContent = "Photo on file"; }
@@ -273,7 +283,7 @@ function jobOrderHTML(j) {
     MULTI.forEach(function (k) { d[k] = [].map.call(form.querySelectorAll('input[name="' + k + '"]:checked'), function (x) { return x.value; }); });
     d.confirm_true = $("pf_c1").checked; d.confirm_updates = $("pf_c2").checked; d.confirm_photo = $("pf_c3").checked;
     var dob = $("pf_dob").value, has = P.profile || {};
-    var need = [["legal_name","your full legal name"],["phone","your phone"],["payout_method","how you want to be paid"],["payout_handle","your Zelle or Cash App details"]];
+    var need = [["legal_name","your full legal name"],["phone","your phone"],["payout_method","how you want to be paid"],["payout_handle","your payout details"]];
     for (var i = 0; i < need.length; i++) if (!d[need[i][0]]) { err.textContent = "Please add " + need[i][1] + "."; $("pf_" + need[i][0]).focus(); return; }
     if (!dob) { err.textContent = "Please add your date of birth."; $("pf_dob").focus(); return; }
     if (!files.photo && !has.has_photo) { err.textContent = "Please add a photo of your face (step 1)."; return; }

@@ -148,7 +148,7 @@
   function fn(body) {
     return fetch(SUPABASE_URL + "/functions/v1/runner-email", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
   }
-  var L = { zelle: "Zelle", cashapp: "Cash App" };
+  var L = { zelle: "Zelle", cashapp: "Cash App", etransfer: "Interac e-Transfer" };
   function age(a) { var p = a.dob; return p ? Math.floor((Date.now() - new Date(p + "T12:00:00")) / 31557600000) : a.age; }
   function name(a) { var d = a.profile || {}; return d.legal_name || a.full_name; }
   function where(a) { var d = a.profile || {}; return [d.city || a.city, stc(d.state || a.state)].filter(Boolean).join(", "); }
