@@ -54,6 +54,8 @@
   .tm-map button.has3{background:#A9431A;color:#fff;}
   .tm-map button.on{outline:3px solid #1b1b1b;outline-offset:-3px;}
   .tm-map button small{display:block;font-weight:400;font-size:.68rem;}
+  .tm-map-ca{grid-template-columns:repeat(7,1fr);max-width:374px;}
+  .tm-maplabel{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);margin:16px 0 0;}
   .tm-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0;}
   .tm-bar input,.tm-bar select{font:inherit;padding:9px 10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);min-height:42px;}
   .tm-bar input{flex:1;min-width:200px;}
@@ -108,7 +110,10 @@
       </div>
     </div>
     <div class="tm-sum" id="sum"></div>
-    <div class="tm-map" id="map"></div>
+    <p class="tm-maplabel">United States</p>
+<div class="tm-map" id="map"></div>
+<p class="tm-maplabel">Canada</p>
+<div class="tm-map tm-map-ca" id="mapca"></div>
     <div class="tm-bar">
       <input id="q" type="search" placeholder="Search name, city, phone, email">
       <select id="st"><option value="approved">Approved runners</option><option value="pending">Pending applications</option><option value="denied">Denied</option><option value="all">Everyone</option></select>
@@ -131,13 +136,17 @@
     michigan: "MI", minnesota: "MN", mississippi: "MS", missouri: "MO", montana: "MT", nebraska: "NE", nevada: "NV", "new hampshire": "NH", "new jersey": "NJ",
     "new mexico": "NM", "new york": "NY", "north carolina": "NC", "north dakota": "ND", ohio: "OH", oklahoma: "OK", oregon: "OR", pennsylvania: "PA", "rhode island": "RI",
     "south carolina": "SC", "south dakota": "SD", tennessee: "TN", texas: "TX", utah: "UT", vermont: "VT", virginia: "VA", washington: "WA", "west virginia": "WV",
-    wisconsin: "WI", wyoming: "WY", "district of columbia": "DC", "puerto rico": "PR" };
+    wisconsin: "WI", wyoming: "WY", "district of columbia": "DC", "puerto rico": "PR",
+    alberta: "AB", "british columbia": "BC", manitoba: "MB", "new brunswick": "NB", "newfoundland and labrador": "NL", newfoundland: "NL",
+    "nova scotia": "NS", ontario: "ON", "prince edward island": "PE", pei: "PE", quebec: "QC", "qu\u00e9bec": "QC", saskatchewan: "SK",
+    yukon: "YT", "northwest territories": "NT", nunavut: "NU" };
   function stc(s) { var t = String(s || "").trim().toLowerCase().replace(/\./g, ""); return ST[t] || t.toUpperCase(); }
   var TILES = [["AK",0,0],["ME",0,11],["WI",1,6],["VT",1,10],["NH",1,11],["WA",2,1],["ID",2,2],["MT",2,3],["ND",2,4],["MN",2,5],["IL",2,6],["MI",2,7],["NY",2,9],["MA",2,10],
     ["OR",3,1],["NV",3,2],["WY",3,3],["SD",3,4],["IA",3,5],["IN",3,6],["OH",3,7],["PA",3,8],["NJ",3,9],["CT",3,10],["RI",3,11],
     ["CA",4,1],["UT",4,2],["CO",4,3],["NE",4,4],["MO",4,5],["KY",4,6],["WV",4,7],["VA",4,8],["MD",4,9],["DE",4,10],
     ["AZ",5,2],["NM",5,3],["KS",5,4],["AR",5,5],["TN",5,6],["NC",5,7],["SC",5,8],["DC",5,9],["OK",6,4],["LA",6,5],["MS",6,6],["AL",6,7],["GA",6,8],
     ["HI",7,0],["TX",7,4],["FL",7,9]];
+  var TILES_CA = [["YT",0,0],["NT",0,1],["NU",0,2],["NL",0,6],["BC",1,0],["AB",1,1],["SK",1,2],["MB",1,3],["ON",1,4],["QC",1,5],["PE",1,6],["NB",2,5],["NS",2,6]];
   function lsGet() { try { return localStorage.getItem(LS) || ""; } catch (e) { return ""; } }
   function lsSet(v) { try { if (v) localStorage.setItem(LS, v); else localStorage.removeItem(LS); } catch (e) {} }
   function el(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
@@ -167,8 +176,11 @@
   function drawMap() {
     var want = $("st").value, cnt = {};
     ALL.forEach(function (a) { if (want === "all" || a.status === want) { var s = stOf(a); cnt[s] = (cnt[s] || 0) + 1; } });
-    var m = $("map"); m.innerHTML = "";
-    TILES.forEach(function (t) {
+    drawTiles($("map"), TILES, cnt); drawTiles($("mapca"), TILES_CA, cnt);
+  }
+  function drawTiles(m, tiles, cnt) {
+    m.innerHTML = "";
+    tiles.forEach(function (t) {
       var n = cnt[t[0]] || 0, b = el("button", n >= 5 ? "has3" : n >= 2 ? "has2" : n ? "has" : "");
       b.type = "button"; b.style.gridRow = (t[1] + 1); b.style.gridColumn = (t[2] + 1);
       b.innerHTML = t[0] + (n ? "<small>" + n + "</small>" : ""); if (pickSt === t[0]) b.classList.add("on");
