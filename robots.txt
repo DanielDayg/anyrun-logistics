@@ -24,3 +24,4 @@ Allow: /
 Sitemap: https://anyrunlogistics.com/sitemap.xml
 Sitemap: https://anyrunlogistics.com/sitemap-gigs.xml
 Sitemap: https://anyrunlogistics.com/sitemap-local.xml
+Sitemap: https://anyrunlogistics.com/sitemap-runner-cities.xml
