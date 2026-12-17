@@ -26,3 +26,4 @@ Sitemap: https://anyrunlogistics.com/sitemap-gigs.xml
 Sitemap: https://anyrunlogistics.com/sitemap-local.xml
 Sitemap: https://anyrunlogistics.com/sitemap-runner-cities.xml
 Sitemap: https://anyrunlogistics.com/sitemap-runner-jobs.xml
+Sitemap: https://anyrunlogistics.com/sitemap-left-behind.xml
