@@ -11,7 +11,7 @@
     add: "Por favor agregue ", need: { full_name: "su nombre completo", age: "su edad", email: "su correo", phone: "su teléfono", city: "su ciudad", state: "su estado o provincia" },
     age: "Debe tener 18 años o más. Escriba su edad.", email: "Revise su correo electrónico.", phone: "Revise su número de teléfono.",
     choose: "Por favor elija ", groups: { work_area: "si quiere solo trabajos locales", services: "al menos una cosa que puede hacer", transport: "cómo se transporta", drivers_license: "si tiene licencia de manejo", availability: "cuándo tiene tiempo libre" },
-    boxes: "Por favor marque las tres casillas de abajo.", sending: "Enviando...", sent: "Enviado", send: "Enviar mi solicitud",
+    boxes: "Por favor marque las dos casillas obligatorias de abajo.", sending: "Enviando...", sent: "Enviado", send: "Enviar mi solicitud",
     ok: "Recibimos su solicitud. ¡Gracias! Revisamos cada solicitud a mano y le contactaremos si es aprobado.",
     err: "Hubo un problema al enviar su solicitud. Intente de nuevo o escriba a anyrunlogistics@gmail.com."
   } : null;
@@ -56,9 +56,9 @@
       var g = groups[j], ok = g[1] === "radio" ? radio(g[0]) : checked(g[0]).length;
       if (!ok) { var first = form.querySelector('input[name="' + g[0] + '"]'); flag(first.closest(".rf-group")); return fail(M ? M.choose + M.groups[g[0]] + "." : "Please choose " + g[2] + ".", first); }
     }
-    var consents = ["consent_18", "consent_terms", "consent_contact"];
+    var consents = ["consent_18", "consent_terms"];
     for (var k = 0; k < consents.length; k++) {
-      if (!form.elements[consents[k]].checked) { flag(form.elements[consents[k]].closest(".rf-group")); return fail(M ? M.boxes : "Please check all three boxes at the bottom.", form.elements[consents[k]]); }
+      if (!form.elements[consents[k]].checked) { flag(form.elements[consents[k]].closest(".rf-group")); return fail(M ? M.boxes : "Please check the two required boxes at the bottom.", form.elements[consents[k]]); }
     }
 
     var payload = {
@@ -67,7 +67,7 @@
       work_area: radio("work_area"), services: checked("services"), transport: checked("transport"),
       drivers_license: radio("drivers_license"), availability: checked("availability"),
       languages: val("languages") || null, about: val("about") || null, heard_from: val("heard_from") || null,
-      consent_18: true, consent_terms: true, consent_contact: true, terms_version: "2026-12-12",
+      consent_18: true, consent_terms: true, consent_contact: !!(form.elements.consent_contact && form.elements.consent_contact.checked), terms_version: "2026-12-12",
       source_page: window.location.pathname.split("/").pop() || "become-a-runner.html"
     };
 
