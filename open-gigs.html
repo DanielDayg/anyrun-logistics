@@ -216,10 +216,10 @@ var RV = "2026-12-12";
     var ps = d.possible || [];
     $("possible").innerHTML = ps.length ? '<h2 style="font-size:1.4rem;margin-top:26px;">Possible gigs near you</h2><p class="muted">Jobs our team found that are not confirmed yet. Tap I want it and we reach out to the customer. If they say yes, we book it with you and email you the details. Nothing is promised until then.</p>' +
       ps.map(function (g) {
-        return '<div class="gb-maybe"><h3>' + e(g.title) + '<span class="gb-tag">Not confirmed yet</span></h3><p class="gb-meta">' + e(g.city) + ', ' + e(g.state) + ' &middot; ' + e(g.when_text) + '</p><p class="gb-pay">' + money(g.pay) + (g.mode === "network" ? ' <span class="muted" style="font-size:.85rem;font-weight:400;">paid to you directly by the customer, you keep all of it</span>' : '') + '</p>' +
+        return '<div class="gb-maybe"><h3>' + e(g.title) + '<span class="gb-tag">Not confirmed yet</span></h3><p class="gb-meta">' + e(g.city) + ', ' + e(g.state) + ' &middot; ' + e(g.when_text) + '</p><p class="gb-pay">' + money(g.pay) + (g.mode === "network" ? ' <span class="muted" style="font-size:.85rem;font-weight:400;">paid to you directly by the customer. If you get it, we send you their contact info and you set it up with them.</span>' : '') + '</p>' +
           (g.details ? '<div class="gb-pre">' + e(g.details) + '</div>' : '') +
           (g.wanted ? '<p class="gb-yes">You said you want this one. We will let you know if the customer says yes.</p><div class="gb-row"><button class="btn ghost" data-act="unwant" data-id="' + e(g.id) + '">Never mind</button></div>'
-            : '<div class="gb-row"><button class="btn" data-act="want" data-id="' + e(g.id) + '">I want it</button></div>' + (d.profile_ok ? '' : '<p class="muted" style="margin-top:8px;">Add your profile photo soon: we can only book you once it is done.</p>')) + '</div>';
+            : '<div class="gb-row"><button class="btn" data-act="want" data-id="' + e(g.id) + '">I want it</button></div>' ) + '</div>';
       }).join("") : "";
     $("locked").innerHTML = lk.length ? '<h2 style="font-size:1.4rem;margin-top:26px;">Being assigned near you</h2><p class="muted">Our team is reviewing these and lining up the right runner. Keep your profile complete and your phone on: if one fits you, we reach out.</p>' +
       lk.map(function (g) { return '<div class="gb-lock"><strong>' + e(g.category) + '</strong><br>' + e(g.city) + ', ' + e(g.state) + ' &middot; Being assigned</div>'; }).join("") : "";

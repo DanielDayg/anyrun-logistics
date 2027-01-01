@@ -104,7 +104,7 @@
       <div><strong>Add it here.</strong> Runners in that state see it as a possible gig. Never the link.</div>
       <div><strong>A runner taps I want it.</strong> You get an email right away.</div>
       <div><strong>Reply to the poster</strong> with a template below. Move fast: posts go stale in hours.</div>
-      <div><strong>Network job (small jobs):</strong> they say yes, you Book the runner, the poster pays the runner directly. AnyRun takes $0 and asks for a review.</div>
+      <div><strong>Network job (small jobs):</strong> open the post, copy the poster's phone or email, tap Give it to a runner and paste it in. The runner sees it as a normal gig and contacts the customer. They never see Craigslist. AnyRun takes $0.</div>
       <div><strong>Paid job (big jobs):</strong> make a pay link, they pay you first, tap Payment received, then Book. You pay the runner after.</div>
     </div>
 
@@ -209,17 +209,6 @@
     ["After they pay",
      "Payment received, thank you! {runner} is booked for {when}. I'll text you when they're on the way, and you'll get a photo when it's done. - Daniel, AnyRun Logistics"]
   ];
-  var REVIEW = "https://g.page/r/CbRRBg67pOHvEBM/review";
-  var TPL_NET = [
-    ["First reply (send as soon as a runner wants it)",
-     "Hi! I saw your post about {task}. I run AnyRun Logistics, a local errands and odd-jobs service. One of our runners, {runner}, is near you and can do it {when} for {total}. Every runner is approved by hand, and you pay {runner} directly when the job is done. Want me to send them? - Daniel, AnyRun Logistics, (602) 623-5550, anyrunlogistics.com"],
-    ["Follow-up (if no answer after a few hours)",
-     "Hi, just checking in on your post about {task}. {runner} is still free {when} if you need the help. No pressure either way. - Daniel, AnyRun Logistics, (602) 623-5550"],
-    ["They said yes (then tap Book)",
-     "Great! {runner} is set for {when}. Can you send me the address and the best number for the day? {runner} will text you before heading over. You pay {runner} {total} when it's done, by Zelle, Cash App or Venmo. - Daniel, AnyRun Logistics"],
-    ["After the job (ask for a review)",
-     "Thanks for using AnyRun! If {runner} did a good job, a quick Google review helps our small business a lot: " + REVIEW + " Save my number for next time. - Daniel, AnyRun Logistics, (602) 623-5550"]
-  ];
   function fill(t, L, runner) {
     var link = L.pay_code ? "https://anyrunlogistics.com/pay.html#c=" + L.pay_code : "[tap Send pay link first]";
     t = t.replace(/\{paylink\}/g, link).replace(/\{total\}/g, L.lead_mode === "network" ? usd(L.pay) : (L.customer_total != null ? usd(L.customer_total) : usd(L.poster_budget)));
@@ -288,23 +277,24 @@
         (L.card_link ? ' &middot; card link added' : ' &middot; no card link (Zelle only)') + '<br><a href="' + e(pl) + '" target="_blank" rel="noopener">' + e(pl) + '</a> <button type="button" data-act="copy" data-t="' + e(pl) + '" style="font:inherit;font-size:.78rem;padding:3px 8px;border:1px solid var(--border);background:transparent;cursor:pointer;">Copy</button>' +
         (paid ? '' : '<br><span class="note">Check your Zelle or Square for ' + usd(L.customer_total) + ' with reference ' + e(String(L.pay_code).toUpperCase()) + ', then tap Payment received.</span>') + '</div>';
     }
-    if (st === "booked" && L.done_at && !L.paid_at) h += '<div class="paybox" style="border-color:#2e6b3a;"><strong>' + e(L.booked_name) + ' marked it done.</strong> ' + (net ? 'The customer pays them directly. Send the customer the review message below.' : 'Check the proof photo, pay them ' + usd(L.pay) + ', then mark it Paid on your Stats page.') + '</div>';
+    if (st === "booked" && L.done_at && !L.paid_at) h += '<div class="paybox" style="border-color:#2e6b3a;"><strong>' + e(L.booked_name) + ' marked it done.</strong> ' + (net ? 'The customer pays them directly.' : 'Check the proof photo, pay them ' + usd(L.pay) + ', then mark it Paid on your Stats page.') + '</div>';
     h += '<div class="cols" style="margin-top:12px;"><div class="box"><h4>Runners who want it (' + wants.length + ')</h4>';
     if (st === "booked") h += '<p><strong>Booked with ' + e(L.booked_name || "a runner") + '.</strong> They got an email and see it under My gigs.</p>';
     else if (!wants.length) h += '<p class="empty">Nobody yet. Runners in ' + e(L.state) + ' see it on their gigs board.</p>';
     wants.forEach(function (w) {
-      h += '<div class="want"><span class="nm">' + e(w.name) + '</span><span class="note" style="margin:0;">' + e(w.city) + ', ' + e(w.state) + ' &middot; ' + e(w.done) + ' done &middot; ' + ago(w.at) + (w.photo ? '' : ' &middot; <b style="color:#A9431A;">no profile photo yet</b>') + '</span>' +
+      h += '<div class="want"><span class="nm">' + e(w.name) + '</span><span class="note" style="margin:0;">' + e(w.city) + ', ' + e(w.state) + ' &middot; ' + e(w.done) + ' done &middot; ' + ago(w.at) + '</span>' +
         (w.phone ? '<a href="tel:' + e(String(w.phone).replace(/[^\d+]/g, "")) + '">' + e(fmtPhone(w.phone)) + '</a>' : '') +
-        (st !== "booked" && st !== "lost" ? '<span class="acts" style="margin:0;">' + (paid ? '<button class="go" data-act="book" data-id="' + e(L.id) + '" data-r="' + e(w.id) + '" data-n="' + e(w.name) + '">Book ' + e(first(w.name)) + '</button>'
+        (st !== "booked" && st !== "lost" ? '<span class="acts" style="margin:0;">' + (paid ? '<button class="go" data-act="book" data-id="' + e(L.id) + '" data-r="' + e(w.id) + '" data-n="' + e(w.name) + '" data-net="' + (net ? 1 : 0) + '">' + (net ? 'Give it to ' : 'Book ') + e(first(w.name)) + '</button>'
           : '<button class="locked" data-act="needpay" title="The poster pays first">Book after payment</button>') + '</span>' : '') + '</div>';
     });
     h += '</div><div class="box"><h4>Original post (only you see this)</h4>' +
       (L.lead_url ? '<p><a href="' + e(L.lead_url) + '" target="_blank" rel="noopener noreferrer">Open the post</a></p>' : '') +
       '<div class="pre">' + e(L.lead_text || "(no text saved)") + '</div>' +
       (L.details ? '<h4 style="margin-top:10px;">Runner notes</h4><div class="pre">' + e(L.details) + '</div>' : '') + '</div></div>';
-    if (st !== "lost" && (st !== "booked" || net)) {
-      var rn = st === "booked" ? first(L.booked_name || "") : (wants.length ? first(wants[0].name) : "");
-      h += (net ? (st === "booked" ? TPL_NET.slice(3) : TPL_NET) : TPL).map(function (t, i) {
+    if (net && st !== "lost") h += '<p class="note" style="margin-top:10px;">' + (st === "booked" ? e(first(L.booked_name || "The runner")) + ' has the customer\'s contact info and reaches out to them directly.' : 'Network job: copy the poster\'s phone or email from the post, then tap Give it to a runner. The runner never sees the post or where it came from.') + '</p>';
+    if (!net && st !== "lost" && st !== "booked") {
+      var rn = wants.length ? first(wants[0].name) : "";
+      h += TPL.map(function (t, i) {
         var txt = fill(t[1], L, rn);
         return '<div class="tpl-h"><span>' + e(t[0]) + '</span><button type="button" data-act="copy" data-t="' + e(txt) + '">Copy</button></div><div class="tpl">' + e(txt) + '</div>';
       }).join("");
@@ -325,13 +315,19 @@
     if (act === "copy") { navigator.clipboard.writeText(b.getAttribute("data-t")).then(function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500); }); return; }
     if (act === "book") {
       var nm = b.getAttribute("data-n");
-      var notes = prompt("Book " + nm + " for this gig?\n\nOnly do this after the poster said yes and you have their details.\n\nAddress, contact and anything else only " + first(nm) + " should see (goes on their gig card):", "");
-      if (notes === null) return;
+      var netj = b.getAttribute("data-net") === "1", notes = "";
+      if (netj) {
+        notes = prompt("Give this job to " + nm + "?\n\nPaste the customer's contact info from the post (phone or email, first name, address or area if given). " + first(nm) + " sees only this, never the post or Craigslist:", "Customer: ");
+        if (notes === null) return;
+        if (!/\d{7,}|\d{3}\D{0,2}\d{3}\D?\d{4}|@/.test(notes)) { alert("Add the customer's phone number or email so " + first(nm) + " can reach them."); return; }
+        if (/craigslist|\/view\/d\//i.test(notes)) { alert("Take out the Craigslist link or email. Runners can't see where the job came from."); return; }
+      }
+      else { notes = prompt("Book " + nm + " for this gig?\n\nOnly do this after the poster said yes and you have their details.\n\nAddress, contact and anything else only " + first(nm) + " should see (goes on their gig card):", ""); if (notes === null) return; }
       b.disabled = true;
       rpc("lead_admin_book", { pass: p, gig: id, runner: b.getAttribute("data-r"), private_details: notes }).then(function (d) {
         LEADS = d || []; render();
-        return mail({ pass: p, app_id: id, kind: "gig_booked" }).then(function (x) { alert(x && x.ok ? nm + " is booked and got an email." : nm + " is booked, but the email did not send. Text them instead."); });
-      }).catch(function (x) { b.disabled = false; alert(/not paid yet/.test(String(x.message)) ? "The poster hasn't paid yet. Tap Payment received first." : /profile not done/.test(String(x.message)) ? "This runner hasn't added their profile photo yet. Text them to finish it (the link is in their welcome email), then book." : "Could not book: " + (x.message || x)); });
+        return mail({ pass: p, app_id: id, kind: "gig_booked" }).then(function (x) { alert(x && x.ok ? nm + (netj ? " has it and got an email. The customer's contact is on their gig card." : " is booked and got an email.") : nm + " has it, but the email did not send. Text them instead."); });
+      }).catch(function (x) { b.disabled = false; alert(/not paid yet/.test(String(x.message)) ? "The poster hasn't paid yet. Tap Payment received first." : "Could not book: " + (x.message || x)); });
       return;
     }
     if (act === "needpay") { alert("The poster pays first. Tap 'They said yes: make pay link', send it to them, and tap Payment received when the money is in. Then you can book."); return; }
