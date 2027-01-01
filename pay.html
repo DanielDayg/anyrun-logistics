@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Confirm your job | AnyRun Logistics</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=20261214c">
+<style>
+  .pw{max-width:620px;margin:0 auto;padding:28px 20px 64px;}
+  .pw h1{font-size:clamp(1.7rem,5vw,2.3rem);margin:0 0 6px;}
+  .job{border:2px solid var(--border);padding:18px;margin:18px 0;background:rgba(255,255,255,.4);}
+  .job h2{font-size:1.2rem;margin:0 0 6px;}
+  .job .meta{color:var(--ink-dim);margin:0;}
+  .total{font-size:2.2rem;font-weight:700;margin:10px 0 0;}
+  .opt{border:2px solid var(--border);padding:16px 18px;margin:14px 0;}
+  .opt.best{border-color:#A9431A;}
+  .opt h3{margin:0 0 6px;font-size:1.1rem;}
+  .opt .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:#A9431A;color:#fff;padding:2px 8px;margin-left:6px;vertical-align:middle;}
+  .big{font-size:1.35rem;font-weight:700;letter-spacing:.02em;}
+  .ref{font-family:var(--mono,monospace);background:var(--bg-panel);padding:2px 8px;border:1px solid var(--border);}
+  .paid{border:2px solid #2e6b3a;background:rgba(46,107,58,.07);color:#1f4d29;padding:16px 18px;margin:18px 0;}
+  .steps li{margin:6px 0;}
+  .copy{font:inherit;font-size:.85rem;padding:6px 10px;border:1px solid var(--border);background:transparent;cursor:pointer;margin-left:8px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-mark">any<em>run</em></span><span class="logo-tag">Logistics</span></a>
+  </div>
+</header>
+<main class="pw">
+  <div id="out"><p class="muted">Loading your job...</p></div>
+  <p class="muted" style="margin-top:28px;">Questions? Text or call <a href="tel:+16026235550">(602) 623-5550</a> or email <a href="mailto:anyrunlogistics@gmail.com">anyrunlogistics@gmail.com</a>.
+  By paying you agree to our <a href="terms.html">Terms</a>. If we can't send a runner, you get a full refund.</p>
+</main>
+<script>
+(function () {
+  var SB = "https://husfnbzhgudmrrmhjqqc.supabase.co", KEY = "sb_publishable_JsyLHn2vc3AMCGFjAq_xKw_B4-IcVDv";
+  function e(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function usd(n) { return "$" + Number(n || 0).toFixed(2).replace(/\.00$/, ""); }
+  var out = document.getElementById("out"), m = location.hash.match(/c=([a-f0-9]{10})/);
+  function show(j) {
+    var when = j.when_text && j.when_text !== "Flexible" ? " &middot; " + e(j.when_text) : "";
+    var h = '<h1>' + (j.paid ? "You're all set" : "Lock in your job") + '</h1>' +
+      '<div class="job"><h2>' + e(j.title) + '</h2><p class="meta">' + e(j.city) + ', ' + e(j.state) + when + (j.runner ? ' &middot; Runner: ' + e(j.runner) : '') + '</p>' +
+      '<p class="total">' + usd(j.total) + '</p><p class="meta">Total, nothing else to pay. Reference <span class="ref">' + e(j.ref) + '</span></p></div>';
+    if (j.paid) {
+      h += '<div class="paid"><strong>Payment received. Thank you!</strong><br>Your runner is booked. We will text you to confirm the time and address.</div>';
+    } else {
+      h += '<p>Pay below to lock in your runner. As soon as your payment comes through, we confirm your runner and the time by text.</p>' +
+        '<div class="opt best"><h3>Zelle<span class="tag">Fastest, no fees</span></h3>' +
+        '<p>Send <strong>' + usd(j.total) + '</strong> in your bank app with Zelle to:</p><p class="big">(602) 623-5550 <button class="copy" data-c="6026235550">Copy</button></p>' +
+        '<p class="muted">It shows as AnyRun Logistics. In the memo, put <span class="ref">' + e(j.ref) + '</span>.</p></div>' +
+        (j.card_link ? '<div class="opt"><h3>Card, Apple Pay or Google Pay</h3><p>Secure checkout through Square. We never see your card number.</p>' +
+          '<p><a class="btn" href="' + e(j.card_link) + '" target="_blank" rel="noopener noreferrer">Pay ' + usd(j.total) + ' by card</a></p></div>'
+          : '<div class="opt"><h3>Rather pay by card?</h3><p>Text <a href="sms:+16026235550">(602) 623-5550</a> with your reference <span class="ref">' + e(j.ref) + '</span> and we will send you a secure Square card link.</p></div>') +
+        '<ol class="steps"><li>You pay ' + usd(j.total) + '.</li><li>We confirm your runner and the time by text.</li><li>Your runner does the job and sends a photo when it is done.</li></ol>';
+    }
+    out.innerHTML = h;
+  }
+  document.addEventListener("click", function (ev) { var b = ev.target.closest && ev.target.closest("button[data-c]"); if (b) navigator.clipboard.writeText(b.getAttribute("data-c")).then(function () { b.textContent = "Copied"; }); });
+  if (location.hash === "#preview") { show({ title: "Help load a moving truck (2 hours)", city: "Glendale", state: "AZ", when_text: "Saturday morning", total: 80, ref: "SAMPLE1234", runner: "Alex", card_link: "", paid: false }); return; }
+  if (!m) { out.innerHTML = '<h1>Pay for your job</h1><p>Please use the link we texted you. Need help? Text (602) 623-5550.</p>'; return; }
+  fetch(SB + "/rest/v1/rpc/lead_pay_info", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify({ code: m[1] }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { if (j && j.title) show(j); else out.innerHTML = '<h1>Link not found</h1><p>This link may have expired. Text (602) 623-5550 and we will sort it out.</p>'; })
+    .catch(function () { out.innerHTML = '<h1>Something went wrong</h1><p>Please try again, or text (602) 623-5550.</p>'; });
+})();
+</script>
+</body>
+</html>

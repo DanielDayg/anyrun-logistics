@@ -40,11 +40,11 @@
   .tabs button{font:inherit;font-size:.85rem;padding:8px 12px;border:1px solid var(--border);background:transparent;cursor:pointer;}
   .tabs button.on{background:#1b1b1b;color:#fff;border-color:#1b1b1b;}
   .ld{background:var(--bg-panel);border:1px solid var(--border);border-left:6px solid var(--border);padding:16px;margin:14px 0;}
-  .ld.asking{border-left-color:#c98a64;} .ld.replied{border-left-color:#2b5fa8;} .ld.booked{border-left-color:#2e6b3a;} .ld.lost{opacity:.6;}
+  .ld.asking{border-left-color:#c98a64;} .ld.replied{border-left-color:#2b5fa8;} .ld.booked{border-left-color:#2e6b3a;} .ld.invoiced{border-left-color:#7a4fb0;} .ld.paid{border-left-color:#2f7d32;} .ld.lost{opacity:.6;}
   .ld h3{margin:0 0 4px;font-size:1.15rem;}
   .ld .meta{color:var(--ink-dim);font-size:.92rem;margin:0 0 8px;}
   .badge{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;margin-left:6px;border:1px solid var(--border);vertical-align:middle;}
-  .badge.asking{background:#f3e2c4;} .badge.replied{background:#dbe6f7;} .badge.booked{background:#2e6b3a;color:#fff;border-color:#2e6b3a;}
+  .badge.asking{background:#f3e2c4;} .badge.replied{background:#dbe6f7;} .badge.invoiced{background:#eadff7;} .badge.paid{background:#d7efd8;} .badge.booked{background:#2e6b3a;color:#fff;border-color:#2e6b3a;}
   .cols{display:grid;gap:14px;grid-template-columns:1fr;}
   @media (min-width:900px){.cols{grid-template-columns:1fr 1fr;}}
   .box{border:1px solid var(--border);padding:12px;background:var(--bg);min-width:0;}
@@ -56,6 +56,8 @@
   .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
   .acts a,.acts button{font:inherit;font-size:.85rem;padding:7px 10px;border:1px solid var(--border);background:transparent;color:inherit;text-decoration:none;cursor:pointer;}
   .acts .go{background:#2f7d32;border-color:#2f7d32;color:#fff;font-weight:700;}
+  .acts .locked{opacity:.55;cursor:not-allowed;}
+  .paybox{border:2px solid #7a4fb0;padding:10px 12px;margin:10px 0;background:var(--bg);font-size:.92rem;overflow-wrap:anywhere;}
   .acts .hot{background:#A9431A;border-color:#A9431A;color:#fff;font-weight:700;}
   .tpl{border:1px dashed var(--border);padding:10px;margin:8px 0;font-size:.92rem;white-space:pre-wrap;background:var(--bg-panel);}
   .tpl-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);margin-top:10px;}
@@ -102,7 +104,8 @@
       <div><strong>Add it here.</strong> Runners in that state see it as a possible gig. Never the link.</div>
       <div><strong>A runner taps I want it.</strong> You get an email right away.</div>
       <div><strong>Reply to the poster</strong> with a template below. Move fast: posts go stale in hours.</div>
-      <div><strong>They say yes?</strong> Take payment like a normal job, then tap Book.</div>
+      <div><strong>They say yes?</strong> Tap Send pay link. They pay you first (Zelle or card).</div>
+      <div><strong>Money in?</strong> Tap Payment received, then Book the runner. You pay the runner after they finish.</div>
     </div>
 
     <div class="st-card">
@@ -198,10 +201,14 @@
      "Hi! I saw your post about {task}. I run AnyRun Logistics, a local errands and odd-jobs service. I have a runner, {runner}, near you who can do it {when}. Every runner is approved by hand, and you pay when it's done right. Want me to lock it in? - Daniel, AnyRun Logistics, (602) 623-5550, anyrunlogistics.com"],
     ["Follow-up (if no answer after a few hours)",
      "Hi, just checking in on your post about {task}. {runner} is still free {when} if you need the help. No pressure either way. - Daniel, AnyRun Logistics, (602) 623-5550"],
-    ["They said yes",
-     "Great, you're booked! {runner} will be there {when}. Can you send me the address and the best number to reach you on the day? I'll send you a simple invoice, and you can pay by Zelle or card. - Daniel, AnyRun Logistics"]
+    ["They said yes (make the pay link first)",
+     "Great! To lock in {runner} for {when}, here's your secure payment page: {paylink} Zelle or card, {total} total. As soon as it comes through I'll confirm the time. Can you also send me the address and the best number for the day? - Daniel, AnyRun Logistics"],
+    ["After they pay",
+     "Payment received, thank you! {runner} is booked for {when}. I'll text you when they're on the way, and you'll get a photo when it's done. - Daniel, AnyRun Logistics"]
   ];
   function fill(t, L, runner) {
+    var link = L.pay_code ? "https://anyrunlogistics.com/pay.html#c=" + L.pay_code : "[tap Send pay link first]";
+    t = t.replace(/\{paylink\}/g, link).replace(/\{total\}/g, L.customer_total != null ? usd(L.customer_total) : usd(L.poster_budget));
     var task = String(L.title || "the job").replace(/\s*\(.*?\)\s*$/, "").toLowerCase();
     return t.replace(/\{task\}/g, task).replace(/\{runner\}/g, runner || "[runner's first name]")
       .replace(/\{when\}/g, L.when_text && L.when_text !== "Flexible" ? (/^(Today|Tomorrow|This|Next|Any|Morning|Afternoon|Evening|Tonight|In |On |At |By |Before |After )/.test(L.when_text) ? L.when_text.charAt(0).toLowerCase() + L.when_text.slice(1) : L.when_text) : "when you need it");
@@ -231,7 +238,7 @@
 
   function visible(L) {
     if (FILTER === "all") return true;
-    if (FILTER === "open") return L.lead_status === "asking" || L.lead_status === "replied";
+    if (FILTER === "open") return ["asking", "replied", "invoiced", "paid"].indexOf(L.lead_status) >= 0;
     return L.lead_status === FILTER;
   }
   function render() {
@@ -247,18 +254,28 @@
   }
   function card(L) {
     var st = L.lead_status || "asking", wants = L.wants || [];
-    var label = { asking: wants.length ? "Runner wants it, reply to the poster" : "Waiting for a runner", replied: "You replied, waiting on the poster", booked: "Booked", lost: "Closed" }[st];
+    var paid = !!L.cust_paid_at;
+    var label = { asking: wants.length ? "Runner wants it, reply to the poster" : "Waiting for a runner", replied: "You replied, waiting on the poster",
+      invoiced: "Pay link sent, waiting for payment", paid: "PAID, book a runner", booked: "Booked", lost: "Closed" }[st] || st;
     var h = '<div class="ld ' + e(st) + '"><h3>' + e(L.title) + '<span class="badge ' + e(st) + '">' + e(label) + '</span></h3>' +
       '<p class="meta">' + e(L.city) + ', ' + e(L.state) + ' &middot; ' + e(L.when_text) + ' &middot; ' + e(L.category || "Gig") + ' &middot; from ' + e(L.lead_source || "?") + ' &middot; added ' + ago(L.created_at) + '</p>' +
       '<div class="money"><span>Poster pays <b>' + usd(L.poster_budget) + '</b></span><span>Runner gets <b>' + usd(L.pay) + '</b></span><span>AnyRun keeps <b>' +
       (L.poster_budget != null && L.pay != null ? usd(L.poster_budget - L.pay) : "?") + '</b></span><span>Runners in ' + e(L.state) + ': <b>' + e(L.runners_in_state) + '</b></span></div>';
+    if (L.pay_code) {
+      var pl = "https://anyrunlogistics.com/pay.html#c=" + L.pay_code;
+      h += '<div class="paybox"><strong>' + (paid ? "Paid " + usd(L.customer_total) + " by " + e(L.cust_paid_method) + " (" + ago(L.cust_paid_at) + ")" : "Pay link for " + usd(L.customer_total) + ", not paid yet") + '</strong>' +
+        (L.card_link ? ' &middot; card link added' : ' &middot; no card link (Zelle only)') + '<br><a href="' + e(pl) + '" target="_blank" rel="noopener">' + e(pl) + '</a> <button type="button" data-act="copy" data-t="' + e(pl) + '" style="font:inherit;font-size:.78rem;padding:3px 8px;border:1px solid var(--border);background:transparent;cursor:pointer;">Copy</button>' +
+        (paid ? '' : '<br><span class="note">Check your Zelle or Square for ' + usd(L.customer_total) + ' with reference ' + e(String(L.pay_code).toUpperCase()) + ', then tap Payment received.</span>') + '</div>';
+    }
+    if (st === "booked" && L.done_at && !L.paid_at) h += '<div class="paybox" style="border-color:#2e6b3a;"><strong>' + e(L.booked_name) + ' marked it done.</strong> Check the proof photo, pay them ' + usd(L.pay) + ', then mark it Paid on your Stats page.</div>';
     h += '<div class="cols" style="margin-top:12px;"><div class="box"><h4>Runners who want it (' + wants.length + ')</h4>';
     if (st === "booked") h += '<p><strong>Booked with ' + e(L.booked_name || "a runner") + '.</strong> They got an email and see it under My gigs.</p>';
     else if (!wants.length) h += '<p class="empty">Nobody yet. Runners in ' + e(L.state) + ' see it on their gigs board.</p>';
     wants.forEach(function (w) {
       h += '<div class="want"><span class="nm">' + e(w.name) + '</span><span class="note" style="margin:0;">' + e(w.city) + ', ' + e(w.state) + ' &middot; ' + e(w.done) + ' done &middot; ' + ago(w.at) + '</span>' +
         (w.phone ? '<a href="tel:' + e(String(w.phone).replace(/[^\d+]/g, "")) + '">' + e(fmtPhone(w.phone)) + '</a>' : '') +
-        (st !== "booked" && st !== "lost" ? '<span class="acts" style="margin:0;"><button class="go" data-act="book" data-id="' + e(L.id) + '" data-r="' + e(w.id) + '" data-n="' + e(w.name) + '">Book ' + e(first(w.name)) + '</button></span>' : '') + '</div>';
+        (st !== "booked" && st !== "lost" ? '<span class="acts" style="margin:0;">' + (paid ? '<button class="go" data-act="book" data-id="' + e(L.id) + '" data-r="' + e(w.id) + '" data-n="' + e(w.name) + '">Book ' + e(first(w.name)) + '</button>'
+          : '<button class="locked" data-act="needpay" title="The poster pays first">Book after payment</button>') + '</span>' : '') + '</div>';
     });
     h += '</div><div class="box"><h4>Original post (only you see this)</h4>' +
       (L.lead_url ? '<p><a href="' + e(L.lead_url) + '" target="_blank" rel="noopener noreferrer">Open the post</a></p>' : '') +
@@ -273,7 +290,9 @@
     }
     h += '<div class="acts">';
     if (st === "asking") h += '<button class="hot" data-act="replied" data-id="' + e(L.id) + '">I replied to the poster</button><button data-act="alert" data-id="' + e(L.id) + '">Email runners in ' + e(L.state) + ' again</button>';
-    if (st === "asking" || st === "replied") h += '<button data-act="pay" data-id="' + e(L.id) + '" data-p="' + e(L.pay) + '">Change runner pay</button><button data-act="lost" data-id="' + e(L.id) + '">Close (no deal)</button>';
+    if (["asking", "replied", "invoiced"].indexOf(st) >= 0) h += '<button class="' + (st === "invoiced" ? "" : "hot") + '" data-act="invoice" data-id="' + e(L.id) + '" data-t="' + e(L.customer_total != null ? L.customer_total : (L.poster_budget || "")) + '" data-l="' + e(L.card_link || "") + '">' + (L.pay_code ? "Edit pay link" : "They said yes: make pay link") + '</button>';
+    if (st === "invoiced") h += '<button class="go" data-act="paid" data-id="' + e(L.id) + '" data-t="' + e(L.customer_total) + '">Payment received</button>';
+    if (["asking", "replied", "invoiced", "paid"].indexOf(st) >= 0) h += '<button data-act="pay" data-id="' + e(L.id) + '" data-p="' + e(L.pay) + '">Change runner pay</button><button data-act="lost" data-id="' + e(L.id) + '">Close (no deal)</button>';
     if (st === "lost" || st === "booked") h += '<button data-act="asking" data-id="' + e(L.id) + '">Reopen</button>';
     return h + '</div></div>';
   }
@@ -290,7 +309,24 @@
       rpc("lead_admin_book", { pass: p, gig: id, runner: b.getAttribute("data-r"), private_details: notes }).then(function (d) {
         LEADS = d || []; render();
         return mail({ pass: p, app_id: id, kind: "gig_booked" }).then(function (x) { alert(x && x.ok ? nm + " is booked and got an email." : nm + " is booked, but the email did not send. Text them instead."); });
-      }).catch(function (x) { b.disabled = false; alert("Could not book: " + (x.message || x)); });
+      }).catch(function (x) { b.disabled = false; alert(/not paid yet/.test(String(x.message)) ? "The poster hasn't paid yet. Tap Payment received first." : "Could not book: " + (x.message || x)); });
+      return;
+    }
+    if (act === "needpay") { alert("The poster pays first. Tap 'They said yes: make pay link', send it to them, and tap Payment received when the money is in. Then you can book."); return; }
+    if (act === "invoice") {
+      var tot = prompt("Total the poster pays you, in dollars:", b.getAttribute("data-t") || "");
+      if (tot === null || isNaN(parseFloat(tot)) || parseFloat(tot) <= 0) return;
+      var cl = prompt("Optional: paste a Square payment link for card payments (make it in the Square app: Online Checkout > Payment link, same amount).\n\nLeave blank for Zelle only. They can text you for a card link.", b.getAttribute("data-l") || "");
+      if (cl === null) cl = b.getAttribute("data-l") || "";
+      cl = cl.trim();
+      if (cl && !/^https:\/\/(square\.link|checkout\.square\.site|[a-z0-9.-]*square\.(site|com|link))\//i.test(cl)) { if (!confirm("That doesn't look like a Square link. Use it anyway?")) return; }
+      rpc("lead_admin_invoice", { pass: p, gig: id, total: parseFloat(tot), card_link: cl || null }).then(function (d) { LEADS = d || []; render(); alert("Pay link ready. Copy the 'They said yes' message below and send it to the poster."); }).catch(function (x) { alert("Could not save: " + (x.message || x)); });
+      return;
+    }
+    if (act === "paid") {
+      var how = prompt("You checked and the $" + b.getAttribute("data-t") + " came in? How did they pay? (Zelle, Card, Cash App)", "Zelle");
+      if (how === null) return;
+      rpc("lead_admin_paid", { pass: p, gig: id, method: how }).then(function (d) { LEADS = d || []; render(); }).catch(function () { alert("Could not save."); });
       return;
     }
     if (act === "alert") {
@@ -350,7 +386,7 @@
         lead_text: "Need 2 guys to help load a Uhaul Saturday morning in Glendale. About 2 hours, 2nd floor apt. Paying $80 cash. Text me.",
         wants: [{ id: "r1", name: "Sample Runner", city: "Glendale", state: "AZ", phone: "5550100000", done: 2, at: iso(9) }] },
       { id: "s2", created_at: iso(300), title: "Pick up a dresser and drop it off (10 miles)", city: "Houston", state: "TX", when_text: "Tomorrow after 3 pm", pay: 45, poster_budget: 60, category: "Pickup and delivery",
-        lead_source: "Facebook", lead_url: "", lead_status: "replied", runners_in_state: 2, details: "Needs a truck or SUV.", lead_text: "Bought a dresser on Marketplace, need someone with a truck to grab it tomorrow. $60.", wants: [{ id: "r2", name: "Example Person", city: "Houston", state: "TX", phone: "", done: 0, at: iso(200) }] },
+        lead_source: "Facebook", lead_url: "", lead_status: "paid", pay_code: "sample1234", customer_total: 60, cust_paid_at: iso(30), cust_paid_method: "Zelle", runners_in_state: 2, details: "Needs a truck or SUV.", lead_text: "Bought a dresser on Marketplace, need someone with a truck to grab it tomorrow. $60.", wants: [{ id: "r2", name: "Example Person", city: "Houston", state: "TX", phone: "", done: 0, at: iso(200) }] },
       { id: "s3", created_at: iso(20), title: "Assemble an IKEA bed frame", city: "Tampa", state: "FL", when_text: "Flexible", pay: 50, poster_budget: 70, category: "Furniture assembly",
         lead_source: "Nextdoor", lead_url: "", lead_status: "asking", runners_in_state: 1, details: "", lead_text: "Anyone handy? Need a bed frame put together this week, will pay $70.", wants: [] }
     ];
