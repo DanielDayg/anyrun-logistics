@@ -272,7 +272,7 @@
     if (st === "booked") h += '<p><strong>Booked with ' + e(L.booked_name || "a runner") + '.</strong> They got an email and see it under My gigs.</p>';
     else if (!wants.length) h += '<p class="empty">Nobody yet. Runners in ' + e(L.state) + ' see it on their gigs board.</p>';
     wants.forEach(function (w) {
-      h += '<div class="want"><span class="nm">' + e(w.name) + '</span><span class="note" style="margin:0;">' + e(w.city) + ', ' + e(w.state) + ' &middot; ' + e(w.done) + ' done &middot; ' + ago(w.at) + '</span>' +
+      h += '<div class="want"><span class="nm">' + e(w.name) + '</span><span class="note" style="margin:0;">' + e(w.city) + ', ' + e(w.state) + ' &middot; ' + e(w.done) + ' done &middot; ' + ago(w.at) + (w.photo ? '' : ' &middot; <b style="color:#A9431A;">no profile photo yet</b>') + '</span>' +
         (w.phone ? '<a href="tel:' + e(String(w.phone).replace(/[^\d+]/g, "")) + '">' + e(fmtPhone(w.phone)) + '</a>' : '') +
         (st !== "booked" && st !== "lost" ? '<span class="acts" style="margin:0;">' + (paid ? '<button class="go" data-act="book" data-id="' + e(L.id) + '" data-r="' + e(w.id) + '" data-n="' + e(w.name) + '">Book ' + e(first(w.name)) + '</button>'
           : '<button class="locked" data-act="needpay" title="The poster pays first">Book after payment</button>') + '</span>' : '') + '</div>';
@@ -309,7 +309,7 @@
       rpc("lead_admin_book", { pass: p, gig: id, runner: b.getAttribute("data-r"), private_details: notes }).then(function (d) {
         LEADS = d || []; render();
         return mail({ pass: p, app_id: id, kind: "gig_booked" }).then(function (x) { alert(x && x.ok ? nm + " is booked and got an email." : nm + " is booked, but the email did not send. Text them instead."); });
-      }).catch(function (x) { b.disabled = false; alert(/not paid yet/.test(String(x.message)) ? "The poster hasn't paid yet. Tap Payment received first." : "Could not book: " + (x.message || x)); });
+      }).catch(function (x) { b.disabled = false; alert(/not paid yet/.test(String(x.message)) ? "The poster hasn't paid yet. Tap Payment received first." : /profile not done/.test(String(x.message)) ? "This runner hasn't added their profile photo yet. Text them to finish it (the link is in their welcome email), then book." : "Could not book: " + (x.message || x)); });
       return;
     }
     if (act === "needpay") { alert("The poster pays first. Tap 'They said yes: make pay link', send it to them, and tap Payment received when the money is in. Then you can book."); return; }
