@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Leads | AnyRun Logistics</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=20261214c">
+<style>
+  .st-wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px;}
+  .st-head{padding:28px 0 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;}
+  .st-head h1{font-size:clamp(1.8rem,5vw,2.6rem);margin:0;}
+  .st-sub{color:var(--ink-dim);margin:6px 0 0;font-size:.95rem;}
+  .st-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .st-btn{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--bg-panel);color:var(--ink);padding:10px 16px;min-height:44px;border-radius:4px;letter-spacing:.04em;text-transform:uppercase;font-size:.85rem;text-decoration:none;display:inline-flex;align-items:center;}
+  .st-btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+  .st-gate{max-width:440px;margin:48px auto;background:var(--bg-panel);border:1px dashed var(--border);padding:28px 22px;}
+  .st-gate label{display:block;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:8px;}
+  .st-gate input{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--border);background:var(--bg);color:var(--ink);min-height:44px;}
+  .st-gate .st-btn{margin-top:14px;width:100%;justify-content:center;}
+  .st-err{color:var(--stamp);margin:12px 0 0;min-height:1.2em;font-size:.95rem;}
+  .st-card{background:var(--bg-panel);border:1px solid var(--border);padding:18px 16px;margin:18px 0;min-width:0;}
+  .st-card h2{font-size:1.15rem;margin:0 0 4px;}
+  .note{color:var(--ink-dim);font-size:.88rem;margin:0 0 14px;}
+  .steps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:14px 0 4px;counter-reset:s;}
+  .steps div{border:1px solid var(--border);padding:12px;font-size:.9rem;background:var(--bg);}
+  .steps div::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;background:#A9431A;color:#fff;font-weight:700;margin-right:8px;font-size:.8rem;}
+  .f{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+  .f label{display:flex;flex-direction:column;gap:5px;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-dim);}
+  .f input,.f select,.f textarea{font:inherit;font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink);padding:9px 10px;border:1px solid var(--border);background:var(--bg);min-height:42px;}
+  .f textarea{min-height:90px;resize:vertical;}
+  .f .wide{grid-column:1/-1;}
+  .hint{font-size:.78rem;color:var(--ink-dim);text-transform:none;letter-spacing:0;}
+  .money{display:flex;gap:18px;flex-wrap:wrap;font-size:.95rem;margin:10px 0 0;}
+  .money b{font-size:1.2rem;}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 6px;}
+  .tabs button{font:inherit;font-size:.85rem;padding:8px 12px;border:1px solid var(--border);background:transparent;cursor:pointer;}
+  .tabs button.on{background:#1b1b1b;color:#fff;border-color:#1b1b1b;}
+  .ld{background:var(--bg-panel);border:1px solid var(--border);border-left:6px solid var(--border);padding:16px;margin:14px 0;}
+  .ld.asking{border-left-color:#c98a64;} .ld.replied{border-left-color:#2b5fa8;} .ld.booked{border-left-color:#2e6b3a;} .ld.lost{opacity:.6;}
+  .ld h3{margin:0 0 4px;font-size:1.15rem;}
+  .ld .meta{color:var(--ink-dim);font-size:.92rem;margin:0 0 8px;}
+  .badge{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;margin-left:6px;border:1px solid var(--border);vertical-align:middle;}
+  .badge.asking{background:#f3e2c4;} .badge.replied{background:#dbe6f7;} .badge.booked{background:#2e6b3a;color:#fff;border-color:#2e6b3a;}
+  .cols{display:grid;gap:14px;grid-template-columns:1fr;}
+  @media (min-width:900px){.cols{grid-template-columns:1fr 1fr;}}
+  .box{border:1px solid var(--border);padding:12px;background:var(--bg);min-width:0;}
+  .box h4{margin:0 0 8px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);}
+  .pre{white-space:pre-wrap;font-size:.9rem;max-height:180px;overflow:auto;overflow-wrap:anywhere;}
+  .want{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--border);}
+  .want:last-child{border-bottom:0;}
+  .want .nm{font-weight:700;}
+  .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+  .acts a,.acts button{font:inherit;font-size:.85rem;padding:7px 10px;border:1px solid var(--border);background:transparent;color:inherit;text-decoration:none;cursor:pointer;}
+  .acts .go{background:#2f7d32;border-color:#2f7d32;color:#fff;font-weight:700;}
+  .acts .hot{background:#A9431A;border-color:#A9431A;color:#fff;font-weight:700;}
+  .tpl{border:1px dashed var(--border);padding:10px;margin:8px 0;font-size:.92rem;white-space:pre-wrap;background:var(--bg-panel);}
+  .tpl-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);margin-top:10px;}
+  .tpl-h button{font:inherit;font-size:.78rem;padding:4px 8px;border:1px solid var(--border);background:transparent;cursor:pointer;text-transform:uppercase;}
+  .areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+  .areas a{font-size:.88rem;border:1px solid var(--border);padding:6px 10px;text-decoration:none;color:inherit;background:var(--bg);}
+  .areas a b{color:#A9431A;}
+  .empty{color:var(--ink-dim);padding:10px 0;}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-mark">any<em>run</em></span><span class="logo-tag">Logistics</span></a>
+  </div>
+</header>
+<main class="st-wrap">
+  <div class="st-gate" id="gate">
+    <h1 style="font-size:1.6rem;margin:0 0 6px;">Leads</h1>
+    <p class="st-sub" style="margin-bottom:18px;">Private. Enter your passcode.</p>
+    <form id="gateForm" autocomplete="off">
+      <label for="pass">Passcode</label>
+      <input id="pass" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+      <button class="st-btn primary" type="submit">Open leads</button>
+      <p class="st-err" id="gateErr" role="alert"></p>
+    </form>
+  </div>
+
+  <div id="dash" hidden>
+    <div class="st-head">
+      <div>
+        <h1>Leads</h1>
+        <p class="st-sub">Jobs people posted on Craigslist, Facebook or Nextdoor, turned into possible gigs for our runners.</p>
+      </div>
+      <div class="st-actions">
+        <a class="st-btn" href="team.html">Team</a>
+        <a class="st-btn" href="stats.html">Stats and gigs</a>
+        <button class="st-btn" id="lock" type="button">Lock</button>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div><strong>Find</strong> a job post in a city where we have runners (links below).</div>
+      <div><strong>Add it here.</strong> Runners in that state see it as a possible gig. Never the link.</div>
+      <div><strong>A runner taps I want it.</strong> You get an email right away.</div>
+      <div><strong>Reply to the poster</strong> with a template below. Move fast: posts go stale in hours.</div>
+      <div><strong>They say yes?</strong> Take payment like a normal job, then tap Book.</div>
+    </div>
+
+    <div class="st-card">
+      <h2>Where to look</h2>
+      <p class="note">States where we have approved runners, most runners first. Each link opens Craigslist's list of local sites for that state. Check the <b>gigs</b> section (labor, moving, delivery, domestic) and read posts by hand. Don't use bots or scrapers: it breaks Craigslist's rules and gets you banned.</p>
+      <div class="areas" id="areas"></div>
+    </div>
+
+    <div class="st-card">
+      <h2>Add a lead</h2>
+      <p class="note">Paste the original post for your records. Runners only see the title, city, when, pay and the runner notes you write.</p>
+      <form id="addForm" class="f" autocomplete="off">
+        <label>Found on
+          <select id="a_src"><option>Craigslist</option><option>Facebook</option><option>Nextdoor</option><option>TaskRabbit</option><option>Other</option></select>
+        </label>
+        <label>Link to the post <span class="hint">Only you see this.</span>
+          <input id="a_url" type="url" placeholder="https://phoenix.craigslist.org/...">
+        </label>
+        <label class="wide">Original post text <span class="hint">Paste it all. Only you see this.</span>
+          <textarea id="a_text" placeholder="Need 2 guys to help load a Uhaul Saturday morning, about 2 hours, paying $80..."></textarea>
+        </label>
+        <label class="wide">Title runners see <span class="hint">Plain and short. No names, phone numbers or exact addresses.</span>
+          <input id="a_title" required placeholder="Help load a moving truck (2 hours)">
+        </label>
+        <label>City <input id="a_city" required placeholder="Phoenix"></label>
+        <label>State or province <input id="a_state" required placeholder="AZ" maxlength="30"></label>
+        <label>When <input id="a_when" placeholder="Saturday morning"></label>
+        <label>Type
+          <select id="a_cat"><option>Moving help</option><option>Pickup and delivery</option><option>Furniture assembly</option><option>Yard and cleanup</option><option>Wait at a home</option><option>Errand</option><option>Other</option></select>
+        </label>
+        <label>Poster's budget ($) <span class="hint">What they said they'd pay. Only you see this.</span>
+          <input id="a_budget" type="number" min="0" step="1" placeholder="80">
+        </label>
+        <label>Runner pay ($) <span class="hint">Fills in at 75% of the budget. Change it if you want.</span>
+          <input id="a_pay" type="number" min="0" step="1" placeholder="60">
+        </label>
+        <label class="wide">Runner notes <span class="hint">What the runner needs to know to decide. No contact info.</span>
+          <textarea id="a_details" placeholder="About 2 hours of lifting, second-floor apartment. Truck already rented."></textarea>
+        </label>
+        <div class="wide">
+          <div class="money" id="a_money"></div>
+          <label style="display:flex;flex-direction:row;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:.92rem;color:var(--ink);margin-top:10px;">
+            <input type="checkbox" id="a_alert" checked style="min-height:auto;"> Email approved runners in this state about it right away
+          </label>
+          <p style="margin-top:12px;"><button class="st-btn primary" type="submit" id="a_go">Add lead</button> <span id="a_msg" class="note"></span></p>
+        </div>
+      </form>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button type="button" data-f="open" class="on">Working on</button>
+      <button type="button" data-f="booked">Booked</button>
+      <button type="button" data-f="lost">Closed</button>
+      <button type="button" data-f="all">All</button>
+    </div>
+    <div id="list"></div>
+  </div>
+</main>
+<script>
+(function () {
+  var SB = "https://husfnbzhgudmrrmhjqqc.supabase.co", KEY = "sb_publishable_JsyLHn2vc3AMCGFjAq_xKw_B4-IcVDv", LS = "ar_stats_pass";
+  var $ = function (id) { return document.getElementById(id); };
+  var LEADS = [], TEAM = [], FILTER = "open";
+  function lsGet() { try { return localStorage.getItem(LS) || ""; } catch (e) { return ""; } }
+  function lsSet(v) { try { if (v) localStorage.setItem(LS, v); else localStorage.removeItem(LS); } catch (e) {} }
+  function rpc(fn, body) {
+    return fetch(SB + "/rest/v1/rpc/" + fn, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) return r.text().then(function (t) { throw new Error(t || r.status); }); return r.json(); });
+  }
+  function mail(body) {
+    return fetch(SB + "/functions/v1/runner-email", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+  }
+  function e(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function usd(n) { return n == null || n === "" ? "?" : "$" + Number(n).toFixed(0); }
+  function ago(t) { var m = Math.round((Date.now() - new Date(t)) / 60000); return m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " hr ago" : Math.round(m / 1440) + " days ago"; }
+  function first(n) { return String(n || "").trim().split(/\s+/)[0]; }
+  function fmtPhone(p) { var x = String(p || "").replace(/\D/g, ""); if (x.length === 11 && x[0] === "1") x = x.slice(1); return x.length === 10 ? "(" + x.slice(0, 3) + ") " + x.slice(3, 6) + "-" + x.slice(6) : (p || ""); }
+
+  var ST = { alabama: "AL", alaska: "AK", arizona: "AZ", arkansas: "AR", california: "CA", colorado: "CO", connecticut: "CT", delaware: "DE", florida: "FL", georgia: "GA",
+    hawaii: "HI", idaho: "ID", illinois: "IL", indiana: "IN", iowa: "IA", kansas: "KS", kentucky: "KY", louisiana: "LA", maine: "ME", maryland: "MD", massachusetts: "MA",
+    michigan: "MI", minnesota: "MN", mississippi: "MS", missouri: "MO", montana: "MT", nebraska: "NE", nevada: "NV", "new hampshire": "NH", "new jersey": "NJ",
+    "new mexico": "NM", "new york": "NY", "north carolina": "NC", "north dakota": "ND", ohio: "OH", oklahoma: "OK", oregon: "OR", pennsylvania: "PA", "rhode island": "RI",
+    "south carolina": "SC", "south dakota": "SD", tennessee: "TN", texas: "TX", utah: "UT", vermont: "VT", virginia: "VA", washington: "WA", "west virginia": "WV",
+    wisconsin: "WI", wyoming: "WY", "district of columbia": "DC",
+    alberta: "AB", "british columbia": "BC", manitoba: "MB", "new brunswick": "NB", "newfoundland and labrador": "NL", "nova scotia": "NS", ontario: "ON",
+    "prince edward island": "PE", quebec: "QC", "qu\u00e9bec": "QC", saskatchewan: "SK" };
+  var CA = ["AB", "BC", "MB", "NB", "NL", "NS", "ON", "PE", "QC", "SK"];
+  function stc(s) { var t = String(s || "").trim().toLowerCase().replace(/\./g, ""); return ST[t] || t.toUpperCase(); }
+
+  // The messages you send the person who posted. {runner} = the runner's first name, {when} = the day/time from the lead.
+  var TPL = [
+    ["First reply (send as soon as a runner wants it)",
+     "Hi! I saw your post about {task}. I run AnyRun Logistics, a local errands and odd-jobs service. I have a runner, {runner}, near you who can do it {when}. Every runner is approved by hand, and you pay when it's done right. Want me to lock it in? - Daniel, AnyRun Logistics, (602) 623-5550, anyrunlogistics.com"],
+    ["Follow-up (if no answer after a few hours)",
+     "Hi, just checking in on your post about {task}. {runner} is still free {when} if you need the help. No pressure either way. - Daniel, AnyRun Logistics, (602) 623-5550"],
+    ["They said yes",
+     "Great, you're booked! {runner} will be there {when}. Can you send me the address and the best number to reach you on the day? I'll send you a simple invoice, and you can pay by Zelle or card. - Daniel, AnyRun Logistics"]
+  ];
+  function fill(t, L, runner) {
+    var task = String(L.title || "the job").replace(/\s*\(.*?\)\s*$/, "").toLowerCase();
+    return t.replace(/\{task\}/g, task).replace(/\{runner\}/g, runner || "[runner's first name]")
+      .replace(/\{when\}/g, L.when_text && L.when_text !== "Flexible" ? (/^(Today|Tomorrow|This|Next|Any|Morning|Afternoon|Evening|Tonight|In |On |At |By |Before |After )/.test(L.when_text) ? L.when_text.charAt(0).toLowerCase() + L.when_text.slice(1) : L.when_text) : "when you need it");
+  }
+
+  function drawAreas() {
+    var cnt = {};
+    TEAM.forEach(function (a) { if (a.status !== "approved") return; var d = a.profile || {}, s = stc(d.state || a.state); if (s) cnt[s] = (cnt[s] || 0) + 1; });
+    var keys = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a] || a.localeCompare(b); });
+    $("areas").innerHTML = keys.length ? keys.map(function (s) {
+      var url = "https://geo.craigslist.org/iso/" + (CA.indexOf(s) >= 0 ? "ca" : "us") + "/" + s.toLowerCase();
+      return '<a href="' + url + '" target="_blank" rel="noopener">' + e(s) + ' <b>' + cnt[s] + '</b></a>';
+    }).join("") : '<span class="empty">No approved runners yet.</span>';
+  }
+
+  function moneyLine() {
+    var b = parseFloat($("a_budget").value), p = parseFloat($("a_pay").value);
+    $("a_money").innerHTML = isNaN(b) ? "" : '<span>Poster pays <b>' + usd(b) + '</b></span><span>Runner gets <b>' + (isNaN(p) ? "?" : usd(p)) + '</b></span><span>AnyRun keeps <b>' + (isNaN(p) ? "?" : usd(b - p)) + '</b></span>';
+  }
+  var payTouched = false;
+  $("a_pay").addEventListener("input", function () { payTouched = true; moneyLine(); });
+  $("a_budget").addEventListener("input", function () {
+    var b = parseFloat($("a_budget").value);
+    if (!payTouched && !isNaN(b)) $("a_pay").value = Math.round(b * 0.75);
+    moneyLine();
+  });
+
+  function visible(L) {
+    if (FILTER === "all") return true;
+    if (FILTER === "open") return L.lead_status === "asking" || L.lead_status === "replied";
+    return L.lead_status === FILTER;
+  }
+  function render() {
+    var L2 = LEADS.filter(visible), box = $("list");
+    var n = { open: 0, booked: 0, lost: 0 };
+    LEADS.forEach(function (L) { if (L.lead_status === "booked") n.booked++; else if (L.lead_status === "lost") n.lost++; else n.open++; });
+    [].forEach.call($("tabs").querySelectorAll("button"), function (b) {
+      var f = b.getAttribute("data-f"); b.classList.toggle("on", f === FILTER);
+      b.textContent = { open: "Working on", booked: "Booked", lost: "Closed", all: "All" }[f] + (n[f] != null ? " (" + n[f] + ")" : " (" + LEADS.length + ")");
+    });
+    if (!L2.length) { box.innerHTML = '<p class="empty">' + (FILTER === "open" ? "No leads in progress. Add one above." : "Nothing here yet.") + '</p>'; return; }
+    box.innerHTML = L2.map(card).join("");
+  }
+  function card(L) {
+    var st = L.lead_status || "asking", wants = L.wants || [];
+    var label = { asking: wants.length ? "Runner wants it, reply to the poster" : "Waiting for a runner", replied: "You replied, waiting on the poster", booked: "Booked", lost: "Closed" }[st];
+    var h = '<div class="ld ' + e(st) + '"><h3>' + e(L.title) + '<span class="badge ' + e(st) + '">' + e(label) + '</span></h3>' +
+      '<p class="meta">' + e(L.city) + ', ' + e(L.state) + ' &middot; ' + e(L.when_text) + ' &middot; ' + e(L.category || "Gig") + ' &middot; from ' + e(L.lead_source || "?") + ' &middot; added ' + ago(L.created_at) + '</p>' +
+      '<div class="money"><span>Poster pays <b>' + usd(L.poster_budget) + '</b></span><span>Runner gets <b>' + usd(L.pay) + '</b></span><span>AnyRun keeps <b>' +
+      (L.poster_budget != null && L.pay != null ? usd(L.poster_budget - L.pay) : "?") + '</b></span><span>Runners in ' + e(L.state) + ': <b>' + e(L.runners_in_state) + '</b></span></div>';
+    h += '<div class="cols" style="margin-top:12px;"><div class="box"><h4>Runners who want it (' + wants.length + ')</h4>';
+    if (st === "booked") h += '<p><strong>Booked with ' + e(L.booked_name || "a runner") + '.</strong> They got an email and see it under My gigs.</p>';
+    else if (!wants.length) h += '<p class="empty">Nobody yet. Runners in ' + e(L.state) + ' see it on their gigs board.</p>';
+    wants.forEach(function (w) {
+      h += '<div class="want"><span class="nm">' + e(w.name) + '</span><span class="note" style="margin:0;">' + e(w.city) + ', ' + e(w.state) + ' &middot; ' + e(w.done) + ' done &middot; ' + ago(w.at) + '</span>' +
+        (w.phone ? '<a href="tel:' + e(String(w.phone).replace(/[^\d+]/g, "")) + '">' + e(fmtPhone(w.phone)) + '</a>' : '') +
+        (st !== "booked" && st !== "lost" ? '<span class="acts" style="margin:0;"><button class="go" data-act="book" data-id="' + e(L.id) + '" data-r="' + e(w.id) + '" data-n="' + e(w.name) + '">Book ' + e(first(w.name)) + '</button></span>' : '') + '</div>';
+    });
+    h += '</div><div class="box"><h4>Original post (only you see this)</h4>' +
+      (L.lead_url ? '<p><a href="' + e(L.lead_url) + '" target="_blank" rel="noopener noreferrer">Open the post</a></p>' : '') +
+      '<div class="pre">' + e(L.lead_text || "(no text saved)") + '</div>' +
+      (L.details ? '<h4 style="margin-top:10px;">Runner notes</h4><div class="pre">' + e(L.details) + '</div>' : '') + '</div></div>';
+    if (st !== "lost" && st !== "booked") {
+      var rn = wants.length ? first(wants[0].name) : "";
+      h += TPL.map(function (t, i) {
+        var txt = fill(t[1], L, rn);
+        return '<div class="tpl-h"><span>' + e(t[0]) + '</span><button type="button" data-act="copy" data-t="' + e(txt) + '">Copy</button></div><div class="tpl">' + e(txt) + '</div>';
+      }).join("");
+    }
+    h += '<div class="acts">';
+    if (st === "asking") h += '<button class="hot" data-act="replied" data-id="' + e(L.id) + '">I replied to the poster</button><button data-act="alert" data-id="' + e(L.id) + '">Email runners in ' + e(L.state) + ' again</button>';
+    if (st === "asking" || st === "replied") h += '<button data-act="pay" data-id="' + e(L.id) + '" data-p="' + e(L.pay) + '">Change runner pay</button><button data-act="lost" data-id="' + e(L.id) + '">Close (no deal)</button>';
+    if (st === "lost" || st === "booked") h += '<button data-act="asking" data-id="' + e(L.id) + '">Reopen</button>';
+    return h + '</div></div>';
+  }
+
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("button[data-act]"); if (!b) return;
+    var act = b.getAttribute("data-act"), id = b.getAttribute("data-id"), p = lsGet();
+    if (act === "copy") { navigator.clipboard.writeText(b.getAttribute("data-t")).then(function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500); }); return; }
+    if (act === "book") {
+      var nm = b.getAttribute("data-n");
+      var notes = prompt("Book " + nm + " for this gig?\n\nOnly do this after the poster said yes and you have their details.\n\nAddress, contact and anything else only " + first(nm) + " should see (goes on their gig card):", "");
+      if (notes === null) return;
+      b.disabled = true;
+      rpc("lead_admin_book", { pass: p, gig: id, runner: b.getAttribute("data-r"), private_details: notes }).then(function (d) {
+        LEADS = d || []; render();
+        return mail({ pass: p, app_id: id, kind: "gig_booked" }).then(function (x) { alert(x && x.ok ? nm + " is booked and got an email." : nm + " is booked, but the email did not send. Text them instead."); });
+      }).catch(function (x) { b.disabled = false; alert("Could not book: " + (x.message || x)); });
+      return;
+    }
+    if (act === "alert") {
+      if (!confirm("Email every approved runner in this state about this possible gig?")) return;
+      b.disabled = true;
+      mail({ pass: p, app_id: id, kind: "gig_alert" }).then(function (x) { b.disabled = false; alert(x && x.ok ? "Emailed " + x.sent + " of " + x.matched + " runners." : "Did not send: " + (x && (x.error || x.detail))); });
+      return;
+    }
+    if (act === "pay") {
+      var v = prompt("New runner pay in dollars:", b.getAttribute("data-p") || "");
+      if (v === null || v === "" || isNaN(parseFloat(v))) return;
+      rpc("lead_admin_edit", { pass: p, gig: id, d: { pay: parseFloat(v) } }).then(function (d) { LEADS = d || []; render(); }).catch(function () { alert("Could not save."); });
+      return;
+    }
+    if (act === "lost" && !confirm("Close this lead? Runners stop seeing it.")) return;
+    b.disabled = true;
+    rpc("lead_admin_set", { pass: p, gig: id, new_status: act }).then(function (d) { LEADS = d || []; render(); }).catch(function () { b.disabled = false; alert("Could not update."); });
+  });
+  $("tabs").addEventListener("click", function (ev) { var f = ev.target.getAttribute && ev.target.getAttribute("data-f"); if (f) { FILTER = f; render(); } });
+
+  $("addForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var p = lsGet(), d = {
+      lead_source: $("a_src").value, lead_url: $("a_url").value, lead_text: $("a_text").value, title: $("a_title").value, city: $("a_city").value,
+      state: $("a_state").value, when_text: $("a_when").value, category: $("a_cat").value, poster_budget: $("a_budget").value, pay: $("a_pay").value, details: $("a_details").value };
+    if (/\b\d{3}[\s.-]?\d{3}[\s.-]?\d{4}\b|@|https?:/i.test(d.title + " " + d.details)) { $("a_msg").textContent = "Take the phone number, email or link out of the title and runner notes first."; return; }
+    if (!d.pay) { $("a_msg").textContent = "Set the runner pay first."; return; }
+    $("a_go").disabled = true; $("a_msg").textContent = "Saving...";
+    rpc("lead_admin_add", { pass: p, d: d }).then(function (id) {
+      var done = function (x) {
+        $("a_go").disabled = false; $("addForm").reset(); payTouched = false; moneyLine();
+        $("a_msg").textContent = "Added. Runners in " + stc(d.state) + " can see it now." + (x ? (x.ok ? " Emailed " + x.sent + " runners." : " The runner email did not send.") : "");
+        return load(p);
+      };
+      return $("a_alert").checked ? mail({ pass: p, app_id: id, kind: "gig_alert" }).then(done, function () { return done({ ok: false }); }) : done(null);
+    }).catch(function (x) { $("a_go").disabled = false; $("a_msg").textContent = "Could not save: " + (x.message || x); });
+  });
+
+  function load(pass) {
+    return rpc("lead_admin_list", { pass: pass }).then(function (d) {
+      LEADS = d || []; lsSet(pass); $("gate").hidden = true; $("dash").hidden = false; render();
+      if (!TEAM.length) rpc("team_admin_list", { pass: pass }).then(function (t) { TEAM = t || []; drawAreas(); }).catch(function () {});
+    });
+  }
+  $("gateForm").addEventListener("submit", function (ev) {
+    ev.preventDefault(); $("gateErr").textContent = "";
+    load($("pass").value).catch(function () { $("gateErr").textContent = "That passcode did not work."; });
+  });
+  $("lock").addEventListener("click", function () { lsSet(""); location.reload(); });
+  // Owner preview with made-up sample leads: leads.html#preview. Nothing is saved or sent.
+  if (location.hash === "#preview") {
+    var now = Date.now(), iso = function (m) { return new Date(now - m * 60000).toISOString(); };
+    TEAM = [{ status: "approved", state: "AZ" }, { status: "approved", state: "AZ" }, { status: "approved", state: "AZ" }, { status: "approved", state: "TX" }, { status: "approved", state: "TX" }, { status: "approved", state: "FL" }, { status: "approved", state: "ON" }];
+    LEADS = [
+      { id: "s1", created_at: iso(42), title: "Help load a moving truck (2 hours)", city: "Glendale", state: "AZ", when_text: "Saturday morning", pay: 60, poster_budget: 80, category: "Moving help",
+        lead_source: "Craigslist", lead_url: "https://phoenix.craigslist.org/", lead_status: "asking", runners_in_state: 3, details: "Second-floor apartment, truck already rented.",
+        lead_text: "Need 2 guys to help load a Uhaul Saturday morning in Glendale. About 2 hours, 2nd floor apt. Paying $80 cash. Text me.",
+        wants: [{ id: "r1", name: "Sample Runner", city: "Glendale", state: "AZ", phone: "5550100000", done: 2, at: iso(9) }] },
+      { id: "s2", created_at: iso(300), title: "Pick up a dresser and drop it off (10 miles)", city: "Houston", state: "TX", when_text: "Tomorrow after 3 pm", pay: 45, poster_budget: 60, category: "Pickup and delivery",
+        lead_source: "Facebook", lead_url: "", lead_status: "replied", runners_in_state: 2, details: "Needs a truck or SUV.", lead_text: "Bought a dresser on Marketplace, need someone with a truck to grab it tomorrow. $60.", wants: [{ id: "r2", name: "Example Person", city: "Houston", state: "TX", phone: "", done: 0, at: iso(200) }] },
+      { id: "s3", created_at: iso(20), title: "Assemble an IKEA bed frame", city: "Tampa", state: "FL", when_text: "Flexible", pay: 50, poster_budget: 70, category: "Furniture assembly",
+        lead_source: "Nextdoor", lead_url: "", lead_status: "asking", runners_in_state: 1, details: "", lead_text: "Anyone handy? Need a bed frame put together this week, will pay $70.", wants: [] }
+    ];
+    $("gate").hidden = true; $("dash").hidden = false; drawAreas(); render();
+    $("addForm").addEventListener("submit", function (ev) { ev.stopImmediatePropagation(); ev.preventDefault(); $("a_msg").textContent = "Preview only. Nothing was saved."; }, true);
+    document.addEventListener("click", function (ev) { var b = ev.target.closest && ev.target.closest("button[data-act]"); if (b && b.getAttribute("data-act") !== "copy") { ev.stopImmediatePropagation(); alert("Preview only. Nothing was saved or sent."); } }, true);
+    var bar = document.createElement("p"); bar.className = "note"; bar.style.cssText = "border:2px solid #A9431A;padding:10px;margin-top:14px;color:inherit;";
+    bar.innerHTML = "<strong>Owner preview</strong> with made-up sample leads. Buttons are turned off."; $("dash").insertBefore(bar, $("dash").children[1]);
+    return;
+  }
+  if (lsGet()) load(lsGet()).catch(function () { lsSet(""); });
+})();
+</script>
+</body>
+</html>
