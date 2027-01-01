@@ -104,8 +104,8 @@
       <div><strong>Add it here.</strong> Runners in that state see it as a possible gig. Never the link.</div>
       <div><strong>A runner taps I want it.</strong> You get an email right away.</div>
       <div><strong>Reply to the poster</strong> with a template below. Move fast: posts go stale in hours.</div>
-      <div><strong>They say yes?</strong> Tap Send pay link. They pay you first (Zelle or card).</div>
-      <div><strong>Money in?</strong> Tap Payment received, then Book the runner. You pay the runner after they finish.</div>
+      <div><strong>Network job (small jobs):</strong> they say yes, you Book the runner, the poster pays the runner directly. AnyRun takes $0 and asks for a review.</div>
+      <div><strong>Paid job (big jobs):</strong> make a pay link, they pay you first, tap Payment received, then Book. You pay the runner after.</div>
     </div>
 
     <div class="st-card">
@@ -136,10 +136,13 @@
         <label>Type
           <select id="a_cat"><option>Moving help</option><option>Pickup and delivery</option><option>Furniture assembly</option><option>Yard and cleanup</option><option>Wait at a home</option><option>Errand</option><option>Other</option></select>
         </label>
+        <label>Deal type
+          <select id="a_mode"><option value="network">Network job: poster pays the runner, we take $0</option><option value="paid">Paid job: poster pays AnyRun first</option></select>
+        </label>
         <label>Poster's budget ($) <span class="hint">What they said they'd pay. Only you see this.</span>
           <input id="a_budget" type="number" min="0" step="1" placeholder="80">
         </label>
-        <label>Runner pay ($) <span class="hint">Fills in at 75% of the budget. Change it if you want.</span>
+        <label>Runner pay ($) <span class="hint">Network job: the whole budget. Paid job: 75%. Change it if you want.</span>
           <input id="a_pay" type="number" min="0" step="1" placeholder="60">
         </label>
         <label class="wide">Runner notes <span class="hint">What the runner needs to know to decide. No contact info.</span>
@@ -206,9 +209,20 @@
     ["After they pay",
      "Payment received, thank you! {runner} is booked for {when}. I'll text you when they're on the way, and you'll get a photo when it's done. - Daniel, AnyRun Logistics"]
   ];
+  var REVIEW = "https://g.page/r/CbRRBg67pOHvEBM/review";
+  var TPL_NET = [
+    ["First reply (send as soon as a runner wants it)",
+     "Hi! I saw your post about {task}. I run AnyRun Logistics, a local errands and odd-jobs service. One of our runners, {runner}, is near you and can do it {when} for {total}. Every runner is approved by hand, and you pay {runner} directly when the job is done. Want me to send them? - Daniel, AnyRun Logistics, (602) 623-5550, anyrunlogistics.com"],
+    ["Follow-up (if no answer after a few hours)",
+     "Hi, just checking in on your post about {task}. {runner} is still free {when} if you need the help. No pressure either way. - Daniel, AnyRun Logistics, (602) 623-5550"],
+    ["They said yes (then tap Book)",
+     "Great! {runner} is set for {when}. Can you send me the address and the best number for the day? {runner} will text you before heading over. You pay {runner} {total} when it's done, by Zelle, Cash App or Venmo. - Daniel, AnyRun Logistics"],
+    ["After the job (ask for a review)",
+     "Thanks for using AnyRun! If {runner} did a good job, a quick Google review helps our small business a lot: " + REVIEW + " Save my number for next time. - Daniel, AnyRun Logistics, (602) 623-5550"]
+  ];
   function fill(t, L, runner) {
     var link = L.pay_code ? "https://anyrunlogistics.com/pay.html#c=" + L.pay_code : "[tap Send pay link first]";
-    t = t.replace(/\{paylink\}/g, link).replace(/\{total\}/g, L.customer_total != null ? usd(L.customer_total) : usd(L.poster_budget));
+    t = t.replace(/\{paylink\}/g, link).replace(/\{total\}/g, L.lead_mode === "network" ? usd(L.pay) : (L.customer_total != null ? usd(L.customer_total) : usd(L.poster_budget)));
     var task = String(L.title || "the job").replace(/\s*\(.*?\)\s*$/, "").toLowerCase();
     return t.replace(/\{task\}/g, task).replace(/\{runner\}/g, runner || "[runner's first name]")
       .replace(/\{when\}/g, L.when_text && L.when_text !== "Flexible" ? (/^(Today|Tomorrow|This|Next|Any|Morning|Afternoon|Evening|Tonight|In |On |At |By |Before |After )/.test(L.when_text) ? L.when_text.charAt(0).toLowerCase() + L.when_text.slice(1) : L.when_text) : "when you need it");
@@ -226,13 +240,19 @@
 
   function moneyLine() {
     var b = parseFloat($("a_budget").value), p = parseFloat($("a_pay").value);
+    if ($("a_mode").value === "network") { $("a_money").innerHTML = isNaN(b) ? "" : '<span>Poster pays the runner <b>' + usd(isNaN(p) ? b : p) + '</b> directly</span><span>AnyRun keeps <b>$0</b> (network job)</span>'; return; }
     $("a_money").innerHTML = isNaN(b) ? "" : '<span>Poster pays <b>' + usd(b) + '</b></span><span>Runner gets <b>' + (isNaN(p) ? "?" : usd(p)) + '</b></span><span>AnyRun keeps <b>' + (isNaN(p) ? "?" : usd(b - p)) + '</b></span>';
   }
   var payTouched = false;
   $("a_pay").addEventListener("input", function () { payTouched = true; moneyLine(); });
   $("a_budget").addEventListener("input", function () {
     var b = parseFloat($("a_budget").value);
-    if (!payTouched && !isNaN(b)) $("a_pay").value = Math.round(b * 0.75);
+    if (!payTouched && !isNaN(b)) $("a_pay").value = Math.round(b * ($("a_mode").value === "network" ? 1 : 0.75));
+    moneyLine();
+  });
+  $("a_mode").addEventListener("change", function () {
+    var b = parseFloat($("a_budget").value);
+    if (!payTouched && !isNaN(b)) $("a_pay").value = Math.round(b * ($("a_mode").value === "network" ? 1 : 0.75));
     moneyLine();
   });
 
@@ -254,20 +274,21 @@
   }
   function card(L) {
     var st = L.lead_status || "asking", wants = L.wants || [];
-    var paid = !!L.cust_paid_at;
+    var net = L.lead_mode === "network", paid = net || !!L.cust_paid_at;
     var label = { asking: wants.length ? "Runner wants it, reply to the poster" : "Waiting for a runner", replied: "You replied, waiting on the poster",
       invoiced: "Pay link sent, waiting for payment", paid: "PAID, book a runner", booked: "Booked", lost: "Closed" }[st] || st;
-    var h = '<div class="ld ' + e(st) + '"><h3>' + e(L.title) + '<span class="badge ' + e(st) + '">' + e(label) + '</span></h3>' +
+    var h = '<div class="ld ' + e(st) + '"><h3>' + e(L.title) + '<span class="badge ' + e(st) + '">' + e(label) + '</span><span class="badge" style="background:' + (net ? '#eef5ee;color:#2e6b3a' : '#fbeee8;color:#A9431A') + ';">' + (net ? 'Network job' : 'Paid job') + '</span></h3>' +
       '<p class="meta">' + e(L.city) + ', ' + e(L.state) + ' &middot; ' + e(L.when_text) + ' &middot; ' + e(L.category || "Gig") + ' &middot; from ' + e(L.lead_source || "?") + ' &middot; added ' + ago(L.created_at) + '</p>' +
-      '<div class="money"><span>Poster pays <b>' + usd(L.poster_budget) + '</b></span><span>Runner gets <b>' + usd(L.pay) + '</b></span><span>AnyRun keeps <b>' +
-      (L.poster_budget != null && L.pay != null ? usd(L.poster_budget - L.pay) : "?") + '</b></span><span>Runners in ' + e(L.state) + ': <b>' + e(L.runners_in_state) + '</b></span></div>';
+      (net ? '<div class="money"><span>Poster pays the runner <b>' + usd(L.pay) + '</b> directly</span><span>AnyRun keeps <b>$0</b></span><span>Runners in ' + e(L.state) + ': <b>' + e(L.runners_in_state) + '</b></span></div>'
+      : '<div class="money"><span>Poster pays <b>' + usd(L.poster_budget) + '</b></span><span>Runner gets <b>' + usd(L.pay) + '</b></span><span>AnyRun keeps <b>' +
+      (L.poster_budget != null && L.pay != null ? usd(L.poster_budget - L.pay) : "?") + '</b></span><span>Runners in ' + e(L.state) + ': <b>' + e(L.runners_in_state) + '</b></span></div>');
     if (L.pay_code) {
       var pl = "https://anyrunlogistics.com/pay.html#c=" + L.pay_code;
       h += '<div class="paybox"><strong>' + (paid ? "Paid " + usd(L.customer_total) + " by " + e(L.cust_paid_method) + " (" + ago(L.cust_paid_at) + ")" : "Pay link for " + usd(L.customer_total) + ", not paid yet") + '</strong>' +
         (L.card_link ? ' &middot; card link added' : ' &middot; no card link (Zelle only)') + '<br><a href="' + e(pl) + '" target="_blank" rel="noopener">' + e(pl) + '</a> <button type="button" data-act="copy" data-t="' + e(pl) + '" style="font:inherit;font-size:.78rem;padding:3px 8px;border:1px solid var(--border);background:transparent;cursor:pointer;">Copy</button>' +
         (paid ? '' : '<br><span class="note">Check your Zelle or Square for ' + usd(L.customer_total) + ' with reference ' + e(String(L.pay_code).toUpperCase()) + ', then tap Payment received.</span>') + '</div>';
     }
-    if (st === "booked" && L.done_at && !L.paid_at) h += '<div class="paybox" style="border-color:#2e6b3a;"><strong>' + e(L.booked_name) + ' marked it done.</strong> Check the proof photo, pay them ' + usd(L.pay) + ', then mark it Paid on your Stats page.</div>';
+    if (st === "booked" && L.done_at && !L.paid_at) h += '<div class="paybox" style="border-color:#2e6b3a;"><strong>' + e(L.booked_name) + ' marked it done.</strong> ' + (net ? 'The customer pays them directly. Send the customer the review message below.' : 'Check the proof photo, pay them ' + usd(L.pay) + ', then mark it Paid on your Stats page.') + '</div>';
     h += '<div class="cols" style="margin-top:12px;"><div class="box"><h4>Runners who want it (' + wants.length + ')</h4>';
     if (st === "booked") h += '<p><strong>Booked with ' + e(L.booked_name || "a runner") + '.</strong> They got an email and see it under My gigs.</p>';
     else if (!wants.length) h += '<p class="empty">Nobody yet. Runners in ' + e(L.state) + ' see it on their gigs board.</p>';
@@ -281,18 +302,19 @@
       (L.lead_url ? '<p><a href="' + e(L.lead_url) + '" target="_blank" rel="noopener noreferrer">Open the post</a></p>' : '') +
       '<div class="pre">' + e(L.lead_text || "(no text saved)") + '</div>' +
       (L.details ? '<h4 style="margin-top:10px;">Runner notes</h4><div class="pre">' + e(L.details) + '</div>' : '') + '</div></div>';
-    if (st !== "lost" && st !== "booked") {
-      var rn = wants.length ? first(wants[0].name) : "";
-      h += TPL.map(function (t, i) {
+    if (st !== "lost" && (st !== "booked" || net)) {
+      var rn = st === "booked" ? first(L.booked_name || "") : (wants.length ? first(wants[0].name) : "");
+      h += (net ? (st === "booked" ? TPL_NET.slice(3) : TPL_NET) : TPL).map(function (t, i) {
         var txt = fill(t[1], L, rn);
         return '<div class="tpl-h"><span>' + e(t[0]) + '</span><button type="button" data-act="copy" data-t="' + e(txt) + '">Copy</button></div><div class="tpl">' + e(txt) + '</div>';
       }).join("");
     }
     h += '<div class="acts">';
     if (st === "asking") h += '<button class="hot" data-act="replied" data-id="' + e(L.id) + '">I replied to the poster</button><button data-act="alert" data-id="' + e(L.id) + '">Email runners in ' + e(L.state) + ' again</button>';
-    if (["asking", "replied", "invoiced"].indexOf(st) >= 0) h += '<button class="' + (st === "invoiced" ? "" : "hot") + '" data-act="invoice" data-id="' + e(L.id) + '" data-t="' + e(L.customer_total != null ? L.customer_total : (L.poster_budget || "")) + '" data-l="' + e(L.card_link || "") + '">' + (L.pay_code ? "Edit pay link" : "They said yes: make pay link") + '</button>';
+    if (!net && ["asking", "replied", "invoiced"].indexOf(st) >= 0) h += '<button class="' + (st === "invoiced" ? "" : "hot") + '" data-act="invoice" data-id="' + e(L.id) + '" data-t="' + e(L.customer_total != null ? L.customer_total : (L.poster_budget || "")) + '" data-l="' + e(L.card_link || "") + '">' + (L.pay_code ? "Edit pay link" : "They said yes: make pay link") + '</button>';
     if (st === "invoiced") h += '<button class="go" data-act="paid" data-id="' + e(L.id) + '" data-t="' + e(L.customer_total) + '">Payment received</button>';
     if (["asking", "replied", "invoiced", "paid"].indexOf(st) >= 0) h += '<button data-act="pay" data-id="' + e(L.id) + '" data-p="' + e(L.pay) + '">Change runner pay</button><button data-act="lost" data-id="' + e(L.id) + '">Close (no deal)</button>';
+    if (["asking", "replied"].indexOf(st) >= 0 && !L.pay_code) h += '<button data-act="mode" data-id="' + e(L.id) + '" data-m="' + (net ? 'paid' : 'network') + '">' + (net ? 'Make it a paid job' : 'Make it a network job') + '</button>';
     if (st === "lost" || st === "booked") h += '<button data-act="asking" data-id="' + e(L.id) + '">Reopen</button>';
     return h + '</div></div>';
   }
@@ -341,6 +363,12 @@
       rpc("lead_admin_edit", { pass: p, gig: id, d: { pay: parseFloat(v) } }).then(function (d) { LEADS = d || []; render(); }).catch(function () { alert("Could not save."); });
       return;
     }
+    if (act === "mode") {
+      var m = b.getAttribute("data-m");
+      if (!confirm(m === "paid" ? "Make this a paid job? The poster pays AnyRun first, then you pay the runner." : "Make this a network job? The poster pays the runner directly and AnyRun takes $0.")) return;
+      rpc("lead_admin_edit", { pass: p, gig: id, d: { lead_mode: m } }).then(function (d) { LEADS = d || []; render(); }).catch(function () { alert("Could not save."); });
+      return;
+    }
     if (act === "lost" && !confirm("Close this lead? Runners stop seeing it.")) return;
     b.disabled = true;
     rpc("lead_admin_set", { pass: p, gig: id, new_status: act }).then(function (d) { LEADS = d || []; render(); }).catch(function () { b.disabled = false; alert("Could not update."); });
@@ -351,7 +379,7 @@
     ev.preventDefault();
     var p = lsGet(), d = {
       lead_source: $("a_src").value, lead_url: $("a_url").value, lead_text: $("a_text").value, title: $("a_title").value, city: $("a_city").value,
-      state: $("a_state").value, when_text: $("a_when").value, category: $("a_cat").value, poster_budget: $("a_budget").value, pay: $("a_pay").value, details: $("a_details").value };
+      state: $("a_state").value, when_text: $("a_when").value, category: $("a_cat").value, poster_budget: $("a_budget").value, lead_mode: $("a_mode").value, pay: $("a_pay").value, details: $("a_details").value };
     if (/\b\d{3}[\s.-]?\d{3}[\s.-]?\d{4}\b|@|https?:/i.test(d.title + " " + d.details)) { $("a_msg").textContent = "Take the phone number, email or link out of the title and runner notes first."; return; }
     if (!d.pay) { $("a_msg").textContent = "Set the runner pay first."; return; }
     $("a_go").disabled = true; $("a_msg").textContent = "Saving...";
@@ -381,7 +409,7 @@
     var now = Date.now(), iso = function (m) { return new Date(now - m * 60000).toISOString(); };
     TEAM = [{ status: "approved", state: "AZ" }, { status: "approved", state: "AZ" }, { status: "approved", state: "AZ" }, { status: "approved", state: "TX" }, { status: "approved", state: "TX" }, { status: "approved", state: "FL" }, { status: "approved", state: "ON" }];
     LEADS = [
-      { id: "s1", created_at: iso(42), title: "Help load a moving truck (2 hours)", city: "Glendale", state: "AZ", when_text: "Saturday morning", pay: 60, poster_budget: 80, category: "Moving help",
+      { id: "s1", created_at: iso(42), title: "Help load a moving truck (2 hours)", city: "Glendale", state: "AZ", when_text: "Saturday morning", pay: 80, poster_budget: 80, lead_mode: "network", category: "Moving help",
         lead_source: "Craigslist", lead_url: "https://phoenix.craigslist.org/", lead_status: "asking", runners_in_state: 3, details: "Second-floor apartment, truck already rented.",
         lead_text: "Need 2 guys to help load a Uhaul Saturday morning in Glendale. About 2 hours, 2nd floor apt. Paying $80 cash. Text me.",
         wants: [{ id: "r1", name: "Sample Runner", city: "Glendale", state: "AZ", phone: "5550100000", done: 2, at: iso(9) }] },
